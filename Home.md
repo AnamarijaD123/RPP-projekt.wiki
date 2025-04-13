@@ -214,7 +214,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu prijavljenim administratorima |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". |
 | **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih zaposlenika i njihovih podataka (PIN, Firstname, Lastname, Email, Username, Password, Salt, Phone number, Role, Work Position). |
 | **Stvarni rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih zaposlenika i njihovih podataka (PIN, Firstname, Lastname, Email, Username, Password, Salt, Phone number, Role, Work Position). |
 | **Status** | Prošao |
@@ -232,7 +232,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu uzlazno |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Name ascending".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija sortiranja "Name ascending".|
 | **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po imenu. |
 | **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po imenu. |
 | **Status** | Prošao |
@@ -241,7 +241,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu silazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Name descending".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija sortiranja "Name descending".|
 | **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane silazno po imenu. |
 | **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane silazno po imenu. |
 | **Status** | Prošao |
@@ -250,7 +250,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu silazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Surname descending".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija sortiranja "Surname descending".|
 | **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane silazno po prezimenu. |
 | **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane silazno po prezimenu. |
 | **Status** | Prošao |
@@ -259,7 +259,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu uzlazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Surname ascending".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija sortiranja "Surname ascending".|
 | **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po prezimenu. |
 | **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po prezimenu. |
 | **Status** | Prošao |
@@ -268,7 +268,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom imenu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Name" <br> 3. Korisnik upisuje ime nekog zaposlenika, npr. Ana.|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Name" <br> 3. Administrator upisuje ime nekog zaposlenika, npr. Ana.|
 | **Očekivani rezultat** | Aplikacija prikazuje sve korisnike s imenom Ana. |
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike s imenom Ana. |
 | **Status** | Prošao |
@@ -277,7 +277,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem imenu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Name" <br> 3. Korisnik upisuje nepostojeće ime, npr. Jozo.|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Name" <br> 3. Administrator upisuje nepostojeće ime, npr. Jozo.|
 | **Očekivani rezultat** | Aplikacija prikazuje praznu tablicu. |
 | **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
 | **Status** | Prošao |
@@ -287,7 +287,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom prezimenu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Surname" <br> 3. Korisnik upisuje prezime nekog zaposlenika, npr. Dominikovic.|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Surname" <br> 3. Administrator upisuje prezime nekog zaposlenika, npr. Dominikovic.|
 | **Očekivani rezultat** | Aplikacija prikazuje sve korisnike s prezimenom Dominikovic. |
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike s prezimenom Dominikovic. |
 | **Status** | Prošao |
@@ -296,7 +296,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem prezimenu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Surname" <br> 3. Korisnik upisuje nepostojeće prezime, npr. Mikić.|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Surname" <br> 3. Administrator upisuje nepostojeće prezime, npr. Mikić.|
 | **Očekivani rezultat** | Aplikacija prikazuje praznu tablicu. |
 | **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
 | **Status** | Prošao |
@@ -305,7 +305,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanoj ključnoj riječi|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Key word" <br> 3. Korisnik upisuje bilo koju riječ iz atributa tablice ili skup slova, npr. "mil".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Key word" <br> 3. Administrator upisuje bilo koju riječ iz atributa tablice ili skup slova, npr. "mil".|
 | **Očekivani rezultat** | Aplikacija prikazuje sve korisnike koji u podatcima sadržavaju niz znakova "mil". |
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike koji u podatcima sadržavaju niz znakova "mil".  |
 | **Status** | Prošao |
@@ -314,7 +314,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj radnoj poziciji|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Work position" <br> 3. Korisnik odabire jednu od radnih pozicija koja mu se nudi u padajućem izborniku, npr. "Cosmetologist".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Work position" <br> 3. Administrator odabire jednu od radnih pozicija koja mu se nudi u padajućem izborniku, npr. "Cosmetologist".|
 | **Očekivani rezultat** | Aplikacija prikazuje sve korisnike kojima je radna pozicija Cosmetologist. |
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike kojima je radna pozicija Cosmetologist.  |
 | **Status** | Prošao |
@@ -323,7 +323,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj ulozi u sustavu |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Role" <br> 3. Korisnik odabire jednu od uloga koja mu se nudi u padajućem izborniku, npr. "Administrator".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire iz opcija filtriranja "Role" <br> 3. Korisnik odabire jednu od uloga koja mu se nudi u padajućem izborniku, npr. "Administrator".|
 | **Očekivani rezultat** | Aplikacija prikazuje sve korisnike kojima je uloga u sustavu Administrator. |
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike kojima je uloga u sustavu Administrator.  |
 | **Status** | Prošao |
@@ -332,7 +332,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Detaljni prikaz odabranog zaposlenika |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire jednog zaposlenika i klikne na gumb "Show".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika i klikne na gumb "Show".|
 | **Očekivani rezultat** | Aplikacija prikazuje sve podatke o odabranom korisniku u desnoj bočnoj traci.|
 | **Stvarni rezultat** | Aplikacija prikazuje sve podatke o odabranom korisniku u desnoj bočnoj traci. |
 | **Status** | Prošao |
@@ -341,11 +341,89 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Detaljni prikaz zaposlenika |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik klikne na gumb "Show".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator  klikne na gumb "Show".|
 | **Očekivani rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first".|
 | **Stvarni rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first". |
 | **Status** | Prošao |
 
+**SCENARIJ 2**
+
+| **NASLOV**                  | F02_S02  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti dodavanje novih zaposlenika u sustav. |
+| **PREDUVJETI**| Korisnik je prijavljen u sustav u ulozi administratora. |
+
+| **Identifikator** | F02_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno dodavanje novog zaposlenika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB zaposlenika, ime, prezime, e-mail, korisničko ime, broj telefona, ulogu, radnu poziciju) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi. |
+| **Stvarni rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: uloge u sustavu i radnog mjesta|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB zaposlenika, ime, prezime, e-mail, korisničko ime, broj telefona), ali izostavi Role i Work position <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C03 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: imena i prezimena|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB zaposlenika, e-mail, korisničko ime, broj telefona, ulogu, radno mjesto), ali izostavi unos imena i prezimena <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C04 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: soli i lozinke|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (ime, prezime, PIN/OIB zaposlenika, e-mail, korisničko ime, broj telefona, ulogu, radno mjesto) <br> 4. Administrator klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "All fields must be filled". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C05 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s neispravnim unosom PIN-a/OIB-a|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja ( e-mail, ime, prezime, korisničko ime, broj telefona, ulogu, radno mjesto), ali za OIB stavi samo 3 znaka: "123" <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "OIB must contain exactly 11 digits". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "OIB must contain exactly 11 digits". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C06 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s neispravnim formatom e-pošte|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja ( PIN/OIB zaposlenika, ime, prezime, korisničko ime, broj telefona, ulogu, radno mjesto), ali za adresu e-pošta stavi niz znakova: "xyz" <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "Invalid e-mail format. It must contain @ and a valid domain". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "Invalid e-mail format. It must contain @ and a valid domain". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C07 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika s već postojećim korisničkim imenom|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja ( PIN/OIB zaposlenika, ime, prezime, broj telefona, ulogu, radno mjesto), ali za korisničko ime upotrijebi već u sustavu postojeće: "aanic" <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "This username is already taken. Please choose another one" |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "This username is already taken. Please choose another one". |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S02_C08 |
+| ------- | ---------- |
+| **Opis** | Pokušaj dodavanja novog zaposlenika i odustajanje|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Cancel".|
+| **Očekivani rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici. |
+| **Stvarni rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici.|
+| **Status** | Prošao |
 ***
 
 * ### F03- Administracija usluga
