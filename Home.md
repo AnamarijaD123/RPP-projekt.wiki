@@ -970,7 +970,86 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Popis testnih koraka** |1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Cancel". |
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku te se tablično prikazuju sve darovne kartice u sustavu.|
 | **Stvarni rezultat** | Aplikacija zatvara bočnu traku te se tablično prikazuju sve darovne kartice u sustavu.|
+| **Status** | Prošao|
+
+**SCENARIJ 3**
+
+| **NASLOV**                  | F11_S03  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima uređivanje postojećih darovnih kartica.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
+
+| **Identifikator** | F11_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Uređivanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit". <br> 3. Korisnik promijeni status kartice u "Redeemed" i Redemption Date na tadašnji, te Value umanji za iznos koji korisnik želi iskoristiti s kartice (u situaciji kada korisnik želi iskoristiti darovnu karticu). |
+| **Očekivani rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i automatski mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen. |
+| **Stvarni rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i ne mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen.  |
 | **Status** | Pao|
+
+| **Identifikator** | F11_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Uređivanje darovne kartice, no nijedna nije odabrana|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit".  |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom "Please select a gift card to edit its details." |
+| **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Please select a gift card to edit its details."  |
+| **Status** | Prošao|
+
+| **Identifikator** | F11_S02_C03 |
+| ------- | ---------- |
+| **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji već ima aktiviranu darovnu karticu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik klikne na gumb "Add Gift Card to Client" <br> 4. Korisnik u padajućem izborniku odabere klijenta kojem će dodijeliti kreiranu darovnu karticu, npr. Marija Juric. <br> 5. Korisnik klikne na gumb "Save".   |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom "Chosen client already has a gift card assigned." |
+| **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Chosen client already has a gift card assigned."  |
+| **Status** | Prošao|
+
+| **Identifikator** | F11_S02_C04|
+| ------- | ---------- |
+| **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji nema aktiviranu darovnu karticu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik klikne na gumb "Add Gift Card to Client" <br> 4. Korisnik u padajućem izborniku odabere klijenta kojem će dodijeliti kreiranu darovnu karticu, npr. Lucijana Martinovic. <br> 5. Korisnik klikne na gumb "Save".   |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom "Gift card has successfully assigned!" |
+| **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Gift card has successfully assigned!" |
+| **Status** | Prošao|
+
+| **Identifikator** | F11_S02_C05|
+| ------- | ---------- |
+| **Opis** | Uređivanje podataka darovne kartice, neusklađenost datuma|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik promijeni Redemption date na neki datum koji je prije Activation datea ili poslije Expiration datea <br> 4. Korisnik klikne na gumb "Save".   |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom "Chosen dates are not coordinated" |
+| **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
+| **Status** | Pao|
+
+| **Identifikator** | F11_S02_C06|
+| ------- | ---------- |
+| **Opis** | Uređivanje podataka darovne kartice, neusklađenost ukupne vrijednosti i preostalog iznosa kartice|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik promijeni Amount to Spend u iznos koji je veći nego ukupni iznos kartice <br> 4. Korisnik klikne na gumb "Save".   |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom "Amount to Spend can't be greater that Gift Card Value!" |
+| **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
+| **Status** | Pao|
+
+| **Identifikator** | F11_S02_C07|
+| ------- | ---------- |
+| **Opis** | Uređivanje promo koda darovne kartice|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik promijeni upisani promo kod <br> 4. Korisnik klikne na gumb "Save".   |
+| **Očekivani rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici.  |
+| **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
+| **Status** | Prošao|
+
+| **Identifikator** | F11_S02_C08|
+| ------- | ---------- |
+| **Opis** | Odustajanje od uređivanja darovne kartice|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik  klikne na gumb "Edit". <br> 3. Korisnik promijeni upisani promo kod <br> 4. Korisnik klikne na gumb "Cancel".   |
+| **Očekivani rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.  |
+| **Stvarni rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.|
+| **Status** | Prošao|
 
 ***
 ## 1.2. Izvještaj o provedenom testiranju
