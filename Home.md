@@ -48,10 +48,10 @@ Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
 10. Izrada izvještaja
 
  **Raspored testiranja** <br>
-*** Datum početka testiranja:** 4. travnja 2025. godine
-*** Datum završetka testiranja:** 15. travnja 2025. godine
-*** Kontrolne točke:** redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
-*** Rokovi:** predviđen završetak testiranja jest do 10. travnja 2025. godine, no tolerira se odstupanje od maksimalno 5 dana u izradi izvještaja i završetku projekta
+* **Datum početka testiranja:** 4. travnja 2025. godine
+* **Datum završetka testiranja:** 15. travnja 2025. godine
+* **Kontrolne točke:** redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
+* **Rokovi:** predviđen završetak testiranja jest do 10. travnja 2025. godine, no tolerira se odstupanje od maksimalno 5 dana u izradi izvještaja i završetku projekta
 
  **Testno okruženje** <br>
 * **Hardver:** laptop
@@ -76,7 +76,7 @@ Od alata i tehnologija upotrebljavat će se Visual Studio s instaliranim alatima
 
 Sve članice tima su u ulogama developera, testnih inženjera i testnih analitičara.
 
- **Kriterij uspjeha** <br>
+ **Kriteriji uspjeha** <br>
 * Bugovi niskog prioriteta mogu biti poznati, ali ne smiju utjecati na osnovnu funkcionalnost
 * U trenutku puštanja programskog rješenja ne smije biti kritičnih i visokih grešaka koje se nisu riješile
 * Svi testovi se moraju proći
