@@ -46,29 +46,36 @@ Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
 8. Analiza programskog koda
 9. Bilježenje rezultata
 10. Izrada izvještaja
+
  **Raspored testiranja** <br>
 *** Datum početka testiranja:** 4. travnja 2025. godine
 *** Datum završetka testiranja:** 15. travnja 2025. godine
-*** Kontrolne točke: **redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
+*** Kontrolne točke:** redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
 *** Rokovi:** predviđen završetak testiranja jest do 10. travnja 2025. godine, no tolerira se odstupanje od maksimalno 5 dana u izradi izvještaja i završetku projekta
+
  **Testno okruženje** <br>
-* **Hardver: **laptop
+* **Hardver:** laptop
 * **Softver:** sustav Windows 11
-* **Konfiguracija: ** računalo treba biti povezano s internetom zbog pristupa podatcima sa servera
+* **Konfiguracija:** računalo treba biti povezano s internetom zbog pristupa podatcima sa servera
+
  **Alati i tehnologije** <br>
 Od alata i tehnologija upotrebljavat će se Visual Studio s instaliranim alatima poput ReqNRoll-a za upravljanje zahtjevima i dokumentaciju korisničkih scenarija, SonarQube-a za analizu kvalitete koda i otkrivanje potencijalnih grešaka, FlaUI-ja za automatizirano UI testiranje Windows aplikacija te Gherkina za pisanje testnih scenarija u razumljivom jeziku koji povezuje poslovne zahtjeve s automatiziranim testovima.
+
  **Metrike** <br>
-* **Gustoća grešaka: ** definira se broj grešaka na 1000 linija koda
-* **Pokrivenost testovima: ** svaka funkcionalnost treba imati minimalno 5 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti
-* **Stopa prolaska/pada testova: ** tolerirat će se do 40% palih testova
+* **Gustoća grešaka:** definira se broj grešaka na 1000 linija koda
+* **Pokrivenost testovima:** svaka funkcionalnost treba imati minimalno 5 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti
+* **Stopa prolaska/pada testova:** tolerirat će se do 40% palih testova
+
  **Izvještavanje** <br>
-* **Način izvještavanja: ** redoviti izvještaji na dnevnoj bazi koji se dodaju na Wiki stranicu u GitHub repozitoriju, instantno obavještavanje o identificiranim greškama i eventualnim promjenama u testiranju
+* **Način izvještavanja:** redoviti izvještaji na dnevnoj bazi koji se dodaju na Wiki stranicu u GitHub repozitoriju, instantno obavještavanje o identificiranim greškama i eventualnim promjenama u testiranju
+
  **Testni tim** <br>
 * Anamarija Dominiković
 * Nika Laštro
 * Katarina Uremović
 
-Sve članice tima su u ulogama developera, testnih inženjera i testnih analitičara
+Sve članice tima su u ulogama developera, testnih inženjera i testnih analitičara.
+
  **Kriterij uspjeha** <br>
 * Bugovi niskog prioriteta mogu biti poznati, ali ne smiju utjecati na osnovnu funkcionalnost
 * U trenutku puštanja programskog rješenja ne smije biti kritičnih i visokih grešaka koje se nisu riješile
