@@ -690,5 +690,14 @@ Nije bilo odstupanja od prvobitnog plana.
 
 # 2. Testiranje prihvatljivosti 
 # 3. Nefunkcionalno testiranje
+## 3.1. Plan testiranja
+### Uvod
+### Pristup
+### Testovi
+## 3.2. Izvještaj o provedenom testiranju
+### Uvod
+### Rezultati
 # 4. Analiza programskog kôda 
+## 4.1. Izračun metrika programskog koda
+## 4.2. Automatizirana recenzija programskog koda
 
