@@ -420,7 +420,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Pokušaj dodavanja novog zaposlenika i odustajanje|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
-| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Cancel".|
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" <br> 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Cancel".|
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici. |
 | **Stvarni rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici.|
 | **Status** | Prošao |
