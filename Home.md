@@ -346,6 +346,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first". |
 | **Status** | Prošao |
 
+
 **SCENARIJ 2**
 
 | **NASLOV**                  | F02_S02  |
@@ -357,9 +358,9 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Uspješno dodavanje novog zaposlenika |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
-| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB zaposlenika, ime, prezime, e-mail, korisničko ime, broj telefona, ulogu, radnu poziciju) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save".|
-| **Očekivani rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi. |
-| **Stvarni rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi. |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator klikne na gumb "Add" 3. Administrator unosi sve podatke u predviđena polja (PIN/OIB zaposlenika, ime, prezime, e-mail, korisničko ime, broj telefona, ulogu, radnu poziciju) <br> 4. Administrator klikne gumb "Generate Salt and Password" za generiranje soli i random lozinke. <br> 5. Administrator nakon izgenerirane soli i lozinke klikne na gumb "Save". <br> 6. Administrator klikne na spremljenog korisnika i klikne na gumb "Show". <br> 7. Kod detaljnog prikaza korisnika administrator klikne na gumb "Generate QR Code". <br> 8. Nakon generiranja QR koda, administrator klikne na gumb "Download QR Code".|
+| **Očekivani rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi, a QR kod se izgenerira i preuzme na Desktop u .pdf formatu. |
+| **Stvarni rezultat** | Aplikacija uspješno sprema novog korisnika i prikaz se osvježi, a QR kod se izgenerira i preuzme na Desktop u .pdf formatu.  |
 | **Status** | Prošao |
 
 | **Identifikator** | F02_S02_C02 |
