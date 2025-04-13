@@ -697,6 +697,166 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 ***
 
+* ### F05 - Rezervacija termina tretmana
+**SCENARIJ 1**
+
+| **NASLOV**                  | F05_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima i administratorima ispravan pregled postojećih rezervacija u sustavu.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora. |
+
+| **Identifikator** | F05_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih rezervacija u sustavu |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". |
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, Client, Day, Employee). |
+| **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee). |
+| **Status** | Prošao |
+
+| **Identifikator** | F05_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih rezervacija u sustavu po datumu uzlazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik u padajućem izborniku odabire "Date ascending" za način prikaza rezervacija po datumu|
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka po datumu uzlazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, Client, Day, Employee). |
+| **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka uzlazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee) po datumu uzlazno. |
+| **Status** | Prošao |
+
+| **Identifikator** | F05_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih rezervacija u sustavu po datumu silazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik u padajućem izborniku odabire "Date descending" za način prikaza rezervacija po datumu|
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka po datumu silazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, Client, Day, Employee). |
+| **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka silazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee) po datumu uzlazno. |
+| **Status** | Prošao |
+
+| **Identifikator** | F05_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Filtriranje postojećih rezervacija po statusu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik u padajućem izborniku odabire neki od statusa (Confirmed, Voided, Completed) za način prikaza rezervacija po statusu|
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka po statusu (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, Client, Day, Employee). |
+| **Stvarni rezultat** |Mogućnost nije implementirana, ne postoji padajući izbornik. |
+| **Status** | Pao|
+
+| **Identifikator** | F05_S01_C04 |
+| ------- | ---------- |
+| **Opis** | Pretraživanje postojećih rezervacija po ključnoj riječi|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik u prostoru za unos upisuje neki skup znakova za način prikaza rezervacija po ključnoj riječi|
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka po traženim ključnim riječima ili skupovima znakova (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, Client, Day, Employee). |
+| **Stvarni rezultat** |Mogućnost nije implementirana, ne postoji prostor za unos ključnih riječi. |
+| **Status** | Pao|
+
+**SCENARIJ 2**
+
+| **NASLOV**                  | F05_S02  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima i administratorima unos novih rezervacija u sustavu.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+
+| **Identifikator** | F05_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno dodavanje nove rezervacije |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Add". <br> 3. Korisnik unosi sve potrebne podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 4. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija bi sama trebala izračunati trajanje tretmana bez ručnog unosa završetka, umanjiti ukupni iznos rezervacije s obzirom na unesene kodove, prikazati sve zaposlenike koji su dostupni na uneseni datum i spremiti rezervaciju uz obavijest o uspješnom spremanju. Za iskorištavanje iznosa na darovnoj kartici bi se trebala prikazati poruka: "Gift Card has successfully redeemed!", a za trošenje bodova vjernosti se treba pojaviti Message Box: "Gift Card is successfully used!". |
+| **Stvarni rezultat** |U aplikaciji se treba ručno upisati predviđeno vrijeme završetka rezervacije, potrebno je vrijeme upisati u točno određenom formatu u tekstualnom polju (HH:mm:ss), ne računa se ukupan broj tretmana pod Total Treatment Amount, već početna cijena i nema obavijesti o uspješno spremljenoj rezervaciji koja se šalje na adresu klijentove e-pošte. Za iskorištavanje iznosa na darovnoj kartici se prikaže poruka: "Gift Card has successfully redeemed!", a za trošenje bodova vjernosti se pojavljuje Message Box: "Gift Card is successfully used!"|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Dodavanje nove rezervacije upisivanjem neispravnih promo kodova|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Add". <br> 3. Korisnik unosi sve potrebne podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 4. Korisnik unese promo kod darovne kartice koja je već iskorištena. <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom: "Gift card has already been redeemed." |
+| **Stvarni rezultat** |Aplikacija otvara Message Box s porukom: "Gift card has already been redeemed." |
+| **Status** | Prošao|
+
+| **Identifikator** | F05_S02_C03 |
+| ------- | ---------- |
+| **Opis** | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Add". <br> 3. Korisnik unosi sve potrebne podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 4. Korisnik unese pogrešan kod. <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom: "Wrong code." |
+| **Stvarni rezultat** |Aplikacija se sruši. |
+| **Status** | Pao|
+
+| **Identifikator** | F05_S02_C04 |
+| ------- | ---------- |
+| **Opis** | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Add". <br> 3. Korisnik unosi sve potrebne podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 4. Korisnik unese kod u obliku: "-10" (npr. promotivni period gdje su svi tretmani 10 eura jeftiniji ako se upiše -10). <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija uspješno sprema rezervaciju i umanjuje ukupni iznos. |
+| **Stvarni rezultat** |Aplikacija uspješno sprema rezervaciju i umanjuje ukupni iznos. |
+| **Status** | Prošao|
+
+| **Identifikator** | F05_S02_C05 |
+| ------- | ---------- |
+| **Opis** | Dodavanje nove rezervacije upisivanjem neispravnog formata vremena|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Add". <br> 3. Korisnik unosi sve potrebne podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 4. Korisnik unese vrijeme u obliku: "HH:mm". <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom: "Time format should be: HH:mm:ss". |
+| **Stvarni rezultat** |Aplikacija se sruši. |
+| **Status** | Pao|
+
+**SCENARIJ 3**
+
+| **NASLOV**                  | F05_S03  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima i administratorima uređivanje postojećih rezervacija u sustavu.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+
+| **Identifikator** | F05_S03_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno uređivanje postojeće rezervacije |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br>2. Korisnik odabere jednu rezervaciju <br> 3. Korisnik klikne na gumb "Edit". <br> 4. Korisnik unosi sve podatke za rezervaciju (dan, klijenta, zaposlenika, dodatne napomene, vrijeme početka i trajanja tretmana, popis tretmana, unos koda s darovne kartice, promotivne akcije i kartice vjernosti za niži iznos). <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija bi sama trebala izračunati trajanje tretmana bez ručnog unosa završetka, umanjiti ukupni iznos rezervacije s obzirom na unesene kodove, prikazati sve zaposlenike koji su dostupni na uneseni datum i spremiti rezervaciju uz obavijest o uspješnom spremanju. Za iskorištavanje iznosa na darovnoj kartici bi se trebala prikazati poruka: "Gift Card has successfully redeemed!", a za trošenje bodova vjernosti se treba pojaviti Message Box: "Gift Card is successfully used!". |
+| **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S03_C02 |
+| ------- | ---------- |
+| **Opis** | Uređivanje postojeće rezervacije bez odabira ijedne |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Edit".  |
+| **Očekivani rezultat** | Aplikacija treba otvoriti Message Box sa sadržajem "Please choose a reservation to edit first" |
+| **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S03_C03 |
+| ------- | ---------- |
+| **Opis** | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Edit". <br> 3. Korisnik promijeni vrijeme početka i završetka rezervacije te datum, bez provjere zaposlenikova rasporeda. <br> 4. Korisnik klikne gumb "Save". |
+| **Očekivani rezultat** | Aplikacija treba otvoriti Message Box sa sadržajem "Please choose another date and time when an employee is available." |
+| **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S03_C04 |
+| ------- | ---------- |
+| **Opis** | Uređivanje termina i datuma rezervacije unosom novih kodova |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Edit". <br> 3. Korisnik ponovno unese nove promotivne kodove te opet pokuša unijeti "-10" za smanjenje ukupnog iznosa. <br> 4. Korisnik klikne gumb "Save". |
+| **Očekivani rezultat** | Aplikacija treba otvoriti Message Box sa sadržajem "Promo code can be written only once when the reservation is made." |
+| **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S03_C05 |
+| ------- | ---------- |
+| **Opis** | Unos željenog zaposlenika u rezervaciju |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik odabere tretman koji želi i njegovo vrijeme. <br> 3. Korisnik odabere dostupne zaposlenike. <br> 4. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija treba u padajućem izborniku prikazati samo zaposlenike koji su dostupni i željenom vremenu i za željeni tretman. |
+| **Stvarni rezultat** |Aplikacija u padajućem izborniku nudi sve zaposlenike bez obzira na vrijeme i tretmane.|
+| **Status** | Pao|
+
+
+***
+
 
 * ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
 **SCENARIJ 1**
