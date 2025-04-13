@@ -424,6 +424,30 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici. |
 | **Stvarni rezultat** | Aplikacija zatvara bočnu traku i opet se prikazuju svi zaposlenici.|
 | **Status** | Prošao |
+
+**SCENARIJ 3**
+| **NASLOV**                  | F02_S03 |
+|----------------------------|----------------|
+| **SVRHA** | Administratoru omogućiti izmjenu podataka zaposlenika u sustavu |
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora. |
+
+| **Identifikator** | F02_S03_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješna izmjena podataka korisnika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika iz tabličnog prikaza i klikne na gumb "Show". <br> 3. Administrator klikne na gumb "Edit". <br> 4. Administrator izmijeni podatke u predviđenim poljima (npr. PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto) <br> 5. Administrator klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija spremi podatke za određenog zaposlenika i osvježi prikaz u tablici. |
+| **Stvarni rezultat** |  Aplikacija spremi podatke za određenog zaposlenika i osvježi prikaz u tablici. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S03_C02 |
+| ------- | ---------- |
+| **Opis** | Pokušaj izmjene podataka korisnika uz brisanje podataka iz nekog obveznog polja |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika iz tabličnog prikaza i klikne na gumb "Show". <br> 3. Administrator klikne na gumb "Edit". <br> 4. Administrator izmijeni podatke u predviđenim poljima (npr. PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto), ali izuzme neko od navedenih polja brišući njegov sadržaj, npr. izbriše ime zaposlenika <br> 5. Administrator klikne na gumb "Save".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom: "All fields must be filled". |
+| **Stvarni rezultat** |  Aplikacija spremi podatke za određenog zaposlenika i osvježi prikaz u tablici. |
+| **Status** | Pao|
 ***
 
 * ### F03- Administracija usluga
