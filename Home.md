@@ -1498,6 +1498,54 @@ Nije bilo odstupanja od prvobitnog plana.
 | ----- | ---- | ----- | ------ |
 | S02_C01 | Odjava korisnika | Nika Laštro | Prošao |
 
+* ### F02 - Administracija i upravljanje zaposlenicima
+
+***
+
+**F02_S01**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Prikaz svih postojećih zaposlenika u sustavu prijavljenim administratorima | Anamarija Dominiković | Prošao |
+| S01_C02 | Prikaz svih postojećih zaposlenika u sustavu samo prijavljenim administratorima | Anamarija Dominiković | Pao|
+| S01_C03 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu uzlazno | Anamarija Dominiković | Prošao |
+| S01_C04 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu silazno| Anamarija Dominiković | Prošao |
+| S01_C05 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu silazno| Anamarija Dominiković | Prošao |
+| S01_C06 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu uzlazno| Anamarija Dominiković | Prošao |
+| S01_C07 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom imenu | Anamarija Dominiković | Prošao |
+| S01_C08 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem imenu | Anamarija Dominiković | Prošao |
+| S01_C09 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom prezimenu | Anamarija Dominiković | Prošao |
+| S01_C10 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem prezimenu | Anamarija Dominiković | Prošao |
+| S01_C11 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanoj ključnoj riječi | Anamarija Dominiković | Prošao |
+| S01_C12 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj radnoj poziciji | Anamarija Dominiković | Prošao |
+| S01_C13 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj ulozi u sustavu | Anamarija Dominiković | Prošao |
+| S01_C14 | Detaljni prikaz odabranog zaposlenika | Anamarija Dominiković | Prošao |
+| S01_C15 | Detaljni prikaz zaposlenika | Anamarija Dominiković | Prošao |
+
+**F02_S02**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Prikaz svih postojećih zaposlenika u sustavu prijavljenim administratorima | Anamarija Dominiković | Prošao |
+| S01_C02 | Prikaz svih postojećih zaposlenika u sustavu samo prijavljenim administratorima | Anamarija Dominiković | Pao|
+| S01_C03 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu uzlazno | Anamarija Dominiković | Prošao |
+| S01_C04 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu silazno| Anamarija Dominiković | Prošao |
+| S01_C05 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu silazno| Anamarija Dominiković | Prošao |
+| S01_C06 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu uzlazno| Anamarija Dominiković | Prošao |
+| S01_C07 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom imenu | Anamarija Dominiković | Prošao |
+| S01_C08 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem imenu | Anamarija Dominiković | Prošao |
+| S01_C09 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom prezimenu | Anamarija Dominiković | Prošao |
+| S01_C10 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem prezimenu | Anamarija Dominiković | Prošao |
+| S01_C11 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanoj ključnoj riječi | Anamarija Dominiković | Prošao |
+| S01_C12 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj radnoj poziciji | Anamarija Dominiković | Prošao |
+| S01_C13 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj ulozi u sustavu | Anamarija Dominiković | Prošao |
+| S01_C14 | Detaljni prikaz odabranog zaposlenika | Anamarija Dominiković | Prošao |
+| S01_C15 | Detaljni prikaz zaposlenika | Anamarija Dominiković | Prošao |
+
+
+
 * ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
 
 
