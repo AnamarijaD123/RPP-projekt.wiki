@@ -1073,7 +1073,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ------- | ---------- |
 | **Opis** | Uređivanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit". <br> 3. Korisnik promijeni status kartice u "Redeemed" i Redemption Date na tadašnji, te Value umanji za iznos koji korisnik želi iskoristiti s kartice (u situaciji kada korisnik želi iskoristiti darovnu karticu). |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit". <br> 3. Korisnik promijeni status kartice u "Redeemed" i Redemption Date na tadašnji, te Value umanji za iznos koji korisnik želi iskoristiti s kartice (u situaciji kada korisnik želi iskoristiti darovnu karticu). <br> 4. Korisnik klikne na gumb "Save".|
 | **Očekivani rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i automatski mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen. |
 | **Stvarni rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i ne mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen.  |
 | **Status** | Pao|
@@ -1140,6 +1140,33 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.  |
 | **Stvarni rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.|
 | **Status** | Prošao|
+
+**SCENARIJ 4**
+
+| **NASLOV**                  | F11_S04  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima brisanje postojećih darovnih kartica.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
+
+| **Identifikator** | F11_S04_C01 |
+| ------- | ---------- |
+| **Opis** | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit".  <br> 3. Korisnik klikne na gumb "Delete Gift Card". <br> 4. Korisnik na novootvorenom prozoru za potvrdu brisanja klikne "Yes".|
+| **Očekivani rezultat** | Aplikacija briše podatke o odabranoj darovnoj kartici. Prikaz u tablici je automatski osvježen. |
+| **Stvarni rezultat** |Aplikacija briše podatke o odabranoj darovnoj kartici. Prikaz u tablici je automatski osvježen.  |
+| **Status** | Prošao|
+
+| **Identifikator** | F11_S04_C02 |
+| ------- | ---------- |
+| **Opis** | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit".  <br> 3. Korisnik klikne na gumb "Delete Gift Card". <br> 4. Korisnik na novootvorenom prozoru za potvrdu brisanja klikne "No".|
+| **Očekivani rezultat** | Aplikacija zatvara bočnu traku i prikazuju se postojeće darovne kartice. |
+| **Stvarni rezultat** |Aplikacija zatvara bočnu traku i prikazuju se postojeće darovne kartice.   |
+| **Status** | Prošao|
+
+***
 
 ## 1.2. Izvještaj o provedenom testiranju
 ### Uvod
