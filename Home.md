@@ -457,6 +457,30 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku i ne sprema promjene. |
 | **Stvarni rezultat** | Aplikacija zatvara bočnu traku i ne sprema promjene. |
 | **Status** | Prošao|
+
+**SCENARIJ 4**
+| **NASLOV**                  | F02_S04 |
+|----------------------------|----------------|
+| **SVRHA** | Administratoru omogućiti brisanje zaposlenika u sustavu |
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora. |
+
+| **Identifikator** | F02_S04_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno brisanje podataka korisnika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika iz tabličnog prikaza i klikne na gumb "Show". <br> 3. Administrator klikne na gumb "Delete". <br> 4. Administratoru se otvori dodatni prozor s porukom "Are you sure you want to delete (ime odabranog zaposlenika)?" <br> 5. Administrator klikne na gumb "Yes".|
+| **Očekivani rezultat** | Aplikacija izbriše podatke za određenog zaposlenika i osvježi prikaz u tablici. |
+| **Stvarni rezultat** |  Aplikacija izbriše podatke za određenog zaposlenika i osvježi prikaz u tablici. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S04_C02 |
+| ------- | ---------- |
+| **Opis** | Odustajanje od brisanja podataka korisnika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika iz tabličnog prikaza i klikne na gumb "Show". <br> 3. Administrator klikne na gumb "Delete". <br> 4. Administratoru se otvori dodatni prozor s porukom "Are you sure you want to delete (ime odabranog zaposlenika)?" <br> 5. Administrator klikne na gumb "No".|
+| **Očekivani rezultat** | Aplikacija zatvori bočni panel. |
+| **Stvarni rezultat** |  Aplikacija zatvori bočni panel.  |
+| **Status** | Prošao |
 ***
 
 * ### F03- Administracija usluga
