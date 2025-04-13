@@ -854,6 +854,31 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija u padajućem izborniku nudi sve zaposlenike bez obzira na vrijeme i tretmane.|
 | **Status** | Pao|
 
+**SCENARIJ 4**
+
+| **NASLOV**                  | F05_S04  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima i administratorima brisanje postojećih rezervacija u sustavu.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+
+| **Identifikator** | F05_S04_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno brisanje postojeće rezervacije |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br>2. Korisnik odabere jednu rezervaciju <br> 3. Korisnik klikne na gumb "Edit". <br> 4. Korisnik klikne na gumb "Delete". <br> 5. Korisnik u novom prozoru klikne na gumb "Yes" za brisanje odabrane rezervacije. |
+| **Očekivani rezultat** | Aplikacija bi trebala omogućiti brisanje uz tekst u Message Boxu: "Reservation has been successfully deleted!" |
+| **Stvarni rezultat** |U aplikaciji nije implementirano brisanje postojećih rezervacija.|
+| **Status** | Pao|
+
+| **Identifikator** | F05_S04_C02 |
+| ------- | ---------- |
+| **Opis** | Odustajanje od brisanja postojeće rezervacije |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br>2. Korisnik odabere jednu rezervaciju <br> 3. Korisnik klikne na gumb "Edit". <br> 4. Korisnik klikne na gumb "Delete". <br> 5. Korisnik u novom prozoru klikne na gumb "No" za odustajanje od brisanja postojeće rezervacije. |
+| **Očekivani rezultat** | Aplikacija zatvara bočni klizač i prikazuje postojeće rezervacije sustava. |
+| **Stvarni rezultat** |U aplikaciji nije implementirano odustajanje od brisanja postojećih rezervacija.|
+| **Status** | Pao|
+
 
 ***
 
