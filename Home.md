@@ -201,6 +201,135 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Status** | Prošao |
 
 ***
+
+* ### F02 - Administracija i upravljanje zaposlenicima
+**SCENARIJ 1**
+
+| **NASLOV**                  | F02_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti administratorima ispravan pregled postojećih zaposlenika u sustavu.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora. |
+
+| **Identifikator** | F02_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu prijavljenim administratorima |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". |
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih zaposlenika i njihovih podataka (PIN, Firstname, Lastname, Email, Username, Password, Salt, Phone number, Role, Work Position). |
+| **Stvarni rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih zaposlenika i njihovih podataka (PIN, Firstname, Lastname, Email, Username, Password, Salt, Phone number, Role, Work Position). |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu samo prijavljenim administratorima |
+| **Preduvjeti** | Korisnik se prijavio s ulogom regularnog korisnika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". |
+| **Očekivani rezultat** | Aplikacija ne otvara modul jer nije vidljiv regularnim korisnicima. |
+| **Stvarni rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih zaposlenika i njihovih podataka (PIN, Firstname, Lastname, Email, Username, Password, Salt, Phone number, Role, Work Position). |
+| **Status** | Pao|
+
+| **Identifikator** | F02_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu uzlazno |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Name ascending".|
+| **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po imenu. |
+| **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po imenu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C04 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu silazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Name descending".|
+| **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane silazno po imenu. |
+| **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane silazno po imenu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C05 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu silazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Surname descending".|
+| **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane silazno po prezimenu. |
+| **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane silazno po prezimenu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C06 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu uzlazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija sortiranja "Surname ascending".|
+| **Očekivani rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po prezimenu. |
+| **Stvarni rezultat** | Aplikacija prikazuje korisnike sortirane uzlazno po prezimenu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C07 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom imenu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Name" <br> 3. Korisnik upisuje ime nekog zaposlenika, npr. Ana.|
+| **Očekivani rezultat** | Aplikacija prikazuje sve korisnike s imenom Ana. |
+| **Stvarni rezultat** | Aplikacija prikazuje sve korisnike s imenom Ana. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C08 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem imenu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Name" <br> 3. Korisnik upisuje nepostojeće ime, npr. Jozo.|
+| **Očekivani rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F02_S01_C09 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom prezimenu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Surname" <br> 3. Korisnik upisuje prezime nekog zaposlenika, npr. Dominikovic.|
+| **Očekivani rezultat** | Aplikacija prikazuje sve korisnike s prezimenom Dominikovic. |
+| **Stvarni rezultat** | Aplikacija prikazuje sve korisnike s prezimenom Dominikovic. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C10 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem prezimenu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Surname" <br> 3. Korisnik upisuje nepostojeće prezime, npr. Mikić.|
+| **Očekivani rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C11 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanoj ključnoj riječi|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Key word" <br> 3. Korisnik upisuje bilo koju riječ iz atributa tablice ili skup slova, npr. "mil".|
+| **Očekivani rezultat** | Aplikacija prikazuje sve korisnike koji u podatcima sadržavaju niz znakova "mil". |
+| **Stvarni rezultat** | Aplikacija prikazuje sve korisnike koji u podatcima sadržavaju niz znakova "mil".  |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C12 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj radnoj poziciji|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Work position" <br> 3. Korisnik odabire jednu od radnih pozicija koja mu se nudi u padajućem izborniku, npr. "Cosmetologist".|
+| **Očekivani rezultat** | Aplikacija prikazuje sve korisnike kojima je radna pozicija Cosmetologist. |
+| **Stvarni rezultat** | Aplikacija prikazuje sve korisnike kojima je radna pozicija Cosmetologist.  |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C13 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj ulozi u sustavu |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire iz opcija filtriranja "Role" <br> 3. Korisnik odabire jednu od uloga koja mu se nudi u padajućem izborniku, npr. "Administrator".|
+| **Očekivani rezultat** | Aplikacija prikazuje sve korisnike kojima je uloga u sustavu Administrator. |
+| **Stvarni rezultat** | Aplikacija prikazuje sve korisnike kojima je uloga u sustavu Administrator.  |
+| **Status** | Prošao |
+
+***
+
 * ### F03- Administracija usluga
 
 ### SCENARIJ 1 
