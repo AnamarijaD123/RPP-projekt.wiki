@@ -920,6 +920,58 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija otvori Message Box sa tekstom "Please select a gift card to view its details."  |
 | **Status** | Prošao |
 
+**SCENARIJ 2**
+
+| **NASLOV**                  | F11_S02  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima dodavanje novih darovnih kartica.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
+
+| **Identifikator** | F11_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Uspješno dodavanje nove darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija sprema darovnu karticu s automatski postavljenim statusom na "Active", čime se ona aktivira i može potrošiti, a svi podatci su također vidljivi u tabličnom sustavu. Prikaz u tablici je automatski osvježen. |
+| **Stvarni rezultat** | Aplikacija sprema darovnu karticu s automatski postavljenim statusom na "Active", čime se ona aktivira i može potrošiti, a svi podatci su također vidljivi u tabličnom sustavu. Prikaz u tablici je automatski osvježen. |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Dodavanje nove darovne kartice u sustavu s nepravilnim datumima|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, no datum isteka stavi da je ranije od datuma aktivacije te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom: "Error date: Expiration date must be after Activation date."|
+| **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom: "Error date: Expiration date must be after Activation date." |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S02_C03 |
+| ------- | ---------- |
+| **Opis** | Dodavanje darovne kartice s nepravilnim unosom njezinog iznosa|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice koja je <=0 (npr. 0). <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom: "Input Error: Value input must be a number greater than 0."|
+| **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom: "Input Error: Value input must be a number greater than 0."|
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S02_C04 |
+| ------- | ---------- |
+| **Opis** | Dodavanje darovne kartice bez generiranog promo koda|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka te po želji upiše dodatan opis darovne kartice. <br> 4. Korisnik klikne na gumb "Save". |
+| **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom: "Promo code must be generated."|
+| **Stvarni rezultat** | Aplikacija sprema darovnu karticu.|
+| **Status** | Pao|
+
+| **Identifikator** | F11_S02_C05 |
+| ------- | ---------- |
+| **Opis** | Odustajanje od kreiranja nove darovne kartice|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** |1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Cancel". |
+| **Očekivani rezultat** | Aplikacija zatvara bočnu traku te se tablično prikazuju sve darovne kartice u sustavu.|
+| **Stvarni rezultat** | Aplikacija zatvara bočnu traku te se tablično prikazuju sve darovne kartice u sustavu.|
+| **Status** | Pao|
+
 ***
 ## 1.2. Izvještaj o provedenom testiranju
 ### Uvod
