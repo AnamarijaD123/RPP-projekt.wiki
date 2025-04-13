@@ -328,6 +328,24 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje sve korisnike kojima je uloga u sustavu Administrator.  |
 | **Status** | Prošao |
 
+| **Identifikator** | F02_S01_C14 |
+| ------- | ---------- |
+| **Opis** | Detaljni prikaz odabranog zaposlenika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik odabire jednog zaposlenika i klikne na gumb "Show".|
+| **Očekivani rezultat** | Aplikacija prikazuje sve podatke o odabranom korisniku u desnoj bočnoj traci.|
+| **Stvarni rezultat** | Aplikacija prikazuje sve podatke o odabranom korisniku u desnoj bočnoj traci. |
+| **Status** | Prošao |
+
+| **Identifikator** | F02_S01_C15 |
+| ------- | ---------- |
+| **Opis** | Detaljni prikaz zaposlenika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Employees". <br> 2. Korisnik klikne na gumb "Show".|
+| **Očekivani rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first".|
+| **Stvarni rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first". |
+| **Status** | Prošao |
+
 ***
 
 * ### F03- Administracija usluga
