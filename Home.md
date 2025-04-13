@@ -847,6 +847,62 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija radi grafički prikaz tretmana unutar odgovarajuće grupe, s jasno označenim nazivom grupe i točnim brojem puta koliko je svaki tretman unutar te grupe bio zatražen. |
 | **Status** | Prošao |
 
+***
+
+* ### F11 - Sustav darovnih kartica
+**SCENARIJ 1**
+
+| **NASLOV**                  | F11_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti zaposlenicima ispravan prikaz darovnih kartica.|
+| **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
+
+| **Identifikator** | F11_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". |
+| **Očekivani rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih darovnih kartica i njihovih podataka (ID, Value, Status, To Spend, Activation Date, Expiration Date, Redemption Date, Description, Promo Code). |
+| **Stvarni rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih darovnih kartica i njihovih podataka (ID, Value, Status, To Spend, Activation Date, Expiration Date, Redemption Date, Description, Promo Code). |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom promo kodu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik u predviđeno polje upisuje promo kod po kojem želi pronaći određenu karticu. |
+| **Očekivani rezultat** | Aplikacija u tabličnom prikazu prikaže darovnu karticu traženu prema upisanom promo kodu. |
+| **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže darovnu karticu traženu prema upisanom promo kodu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom nepostojećem promo kodu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik u predviđeno polje upisuje nepostojeći promo kod po kojem želi pronaći određenu karticu. |
+| **Očekivani rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S01_C04 |
+| ------- | ---------- |
+| **Opis** | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom datumu uzlazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik u predviđenom padajućem izborniku bira "Date ascending" za sortiranje po datumu uzlazno. |
+| **Očekivani rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane uzlazno po datumu. |
+| **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane uzlazno po datumu. |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S01_C05 |
+| ------- | ---------- |
+| **Opis** | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom datumu silazno|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik u predviđenom padajućem izborniku bira "Date descending" za sortiranje po datumu silazno. |
+| **Očekivani rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane silazno po datumu. |
+| **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane silazno po datumu. |
+| **Status** | Prošao |
+
+***
 ## 1.2. Izvještaj o provedenom testiranju
 ### Uvod
 * **Period provedbe** <br>
