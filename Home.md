@@ -1,0 +1,687 @@
+# 1. Sistemsko testiranje
+## 1.1. Plan testiranja
+### Uvod
+ **Svrha** <br>
+Svrha ovog dokumenta je definiranje i strukturiranje procesa testiranja desktop aplikacije GlamOffice razvijene u okviru kolegija Razvoj programskih proizvoda. Testni plan omogućava sustavan i organiziran pristup testiranju kako bi se osigurala stabilnost, sigurnost, funkcionalnost i učinkovitost aplikacije prije puštanja u stvarno korištenje.
+Dokument sadrži okvirnu strukturu testiranja, uključujući pristup, metodologije, obuhvat testiranja, odgovornosti tima i potrebne resurse.
+Testni plan će se koristiti tijekom cijele faze testiranja kao glavni vodič za provođenje testova, praćenje grešaka i donošenje odluka temeljenih na rezultatima testiranja. Također služi kao referenca svim dionicima projekta radi praćenja napretka i kvalitete proizvoda.
+
+ **Opseg** <br>
+Testiranjem će biti obuhvaćeni sljedeći funkcionalni i nefunkcionalni aspekti aplikacije GlamOffice:
+
+Funkcionalni zahtjevi koji će biti testirani:
+   * Prijava korisnika putem QR koda ili korisničkih podataka (F01)
+   * Administracija zaposlenicima i generiranje ID kartica (F02)
+   * CRUD operacije nad uslugama (F03)
+   * Rezervacija tretmana i slanje potvrda (F04)
+   * Recenzije korisnika i prikaz ocjena (F05)
+   * Upravljanje rasporedom zaposlenika (F06)
+   * Statistički prikaz potražnje (F07)
+   * Sustav darovnih kartica i PDF prikaz (F08)
+   * Slanje promotivnih ponuda putem e-maila (F09)
+
+Nefunkcionalni zahtjevi koji će biti testirani:
+* Izgled i upotrebljivost korisničkog sučelja (NFZ-1 do NFZ-5)
+* Performanse i odziv sustava pod opterećenjem (NFZ-6 do NFZ-10)
+* Kompatibilnost s različitim Windows okruženjima i bazama podataka (NFZ-11 do NFZ-13)
+* Sigurnost podataka i zaštita korisničkih informacija (NFZ-14 do NFZ-17)
+
+
+ **Dionici** <br>
+U procesu testiranja sudjeluju i/ili su zainteresirani sljedeći dionici:
+* Razvojni tim (Anamarija Dominiković, Nika Laštro, Katarina Uremović) <br>
+Odgovorni za implementaciju i otklanjanje prijavljenih grešaka te optimizaciju aplikacije.
+
+
+### Pristup
+ **Koraci provedbe** <br>
+Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
+1. Planiranje testiranja, što podrazumijeva definiranje rasporeda testiranja i utvrđivanje ciljeva testiranja
+2. Izvršavanje testnih scenarija
+3. Bilježenje rezultata
+4. Izvršavanje testova prihvatljivosti
+5. Bilježenje rezultata
+6. Izvršavanje procesa nefunkcionalnog testiranja
+7. Bilježenje rezultata
+8. Analiza programskog koda
+9. Bilježenje rezultata
+10. Izrada izvještaja
+ **Raspored testiranja** <br>
+*** Datum početka testiranja:** 4. travnja 2025. godine
+*** Datum završetka testiranja:** 15. travnja 2025. godine
+*** Kontrolne točke: **redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
+*** Rokovi:** predviđen završetak testiranja jest do 10. travnja 2025. godine, no tolerira se odstupanje od maksimalno 5 dana u izradi izvještaja i završetku projekta
+ **Testno okruženje** <br>
+* **Hardver: **laptop
+* **Softver:** sustav Windows 11
+* **Konfiguracija: ** računalo treba biti povezano s internetom zbog pristupa podatcima sa servera
+ **Alati i tehnologije** <br>
+Od alata i tehnologija upotrebljavat će se Visual Studio s instaliranim alatima poput ReqNRoll-a za upravljanje zahtjevima i dokumentaciju korisničkih scenarija, SonarQube-a za analizu kvalitete koda i otkrivanje potencijalnih grešaka, FlaUI-ja za automatizirano UI testiranje Windows aplikacija te Gherkina za pisanje testnih scenarija u razumljivom jeziku koji povezuje poslovne zahtjeve s automatiziranim testovima.
+ **Metrike** <br>
+* **Gustoća grešaka: ** definira se broj grešaka na 1000 linija koda
+* **Pokrivenost testovima: ** svaka funkcionalnost treba imati minimalno 5 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti
+* **Stopa prolaska/pada testova: ** tolerirat će se do 40% palih testova
+ **Izvještavanje** <br>
+* **Način izvještavanja: ** redoviti izvještaji na dnevnoj bazi koji se dodaju na Wiki stranicu u GitHub repozitoriju, instantno obavještavanje o identificiranim greškama i eventualnim promjenama u testiranju
+ **Testni tim** <br>
+* Anamarija Dominiković
+* Nika Laštro
+* Katarina Uremović
+
+Sve članice tima su u ulogama developera, testnih inženjera i testnih analitičara
+ **Kriterij uspjeha** <br>
+* Bugovi niskog prioriteta mogu biti poznati, ali ne smiju utjecati na osnovnu funkcionalnost
+* U trenutku puštanja programskog rješenja ne smije biti kritičnih i visokih grešaka koje se nisu riješile
+* Svi testovi se moraju proći
+* Prolazak nekritičnih testova mora biti preko 65%
+
+### Testovi
+
+***
+
+* ### F01 - Prijava korisnika
+**SCENARIJ 1**
+
+| **NASLOV**                  | F01_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti prijavu korisnika pomoću skeniranja QR koda ili unosom korisničkog imena i lozinke, uz kontrolu pristupa prema ulozi korisnika. |
+| **PREDUVJETI**| Korisnik ima valjani račun u sustavu i funkcionalnu kameru. |
+
+| **Identifikator** | F01_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Neispravni korisnički podaci |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik upisuje "user"(nepostojeći korisnik) u polje za upis korisničkog imena <br> 3. Korisnik unosi lozinku "123" u polje za unos lozinke <br> 4. Korisnik klikne gumb "Log In"|
+| **Očekivani rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" tj. poruku da su podaci neispravni. |
+| **Stvarni rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" što je u skladu s očekivanim rezultatom |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Ispravno uneseni podaci administratora |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik upisuje "admin"(postojeći administrator) u polje za upis korisničkog imena <br> 3. Korisnik unosi lozinku "rpp" u polje za unos lozinke <br> 4. Korisnik klikne gumb "Log In"|
+| **Očekivani rezultat** | Aplikacija preusmjerava korisnika na početni ekran, na kojemu piše "Welcome admin (Role: 1)" |
+| **Stvarni rezultat** | Aplikacija preusmjerava korisnika na početni ekran, na kojemu piše "Welcome admin (Role: 1)" |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F01_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Ispravno uneseni podaci zaposlenika |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik upisuje "anda"(postojeći zaposlenik) u polje za upis korisničkog imena <br> 3. Korisnik unosi lozinku "9tAZZT6b" u polje za unos lozinke <br> 4. Korisnik klikne gumb "Log In"|
+| **Očekivani rezultat** | Aplikacija preusmjerava korisnika na početni ekran, na kojemu piše "Welcome anda (Role: 2)" |
+| **Stvarni rezultat** | Aplikacija preusmjerava korisnika na početni ekran, na kojemu piše "Welcome anda (Role: 2)" |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C04 |
+| ------- | ---------- |
+| **Opis** | Neispravan QR kod |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu skeniranjem QR koda <br> 2. Korisnik odabire kameru <br> 3. Korisnik klikne na gumb "Start camera" <br> 4. Korisnik postavi neispravan QR kod ispred kamere i čeka da se skenira |
+| **Očekivani rezultat** | Aplikacija ostaje na formi za prijavu i ispiše poruku o neispravnom QR kodu - "The QR code is invalid or does not contain correct data" |
+| **Stvarni rezultat** | Aplikacija ostaje na formi za prijavu i ispiše poruku o neispravnom QR kodu - "The QR code is invalid or does not contain correct data" |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C05 |
+| ------- | ---------- |
+| **Opis** | Ispravan QR kod |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu skeniranjem QR koda <br> 2. Korisnik odabire kameru <br> 3. Korisnik klikne na gumb "Start camera" <br> 4. Korisnik postavi ispravan QR kod ispred kamere i čeka da se skenira |
+| **Očekivani rezultat** | Aplikacija gasi kameru i preusmjerava korisnika na početni ekran, na kojemu piše "Welcome <ime_korisnika> (Role: <broj_uloge>)" |
+| **Stvarni rezultat** | Aplikacija gasi kameru i preusmjerava korisnika na početni ekran, na kojemu piše "Welcome <ime_korisnika> (Role: <broj_uloge>)" |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C06 |
+| ------- | ---------- |
+| **Opis** | Prazna polja za unos korisničkih podataka |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik klikne gumb "Log In"|
+| **Očekivani rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Enter username and password" tj. poruku da su podaci nisu upisani |
+| **Stvarni rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Enter username and password" tj. poruku da su podaci nisu upisani |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C07 |
+| ------- | ---------- |
+| **Opis** | Klik na opciju "Scan QR Code" vodi korisnika na formu za prijavu skeniranjem QR koda |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću QR koda|
+| **Očekivani rezultat** | Aplikacija preusmjeri korisnika na formu za prijavu skeniranjem QR koda |
+| **Stvarni rezultat** |  Aplikacija preusmjeri korisnika na formu za prijavu skeniranjem QR koda |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C08 |
+| ------- | ---------- |
+| **Opis** | Klik na opciju "Enter username and password" vodi korisnika na formu za prijavu unosom korisničkih podataka |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu unosom korisničkih podataka |
+| **Očekivani rezultat** | Aplikacija preusmjeri korisnika na formu za prijavu unosom korisničkih podataka |
+| **Stvarni rezultat** | Aplikacija preusmjeri korisnika na formu za prijavu unosom korisničkih podataka |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C09 |
+| ------- | ---------- |
+| **Opis** | Klik na gumb "Start camera" pali kameru |
+| **Preduvjeti** | Korisnik se nalazi na formi za skeniranje QR koda |
+| **Popis testnih koraka** | 1. Korisnik odabire kameru iz padajućeg izbornika <br> 2. Korisnik klikne gumb "Start camera" |
+| **Očekivani rezultat** | Aplikacija pokrene kameru i prikaže sliku |
+| **Stvarni rezultat** | Aplikacija pokrene kameru i prikaže sliku  |
+| **Status** | Prošao |
+
+| **Identifikator** | F01_S01_C10 |
+| ------- | ---------- |
+| **Opis** | Izlaskom iz forme za prijavu skeniranjem QR koda gasi kameru |
+| **Preduvjeti** | Korisnik se nalazi na formi za skeniranje QR koda |
+| **Popis testnih koraka** | 1. Korisnik odabere kameru iz padajućeg izbornika <br> 2. Korisnik klikne gumb "Start camera" <br> 3. Korisnik odabere drugu kameru koja nije funkcionalna iz padajućeg izbornika <br> 4. Korisnik klikne gumb "Start camera" <br> 5. Korisnik klikne gumb "Cancel" |
+| **Očekivani rezultat** | Aplikacija ugasi kameru i odvede korisnika na ekran za biranje načina prijave. |
+| **Stvarni rezultat** | Aplikacija ne ugasi kameru, ali odvede korisnika na ekran za biranje načina prijave.  |
+| **Status** | Pao |
+
+**SCENARIJ 2**
+| **NASLOV**                  | F01_S02 |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti odjavu korisnika |
+| **PREDUVJETI**| Korisnik ima valjani račun u sustavu i funkcionalnu kameru. |
+
+| **Identifikator** | F01_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Odjava korisnika |
+| **Preduvjeti** | Korisnik je prijavljen u sustav |
+| **Popis testnih koraka** | 1. Korisnik odabire gumb za otvaranje izbornika s desne strane <br> 2. Korisnik klikne na gumb "Logout" <br> 3. Korisnik klikne na odabir "Yes" |
+| **Očekivani rezultat** | Aplikacija preusmjerava na ekran za biranje načina prijave |
+| **Stvarni rezultat** |  Aplikacija preusmjerava na ekran za biranje načina prijave  |
+| **Status** | Prošao |
+
+***
+* ### F03- Administracija usluga
+
+### SCENARIJ 1 
+
+| *NASLOV*                  | F03_S01  |
+|----------------------------|----------------|
+| *SVRHA*                  | Omogućiti ispravno dodavanje nove usluge u bazu podataka.  |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u sustav. |
+
+| *Identifikator* | F03_S01_CO1|
+| ------- | ---------- |
+| *Opis* | Testiranje unosa nove usluge sa svim ispravnim podacima. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti sva polja sa ispravnim podacima <br> 4. Kliknuti gumb "Save"  |
+| *Očekivani rezultat* | Sustav sprema novu uslugu i prikazuje ju u popisu usluga. |
+| *Stvarni rezultat* | Sustav sprema novu uslugu i u tablici prikazuje novu uslugu sa svim unešenim podacima. |
+| *Status* | Prošao |
+
+
+| *Identifikator* | F03_S01_CO2|
+| ------- | ---------- |
+| *Opis* | Testiranje unosa nove usluge samo sa obaveznim podacima, što su naziv, cijena i trajanje. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke samo u polja Name, Price i Duration. <br> 4. Kliknuti gumb "Save"  |
+| *Očekivani rezultat* | Sustav sprema novu uslugu i prikazuje novu uslugu s unešenim podacima. |
+| *Stvarni rezultat* | Sustav sprema novu uslugu i u tablici prikazuje novu uslugu s unešenim podacima. |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S01_CO3|
+| ------- | ---------- |
+| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, naziv. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Name. <br> 4. Kliknuti gumb "Save"  |
+| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S01_CO4|
+| ------- | ---------- |
+| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, cijena. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Price. <br> 4. Kliknuti gumb "Save"  |
+| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S01_CO5|
+| ------- | ---------- |
+| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, trajanje. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Duration. <br> 4. Kliknuti gumb "Save"  |
+| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Status* | Prošao |
+
+
+| *Identifikator* | F03_S01_CO6|
+| ------- | ---------- |
+| *Opis* | Testiranje pokušaja dodavanja usluge koja već postoji u bazi. |
+| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja. <br> 4. Kliknuti gumb "Save" <br> 5. Kliknuti na gumb "Add" <br> 6. Unijeti iste podatke. <br> 7. Kliknuti na gumb "Save"   |
+| *Očekivani rezultat* | Sustav prikazuje poruku o pogrešci "Treatment with this name already exists." |
+| *Stvarni rezultat* | Sustav sprema duplikat usluge. |
+| *Status* | Pao |
+
+| *Identifikator* | F03_S01_CO7|
+| ------- | ---------- |
+| *Opis* | Testiranje gumba za odustajanje od unosa nove usluge. |
+| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
+| *Očekivani rezultat* | Sustav zatvara prozor za dodavnje nove usluge. |
+| *Stvarni rezultat* | Sustav zatvara prozor za dodavanje nove usluge. |
+| *Status* | Prošao |
+
+### SCENARIJ 2
+
+| *NASLOV*                  | F03_S02 |
+|----------------------------|----------------|
+| *SVRHA*                  | Sustav treba omogućiti prikaz podataka pojedinog proizvoda.  |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik treba biti prijavljen u sustav te postoji barem jedna usluga u sustavu. |
+
+| *Identifikator* | F03_S02_CO1 |
+| ------- | ---------- |
+| *Opis* | Otvaranje detaljnih podataka o usluzi nakon odabira usluge. |
+| *Popis testnih koraka* |  1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" |
+| *Očekivani rezultat* | Sustav otvara podatke o usluzi. |
+| *Stvarni rezultat* | Sustav otvara podatke o usluzi |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S02_CO2 |
+| ------- | ---------- |
+| *Opis* | Otvaranje detaljnih podataka bez odabira željene usluge. |
+| *Popis testnih koraka* |  1. Kliknuti gumb "Show" |
+| *Očekivani rezultat* | Sustav otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| *Stvarni rezultat* |  Sustav otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| *Status* | Prošao |
+
+
+### SCENARIJ 3
+
+| *NASLOV*                  | F03_S03  |
+|----------------------------|----------------|
+| *SVRHA*                  |  Sustav treba omogućiti izmijenu podataka o uslugama i pravilno spremiti promjene. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u sustav i postoji barem jedna usluga u sustavu. |
+
+| *Identifikator* | F03_S03_CO1 |
+| ------- | ---------- |
+| *Opis* | Promjena cijene postojoće usluge. |
+| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Unijeti novu cijenu proizvoda. <br> 5. Kliknuti gumb "Save" |
+| *Očekivani rezultat* | Sustav ažurira podatke o usluzi. |
+| *Stvarni rezultat* | Sustav ažurira podatke o usluzi. |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S03_CO2 |
+| ------- | ---------- |
+| *Opis* | Brisanje obaveznih podataka i poušaj spremanja. |
+| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Izbrisati naziv usluge. <br> 5. Kliknuti gumb "Save" |
+| *Očekivani rezultat* | Sustav treba otvoriti Message Box sa porukom "Name, Price and Duration fields are required.". |
+| *Stvarni rezultat* | Sustav ažurira podatke. |
+| *Status* | Pao |
+
+| *Identifikator* | F03_S03_CO3|
+| ------- | ---------- |
+| *Opis* | Testiranje gumba za odustjanje od ažuriranja podataka usluge. |
+| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
+| *Očekivani rezultat* | Sustav zatvara prozor za dodavnje nove usluge. |
+| *Stvarni rezultat* | Sustav zatvara prozor za dodavanje nove usluge. |
+| *Status* | Prošao |
+
+***
+
+* ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
+**SCENARIJ 1**
+| **NASLOV**                  | F07_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti administratorima kreiranje rasporeda za svakog zaposlenika. |
+| **PREDUVJETI**| Administrator je prijavljen u aplikaciju |
+
+| **Identifikator** | F07_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Prazna i neodabrana polja za unos stavke rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da moraju biti ispunjena polja. |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da se moraju biti ispunjena polja.|
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Neispravan format radnih sati |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu <br> 3. Korisnik odabire zaposlenika <br> 4. Korisnik ne upisuje format sati koji je u obliku HH:mm <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da je format vremena neispravan. |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da je format vremena neispravan. |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S01_C03 |
+| ------- | ---------- |
+| **Opis** | Ispravan prikaz popisa dana padajućem izborniku. |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika |
+| **Očekivani rezultat** | Aplikacija prikazuje popis dana u tjednu|
+| **Stvarni rezultat** | Aplikacija prikazuje popis dana u tjednu |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S01_C04 |
+| ------- | ---------- |
+| **Opis** | Ispravan prikaz popisa zaposlenika u padajućem izborniku. |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire zaposlenika iz padajućeg izbornika <br> |
+| **Očekivani rezultat** | Aplikacija prikazuje popis zaposlenika. |
+| **Stvarni rezultat** | Aplikacija ne prikazuje imena i prezimena zaposlenika. |
+| **Status** | Pao |
+
+| **Identifikator** | F07_S01_C05 |
+| ------- | ---------- |
+| **Opis** | Uneseno vrijeme početka nije unutar radnog vremena |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika <br> 3. Korisnik odabire zaposlenika iz padajućeg izbornika <br> 3. Korisnik upisuje vrijeme početka 03:00 <br> 4. Korisnik upisuje vrijeme završetka 12:00 <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S01_C06 |
+| ------- | ---------- |
+| **Opis** | Uneseno vrijeme završetka nije unutar radnog vremena |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika <br> 3. Korisnik odabire zaposlenika iz padajućeg izbornika <br> 3. Korisnik upisuje vrijeme početka 12:00 <br> 4. Korisnik upisuje vrijeme završetka 22:00 <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S01_C07 |
+| ------- | ---------- |
+| **Opis** | Svi podaci su ispravno odabrani i uneseni |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika <br> 3. Korisnik odabire zaposlenika iz padajućeg izbornika <br> 3. Korisnik upisuje vrijeme početka 08:00 <br> 4. Korisnik upisuje vrijeme završetka 12:00 <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija dodaje stavku rasporeda na prikaz rasporeda u odgovarajući dan s ispravnim podacima |
+| **Stvarni rezultat** | Aplikacija dodaje stavku rasporeda na prikaz rasporeda u odgovarajući dan s ispravnim podacima |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F07_S01_C08 |
+| ------- | ---------- |
+| **Opis** | Vrijeme početka rada je kasnije od vremena završetka |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika <br> 3. Korisnik odabire zaposlenika iz padajućeg izbornika <br> 3. Korisnik upisuje vrijeme početka 11:00 <br> 4. Korisnik upisuje vrijeme završetka 10:00 <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da vrijeme početka ne može biti veće od vremena završetka. |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da vrijeme početka ne može biti veće od vremena završetka.  |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F07_S01_C09 |
+| ------- | ---------- |
+| **Opis** | Ne dopušta se dodavanje zaposlenika na dan rasporeda za koji već postoji unos u rasporedu. |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik odabire dan u tjednu iz padajućeg izbornika <br> 3. Korisnik odabire zaposlenika iz padajućeg izbornika <br> 3. Korisnik upisuje vrijeme početka >= 7:00 <br> 4. Korisnik upisuje vrijeme završetka <= 20:00 <br> 5. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku o grešci |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku o grešci |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F07_S01_C10 |
+| ------- | ---------- |
+| **Opis** | Gumb "Odustani" od bočnog panela za dodavanje stavke rasporeda zatvara taj panel. |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Add" <br> 2. Korisnik klikne gumb "Cancel" |
+| **Očekivani rezultat** | Aplikacija zatvara bočni panel. |
+| **Stvarni rezultat** |  Aplikacija zatvara bočni panel. |
+| **Status** | Prošao |
+
+**SCENARIJ 2**
+| **NASLOV**                  | F07_S02  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti administratorima ažuriranje rasporeda svake stavke rasporeda |
+| **PREDUVJETI**| Administrator je prijavljen u aplikaciju |
+
+| **Identifikator** | F07_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Uneseno vrijeme nije unutar radnog vremena |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na neku stavku rasporeda <br> 2. Korisnik klikne na gumb "Edit" <br> 3. Korisnik mijenja početak radnog vremena u 04:00 <br> 4. Korisnik klikne gumb "Save Schedule" |
+| **Očekivani rezultat** | Aplikacija ne ažurira stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Stvarni rezultat** | Aplikacija ne ažurira stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Ispravno prikazivanje podataka dana, zaposlenika i radnog vremena odabrane stavke rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na neku stavku rasporeda <br> 2. Korisnik klikne na gumb "Edit" |
+| **Očekivani rezultat** | Aplikacija prikazuje ispravan dan i zaposlenika, ali bez mogućnosti mijenjanja tih podataka, dok je vrijeme isto tako prikazano, ali se njegove vrijednosti mogu mijenjati. |
+| **Stvarni rezultat** | Aplikacija prikazuje ispravan dan, no ime i prezime zaposlenika nije vidljivo. Te podatke nije moguće mijenjati, dok se vrijeme ispravno prikazuje i njegove vrijednosti se mogu mijenjati. |
+| **Status** | Pao |
+
+| **Identifikator** | F07_S02_C03 |
+| ------- | ---------- |
+| **Opis** | Ispravno uneseno radno vrijeme odabranog zaposlenika |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na neku stavku rasporeda <br> 2. Korisnik klikne na gumb "Edit" <br> 3. Korisnik promijeni početak radnog dana u 07:00 <br> 4. Korisnik promijeni završetak radnog dana 11:00 |
+| **Očekivani rezultat** | Aplikacija prikazuje poruku o uspješnoj izmjeni podataka zaposlenika i ažurira stavku na prikazu rasporeda. |
+| **Stvarni rezultat** |Aplikacija prikazuje poruku o uspješnoj izmjeni podataka zaposlenika i ažurira stavku na prikazu rasporeda. |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S02_C04 |
+| ------- | ---------- |
+| **Opis** | Vrijeme početka rada je kasnije od vremena završetka |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na neku stavku rasporeda <br> 2. Korisnik klikne na gumb "Edit" <br> 3. Korisnik promijeni početak radnog dana u 11:00 <br> 4. Korisnik promijeni završetak radnog dana 09:00 |
+| **Očekivani rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Stvarni rezultat** | Aplikacija ne dodaje stavku rasporeda na prikaz rasporeda i ispisuje poruku da radno vrijeme mora biti između 07:00 - 20:00 |
+| **Status** | Prošao |
+
+**SCENARIJ 3**
+| **NASLOV**                  | F07_S03  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti administratorima brisanje svake stavke rasporeda |
+| **PREDUVJETI**| Administrator je prijavljen u aplikaciju |
+
+| **Identifikator** | F07_S03_C01 |
+| ------- | ---------- |
+| **Opis** | Nije odabrana stavka rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na gumb "Delete" |
+| **Očekivani rezultat** | Aplikacija ispisuje poruku da se mora odabrati stavka rasporeda za brisanje. |
+| **Stvarni rezultat** | Aplikacija ispisuje poruku da se mora odabrati stavka rasporeda za brisanje. |
+| **Status** | Prošao |
+
+| **Identifikator** | F07_S03_C02 |
+| ------- | ---------- |
+| **Opis** | Odabrana je stavka rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored za sljedeći tjedan |
+| **Popis testnih koraka** | 1. Korisnik klikne na stavku rasporeda koju želi obrisati <br> 2. Korisnik klikne na gumb "Delete" <br> 3. Korisnik klikne na gumb "Yes" |
+| **Očekivani rezultat** | Aplikacija ažurira prikaz i briše stavku koja je odabrana. |
+| **Stvarni rezultat** |  Aplikacija ažurira prikaz i briše stavku koja je odabrana.|
+| **Status** | Prošao |
+
+
+**SCENARIJ 4**
+| **NASLOV**                  | F07_S04  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti administratorima prikaz rasporeda pojedinačnih zaposlenika, kao i zajednički prikaz rasporeda svih zaposlenika. |
+| **PREDUVJETI**| Administrator je prijavljen u aplikaciju |
+
+| **Identifikator** | F07_S04_C01 |
+| ------- | ---------- |
+| **Opis** | Odabran je zaposlenik u padajućem izborniku za prikaz pojedinačnog rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored |
+| **Popis testnih koraka** | 1. Korisnik klikne na zaposlenika "Anđela Vuleta" <br> 2. Korisnik klikne gumb "Apply" |
+| **Očekivani rezultat** | Aplikacija ažurira prikaz rasporeda za zaposlenika "Anđela Vuleta". |
+| **Stvarni rezultat** | Aplikacija ne prikazuje imena i prezimena zaposlenika, zbog čega administrator ne može točno odabrati zaposlenika "Anđela Vuleta". |
+| **Status** | Pao |
+
+
+| **Identifikator** | F07_S04_C02 |
+| ------- | ---------- |
+| **Opis** | Nisu odabrani zaposlenici za prikaz pojedinačnog rasporeda |
+| **Preduvjeti** | Korisnik se nalazi na formi za raspored |
+| **Popis testnih koraka** | 1. Korisnik klikne gumb "Show next week" <br> 2. Korisnik klikne gumb "Show previous week" |
+| **Očekivani rezultat** | Aplikacija ispravno prikazuje raspored za sve zaposlenike |
+| **Stvarni rezultat** | Aplikacija ispravno prikazuje raspored za sve zaposlenike |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F07_S04_C03 |
+| ------- | ---------- |
+| **Opis** | Ispravno prikazivanje datuma rasporeda za trenutni tjedan |
+| **Preduvjeti** | Korisniku je prikazan izbornik |
+| **Popis testnih koraka** | 1. Korisnik klikne na opciju izbornika "Schedule" <br>  |
+| **Očekivani rezultat** | Aplikacija ispravno prikazuje datum za trenutni tjedan |
+| **Stvarni rezultat** | Aplikacija ne prikazuje ispravno datum za trenutni tjedan |
+| **Status** | Pao |
+
+
+| **Identifikator** | F07_S04_C04 |
+| ------- | ---------- |
+| **Opis** | Ispravno prikazivanje datuma rasporeda za sljedeći tjedan |
+| **Preduvjeti** | Korisniku je prikazan izbornik |
+| **Popis testnih koraka** | 1. Korisnik klikne na opciju izbornika "Schedule" <br> 2. Korisnik klikne na gumb "Show next week" |
+| **Očekivani rezultat** | Aplikacija ispravno prikazuje datum za sljedeći tjedan |
+| **Stvarni rezultat** | Aplikacija ne prikazuje ispravno datum za sljedeći tjedan |
+| **Status** | Pao |
+
+***
+
+* ### F09 - Statistički prikaz potražnje za kozmetičkim tretmanima
+**SCENARIJ 1**
+| **NASLOV**                  | F09_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti svim korisnicima prikaz statistike tretmana |
+| **PREDUVJETI**| Korisnik je prijavljen u sustav |
+
+| **Identifikator** | F09_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Prikaz statistike grupa tretmana je uspješan |
+| **Preduvjeti** | Korisnik je kliknuo gumb za otvaranje izbornika |
+| **Popis testnih koraka** | 1. Korisnik je kliknuo opciju izbornika "Treatment statistics" |
+| **Očekivani rezultat** | Aplikacija vizualno prikazuje koliko je svaka grupa tretmana bila tražena u odnosu na ostale.|
+| **Stvarni rezultat** | Aplikacija vizualno prikazuje koliko je svaka grupa tretmana bila tražena u odnosu na ostale. |
+| **Status** | Prošao |
+
+| **Identifikator** | F09_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Prikaz statistike tretmana je uspješan |
+| **Preduvjeti** | Korisnik je kliknuo gumb za otvaranje izbornika |
+| **Popis testnih koraka** | 1. Korisnik je kliknuo opciju izbornika "Treatment statistics" |
+| **Očekivani rezultat** | Aplikacija radi grafički prikaz tretmana unutar odgovarajuće grupe, s jasno označenim nazivom grupe i točnim brojem puta koliko je svaki tretman unutar te grupe bio zatražen. |
+| **Stvarni rezultat** | Aplikacija radi grafički prikaz tretmana unutar odgovarajuće grupe, s jasno označenim nazivom grupe i točnim brojem puta koliko je svaki tretman unutar te grupe bio zatražen. |
+| **Status** | Prošao |
+
+## 1.2. Izvještaj o provedenom testiranju
+### Uvod
+* **Period provedbe** <br>
+Testiranje je provedeno od 11.04. do 15.04.
+* **Uključene osobe** <br>
+Osobe uključene u testiranje:
+   *   Anamarija Dominiković
+   *   Katarina Uremović
+   *   Nika Laštro
+* **Referenca na dokument plana testiranja na temelju kojeg se testiranje
+provodilo** <br>
+Dokument plana testiranja se nalazi [ovdje](#plan-testiranja).
+* **Opis tijeka testiranja** 
+1.   Priprema za testiranje - određivanje odgovornosti unutar tima i definiranje strukture dokumenta i tablica radi ujednačavanja i standardizacije
+2.   Kreiranje testnih slučajeva - svaka osoba je kreirala scenarije i testne slučajeve za svoju funkcionalnost
+3.   Provedba testnih slučajeva - svaki testni slučaj je proveden i njegova uspješnost je dokumentirana
+4.   Analiza rezultata provedenih testova - zajednička procjena svih rezultata testiranja
+5.   Finalizacija dokumentacije - zajednički pregled čitave dokumentacije i ispravljanje grešaka
+* **Obrazloženje eventualnih odstupanja od plana** <br>
+Nije bilo odstupanja od prvobitnog plana.
+### Rezultati testiranja
+* ### F01 - Prijava korisnika
+
+***
+
+
+**F01_S01**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Neispravni korisnički podaci | Nika Laštro | Prošao |
+| S01_C02 | Ispravno uneseni podaci administratora | Nika Laštro | Prošao |
+| S01_C03 | Ispravno uneseni podaci zaposlenika | Nika Laštro | Prošao |
+| S01_C04 | Neispravan QR kod | Nika Laštro | Prošao |
+| S01_C05 | Ispravan QR kod | Nika Laštro | Prošao |
+| S01_C06 | Prazna polja za unos korisničkih podataka | Nika Laštro | Prošao |
+| S01_C07 | Klik na opciju "Scan QR Code" vodi korisnika na formu za prijavu skeniranjem QR koda | Nika Laštro | Prošao |
+| S01_C08 | Klik na opciju "Enter username and password" vodi korisnika na formu za prijavu unosom korisničkih podataka | Nika Laštro | Prošao |
+| S01_C09 | Klik na gumb "Start camera" pali kameru | Nika Laštro | Prošao |
+| S01_C10 | Izlaskom iz forme za prijavu skeniranjem QR koda gasi kameru | Nika Laštro | Pao |
+
+
+**F01_S02**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S02_C01 | Odjava korisnika | Nika Laštro | Prošao |
+
+* ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
+
+
+**F07_S01**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Prazna i neodabrana polja za unos stavke rasporeda | Nika Laštro | Prošao |
+| S01_C02 | Neispravan format radnih sati | Nika Laštro | Prošao |
+| S01_C03 | Ispravan prikaz popisa dana u padajućem izborniku | Nika Laštro | Prošao |
+| S01_C04 | Ispravan prikaz popisa zaposlenika u padajućem izborniku | Nika Laštro | Pao |
+| S01_C05 | Uneseno vrijeme početka nije unutar radnog vremena | Nika Laštro | Prošao | 
+| S01_C06 | Uneseno vrijeme završetka nije unutar radnog vremena | Nika Laštro | Prošao |
+| S01_C07 | Svi podaci su ispravno odabrani i uneseni | Nika Laštro | Prošao |
+| S01_C08 | Vrijeme početka rada je kasnije od vremena završetka | Nika Laštro | Prošao |
+| S01_C09 | Ne dopušta se dodavanje zaposlenika na dan rasporeda za koji već postoji unos u rasporedu. | Nika Laštro | Prošao | 
+| S01_C10 | Gumb "Odustani" od bočnog panela za dodavanje stavke rasporeda zatvara taj panel. | Nika Laštro | Prošao |
+
+**F07_S02**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S02_C01 | Uneseno vrijeme nije unutar radnog vremena | Nika Laštro | Prošao |
+| S02_C02 | Ispravno prikazivanje podataka dana, zaposlenika i radnog vremena odabrane stavke rasporeda | Nika Laštro | Pao |
+| S02_C03 | Ispravno uneseno radno vrijeme odabranog zaposlenika | Nika Laštro | Prošao |
+| S02_C04 | Vrijeme početka rada je kasnije od vremena završetka | Nika Laštro | Prošao | 
+
+
+**F07_S03**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S03_C01 | Nije odabrana stavka rasporeda | Nika Laštro | Prošao |
+| S03_C02 | Odabrana je stavka rasporeda | Nika Laštro | Prošao |
+
+
+**F07_S04**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S04_C01 | Odabran je zaposlenik u padajućem izborniku za prikaz pojedinačnog rasporeda | Nika Laštro | Pao |
+| S04_C02 | Nisu odabrani zaposlenici za prikaz pojedinačnog rasporeda | Nika Laštro | Prošao | 
+| S04_C03 | Ispravno prikazivanje datuma rasporeda za trenutni tjedan | Nika Laštro | Pao |
+| S04_C04 | Ispravno prikazivanje datuma rasporeda za sljedeći tjedan | Nika Laštro | Pao |
+
+* ### F09 - Statistički prikaz potražnje za kozmetičkim tretmanima
+
+**F09_S01**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Prikaz statistike grupa tretmana je uspješan | Nika Laštro | Prošao |
+| S01_C02 | Prikaz statistike tretmana je uspješan | Nika Laštro | Prošao |
+
+
+### Pronađeni nedostatci
+
+| **ID** | **ID testnog slučaja** | **Opis** | **Koraci za reprodukciju** | **Ozbiljnost** | **Prioritet** |
+|--- | --- | --- | --- | --- | --- |
+| #1 | F01_S01_C10 | Prilikom napuštanja ekrana za skeniranje QR koda, kamera se treba automatski isključiti budući da više nije potrebna za skeniranje, ali ona se u određenim slučajevima ne ugasi. | 1. Otvori formu za biranje opcije prijave <br> 2. Odaberi opciju prijave skeniranjem QR koda <br> 3. Odaberi kameru koja funkcionira <br> 4. Klikni gumb "Start camera" <br> 5. Odaberi kameru koja ne radi <br> 6. Klikni gumb "Start camera" <br> 7. Klikni gumb "Cancel" | Srednja | Srednji |
+| #2 | F07_S01_C04 | Prilikom dodavanja zaposlenika, padajući izbornik ne prikazuje imena i prezimena zaposlenika, iako je moguće odabrati zaposlenika iz liste. | 1. Prijaviti se u sustav kao administrator <br> 2. U izborniku odabrati opciju "Schedule" <br> 3. Kliknuti gumb "Show next week" <br> 4. Kliknuti gumb "Add" <br> 5. Kliknuti padajući izbornik za zaposlenike | Srednja | Visoka |
+| #3 | F07_S02_C02 | Pri ažuriranju stavke rasporeda, u formi za ažuriranje trebaju biti prikazani ime i prezime zaposlenika koji je povezan s odabranom stavkom. Međutim, polje za ime i prezime je prazno. | 1. Prijaviti se u sustav kao administrator <br> 2. U izborniku odabrati opciju "Schedule" <br> 3. Kliknuti gumb "Show next week" <br> 4. Odabrati stavku rasporeda <br> 5. Kliknuti gumb "Edit" | Niska | Nizak |
+| #4 | F07_S04_C01 | U padajućem izborniku za odabir zaposlenika trebala bi se prikazivati imena i prezimena zaposlenika, kako bi admin mogao odabrati specifičnog zaposlenika, no imena i prezimena nisu vidljiva. | 1. Prijaviti se u sustav kao administrator <br> 2. U izborniku odabrati opciju "Schedule" <br> 3. Kliknuti padajući izbornik | Niska | Srednji |
+| #5 | F07_S04_C03 | Kod pregleda rasporeda za trenutni tjedan, datum iznad rasporeda bi trebao biti trenutni datum od ponedjeljka do nedjelje, no prikazuje se uvijek isti datum bez obzira koji je tjedan | 1. Prijaviti se u sustav <br> 2. U izborniku odabrati opciju "Schedule" | Srednja | Srednji |
+| #6 | S07_S04_C04 |  Kod pregleda rasporeda za sljedeći tjedan, datum iznad rasporeda bi trebao biti trenutni datum od ponedjeljka do nedjelje, no prikazuje se uvijek isti datum bez obzira koji je tjedan | 1. Prijaviti se u sustav <br> 2. U izborniku odabrati opciju "Schedule" <br> 3. Kliknuti gumb "Show next week" | Srednja | Srednji | 
+
+### Zaključak
+
+
+# 2. Testiranje prihvatljivosti 
+# 3. Nefunkcionalno testiranje
+# 4. Analiza programskog kôda 
+
