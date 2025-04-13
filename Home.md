@@ -3,7 +3,7 @@
 ### Uvod
  **Svrha** <br>
 Svrha ovog dokumenta je definiranje i strukturiranje procesa testiranja desktop aplikacije GlamOffice razvijene u okviru kolegija Razvoj programskih proizvoda. Testni plan omogućava sustavan i organiziran pristup testiranju kako bi se osigurala stabilnost, sigurnost, funkcionalnost i učinkovitost aplikacije prije puštanja u stvarno korištenje.
-Dokument sadrži okvirnu strukturu testiranja, uključujući pristup, metodologije, obuhvat testiranja, odgovornosti tima i potrebne resurse.
+Dokument sadrži okvirnu strukturu testiranja funkcionalnosti koje su određene članice tima, izuzev funkcionalnih zahtjeva pod šiframa F04, F08 i F10 iz Readme.md dokumenta kolegija Razvoj programskih proizvoda koje je razvijao kolega, implementirale u sklopu kolegija Razvoj programskih proizvoda, uključujući pristup, metodologije, obuhvat testiranja, odgovornosti tima i potrebne resurse.
 Testni plan će se koristiti tijekom cijele faze testiranja kao glavni vodič za provođenje testova, praćenje grešaka i donošenje odluka temeljenih na rezultatima testiranja. Također služi kao referenca svim dionicima projekta radi praćenja napretka i kvalitete proizvoda.
 
  **Opseg** <br>
@@ -65,7 +65,7 @@ Od alata i tehnologija upotrebljavat će se Visual Studio s instaliranim alatima
 
  **Metrike** <br>
 * **Gustoća grešaka:** definira se broj grešaka na 1000 linija koda
-* **Pokrivenost testovima:** svaka funkcionalnost treba imati minimalno 3 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti funkcionalnosti
+* **Pokrivenost testovima:** svaka funkcionalnost treba imati minimalno 3 scenarija, a svaki scenarij minimalno 5 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti funkcionalnosti
 * **Stopa prolaska/pada testova:** tolerirat će se do 40% palih testova
 
  **Izvještavanje** <br>
@@ -490,222 +490,221 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 1**
 
-| *NASLOV*                  | F03_S01  |
+| **NASLOV**                  | F03_S01  |
 |----------------------------|----------------|
-| *SVRHA*                  | Omogućiti ispravno dodavanje nove usluge u bazu podataka.  |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
+| **SVRHA**                  | Omogućiti ispravno dodavanje nove usluge u bazu podataka.  |
+| **PREDUVJETI**| Korisnik mora biti prijavljen u aplikaciju. |
 
-| *Identifikator* | F03_S01_C01|
+| **Identifikator** | F03_S01_C01|
 | ------- | ---------- |
-| *Opis* | Testiranje unosa nove usluge sa svim ispravnim podacima. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti sva polja sa ispravnim podacima <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* | Aplikacija sprema novu uslugu i prikazuje ju u popisu usluga. |
-| *Stvarni rezultat* | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu sa svim unešenim podacima. |
-| *Status* | Prošao |
+| **Opis** | Testiranje unosa nove usluge sa svim ispravnim podacima. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti sva polja sa ispravnim podacima <br> 4. Kliknuti gumb "Save"  |
+| **Očekivani rezultat** | Aplikacija sprema novu uslugu i prikazuje ju u popisu usluga. |
+| **Stvarni rezultat** | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu sa svim unešenim podacima. |
+| **Status** | Prošao |
 
 
-| *Identifikator* | F03_S01_C02|
+| **Identifikator** | F03_S01_C02|
 | ------- | ---------- |
-| *Opis* | Testiranje unosa nove usluge samo sa obaveznim podacima, što su naziv, cijena i trajanje. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke samo u polja Name, Price i Duration. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* | Aplikacija sprema novu uslugu i prikazuje novu uslugu s unešenim podacima. |
-| *Stvarni rezultat* | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu s unešenim podacima. |
-| *Status* | Prošao |
+| **Opis** | Testiranje unosa nove usluge samo sa obaveznim podacima, što su naziv, cijena i trajanje. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke samo u polja Name, Price i Duration. <br> 4. Kliknuti gumb "Save"  |
+| **Očekivani rezultat** | Aplikacija sprema novu uslugu i prikazuje novu uslugu s unešenim podacima. |
+| **Stvarni rezultat** | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu s unešenim podacima. |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S01_C03|
+| **Identifikator** | F03_S01_C03|
 | ------- | ---------- |
-| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, naziv. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Name. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Status* | Prošao |
+| **Opis** | Testiranje unosa nove usluge bez obaveznog podatka, naziv. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Name. <br> 4. Kliknuti gumb "Save"  |
+| **Očekivani rezultat** |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S01_C04|
+| **Identifikator** | F03_S01_C04|
 | ------- | ---------- |
-| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, cijena. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Price. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Status* | Prošao |
+| **Opis** | Testiranje unosa nove usluge bez obaveznog podatka, cijena. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Price. <br> 4. Kliknuti gumb "Save"  |
+| **Očekivani rezultat** |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S01_C05|
+| **Identifikator** | F03_S01_C05|
 | ------- | ---------- |
-| *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, trajanje. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Duration. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Status* | Prošao |
+| **Opis** | Testiranje unosa nove usluge bez obaveznog podatka, trajanje. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Duration. <br> 4. Kliknuti gumb "Save"  |
+| **Očekivani rezultat** |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| **Status** | Prošao |
 
 
-| *Identifikator* | F03_S01_C06|
+| **Identifikator** | F03_S01_C06|
 | ------- | ---------- |
-| *Opis* | Testiranje pokušaja dodavanja usluge koja već postoji u bazi. |
-| *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja. <br> 4. Kliknuti gumb "Save" <br> 5. Kliknuti na gumb "Add" <br> 6. Unijeti iste podatke. <br> 7. Kliknuti na gumb "Save"   |
-| *Očekivani rezultat* | Aplikacije prikazuje poruku o pogrešci "Treatment with this name already exists." |
-| *Stvarni rezultat* | Aplikacije sprema duplikat usluge. |
-| *Status* | Pao |
+| **Opis** | Testiranje pokušaja dodavanja usluge koja već postoji u bazi. |
+| **Popis testnih koraka** | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja. <br> 4. Kliknuti gumb "Save" <br> 5. Kliknuti na gumb "Add" <br> 6. Unijeti iste podatke. <br> 7. Kliknuti na gumb "Save"   |
+| **Očekivani rezultat** | Aplikacije prikazuje poruku o pogrešci "Treatment with this name already exists." |
+| **Stvarni rezultat** | Aplikacije sprema duplikat usluge. |
+| **Status** | Pao |
 
-| *Identifikator* | F03_S01_C07|
+| **Identifikator** | F03_S01_C07|
 | ------- | ---------- |
-| *Opis* | Testiranje gumba za odustajanje od unosa nove usluge. |
-| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
-| *Očekivani rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
-| *Stvarni rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
-| *Status* | Prošao |
+| **Opis** | Testiranje gumba za odustajanje od unosa nove usluge. |
+| **Popis testnih koraka** |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
+| **Očekivani rezultat** | Aplikacije zatvara prozor za dodavanje nove usluge. |
+| **Stvarni rezultat** | Aplikacije zatvara prozor za dodavanje nove usluge. |
+| **Status** | Prošao |
 
 **SCENARIJ 2**
 
-| *NASLOV*                  | F03_S02 |
+| **NASLOV**                  | F03_S02 |
 |----------------------------|----------------|
-| *SVRHA*                  | Aplikacija treba omogućiti prikaz podataka pojedinog proizvoda.  |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik treba biti prijavljen u aplikaciju te postoji barem jedna usluga u sustavu. |
+| **SVRHA**                  | Aplikacija treba omogućiti prikaz podataka pojedinog proizvoda.  |
+| **PREDUVJETI**| Korisnik treba biti prijavljen u aplikaciju te postoji barem jedna usluga u sustavu. |
 
-| *Identifikator* | F03_S02_CO1 |
+| **Identifikator** | F03_S02_CO1 |
 | ------- | ---------- |
-| *Opis* | Otvaranje detaljnih podataka o usluzi nakon odabira usluge. |
-| *Popis testnih koraka* |  1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" |
-| *Očekivani rezultat* | Aplikacija otvara podatke o usluzi. |
-| *Stvarni rezultat* | Aplikacija otvara podatke o usluzi |
-| *Status* | Prošao |
+| **Opis** | Otvaranje detaljnih podataka o usluzi nakon odabira usluge. |
+| **Popis testnih koraka** |  1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" |
+| **Očekivani rezultat** | Aplikacija otvara podatke o usluzi. |
+| **Stvarni rezultat** | Aplikacija otvara podatke o usluzi |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S02_C02 |
+| **Identifikator** | F03_S02_C02 |
 | ------- | ---------- |
-| *Opis* | Otvaranje detaljnih podataka bez odabira željene usluge. |
-| *Popis testnih koraka* |  1. Kliknuti gumb "Show" |
-| *Očekivani rezultat* | Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
-| *Stvarni rezultat* |  Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
-| *Status* | Prošao |
+| **Opis** | Otvaranje detaljnih podataka bez odabira željene usluge. |
+| **Popis testnih koraka** |  1. Kliknuti gumb "Show" |
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| **Stvarni rezultat** |  Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| **Status** | Prošao |
 
 
 **SCENARIJ 3**
 
-| *NASLOV*                  | F03_S03  |
+| **NASLOV**                  | F03_S03  |
 |----------------------------|----------------|
-| *SVRHA*                  |  Aplikacija treba omogućiti izmjenu podataka o uslugama i pravilno spremiti promjene. |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
+| **SVRHA**                  |  Aplikacija treba omogućiti izmjenu podataka o uslugama i pravilno spremiti promjene. |
+| **PREDUVJETI**| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
 
-| *Identifikator* | F03_S03_C01 |
+| **Identifikator** | F03_S03_C01 |
 | ------- | ---------- |
-| *Opis* | Promjena cijene postojoće usluge. |
-| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Unijeti novu cijenu proizvoda. <br> 5. Kliknuti gumb "Save" |
-| *Očekivani rezultat* | Aplikacija ažurira podatke o usluzi. |
-| *Stvarni rezultat* | Aplikacija ažurira podatke o usluzi. |
-| *Status* | Prošao |
+| **Opis** | Promjena cijene postojoće usluge. |
+| **Popis testnih koraka** | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Unijeti novu cijenu proizvoda. <br> 5. Kliknuti gumb "Save" |
+| **Očekivani rezultat** | Aplikacija ažurira podatke o usluzi. |
+| **Stvarni rezultat** | Aplikacija ažurira podatke o usluzi. |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S03_C02 |
+| **Identifikator** | F03_S03_C02 |
 | ------- | ---------- |
-| *Opis* | Brisanje obaveznih podataka i pokušaj spremanja. |
-| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Izbrisati naziv usluge. <br> 5. Kliknuti gumb "Save" |
-| *Očekivani rezultat* | Aplikacija treba otvoriti Message Box sa porukom "Name, Price and Duration fields are required.". |
-| *Stvarni rezultat* | Aplikacija ažurira podatke. |
-| *Status* | Pao |
+| **Opis** | Brisanje obaveznih podataka i pokušaj spremanja. |
+| **Popis testnih koraka** | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Izbrisati naziv usluge. <br> 5. Kliknuti gumb "Save" |
+| **Očekivani rezultat** | Aplikacija treba otvoriti Message Box sa porukom "Name, Price and Duration fields are required.". |
+| **Stvarni rezultat** | Aplikacija ažurira podatke. |
+| **Status** | Pao |
 
-| *Identifikator* | F03_S03_C03|
+| **Identifikator** | F03_S03_C03|
 | ------- | ---------- |
-| *Opis* | Testiranje gumba za odustajanje od ažuriranja podataka usluge. |
-| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
-| *Očekivani rezultat* | Aplikacija zatvara prozor za dodavanje nove usluge. |
-| *Stvarni rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
-| *Status* | Prošao |
+| **Opis** | Testiranje gumba za odustajanje od ažuriranja podataka usluge. |
+| **Popis testnih koraka** |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
+| **Očekivani rezultat** | Aplikacija zatvara prozor za dodavanje nove usluge. |
+| **Stvarni rezultat** | Aplikacije zatvara prozor za dodavanje nove usluge. |
+| **Status** | Prošao |
 
 **SCENARIJ 4**
 
-| *NASLOV*                  | F03_S04  |
+| **NASLOV**                  | F03_S04  |
 |----------------------------|----------------|
-| *SVRHA*                  |  Aplikacija treba omogućiti brisanje odabrane usluge iz aplikacije. |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
+| **SVRHA**                  |  Aplikacija treba omogućiti brisanje odabrane usluge iz aplikacije. |
+| **PREDUVJETI**| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
 
-| *Identifikator* | F03_S04_C01 |
+| **Identifikator** | F03_S04_C01 |
 | ------- | ---------- |
-| *Opis* | Brisanje odabrane usluge. |
-| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Delete" <br> 4. U Message Box-u odabrati opciju "Yes" |
-| *Očekivani rezultat* | Aplikacija briše podatke o usluzi. |
-| *Stvarni rezultat* | Aplikacija briše podatke o usluzi. |
-| *Status* | Prošao |
+| **Opis** | Brisanje odabrane usluge. |
+| **Popis testnih koraka** | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Delete" <br> 4. U Message Box-u odabrati opciju "Yes" |
+| **Očekivani rezultat** | Aplikacija briše podatke o usluzi. |
+| **Stvarni rezultat** | Aplikacija briše podatke o usluzi. |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S04_C02|
+| **Identifikator** | F03_S04_C02|
 | ------- | ---------- |
-| *Opis* | Testiranje gumba za odustajanje od brisanja podataka usluge. |
-| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Delete" <br> U Message Box-u odbrati opciju "No" |
-| *Očekivani rezultat* | Aplikacija ne briše podatke o usluzi. |
-| *Stvarni rezultat* | Aplikacija ne briše podatke o usluzi. |
-| *Status* | Prošao |
+| **Opis** | Testiranje gumba za odustajanje od brisanja podataka usluge. |
+| **Popis testnih koraka** |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Delete" <br> U Message Box-u odbrati opciju "No" |
+| **Očekivani rezultat** | Aplikacija ne briše podatke o usluzi. |
+| **Stvarni rezultat** | Aplikacija ne briše podatke o usluzi. |
+| **Status** | Prošao |
 
 **SCENARIJ 5**
 
-| *NASLOV*                  |  F03_S05  |
+| **NASLOV**                  |  F03_S05  |
 |----------------------------|----------------|
-| *SVRHA*                  | Aplikacija treba omogućiti prikaz grupe tretmana. |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
+| **SVRHA**                  | Aplikacija treba omogućiti prikaz grupe tretmana. |
+| **PREDUVJETI**| Korisnik mora biti prijavljen u aplikaciju. |
 
-| *Identifikator* | F03_S05_C01 |
+| **Identifikator** | F03_S05_C01 |
 | ------- | ---------- |
-| *Opis* | Testiranje prikaza grupa usluga u aplikaciju. |
-| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups"  |
-| *Očekivani rezultat* | Otvara se prikaz grupa tretmana. |
-| *Stvarni rezultat* | Otvara se prikaz grupa tretmana. |
-| *Status* | Prošao |
+| **Opis** | Testiranje prikaza grupa usluga u aplikaciju. |
+| **Popis testnih koraka** | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups"  |
+| **Očekivani rezultat** | Otvara se prikaz grupa tretmana. |
+| **Stvarni rezultat** | Otvara se prikaz grupa tretmana. |
+| **Status** | Prošao |
 
 
 **SCENARIJ 6**
 
-| *NASLOV*                  |  F03_S06  |
+| **NASLOV**                  |  F03_S06  |
 |----------------------------|----------------|
-| *SVRHA*                  | Aplikacija treba omogućiti dodavanje grupe tretmana. |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
+| **SVRHA**                  | Aplikacija treba omogućiti dodavanje grupe tretmana. |
+| **PREDUVJETI**| Korisnik mora biti prijavljen u aplikaciju. |
 
-| *Identifikator* | F03_S06_CO1 |
+| **Identifikator** | F03_S06_CO1 |
 | ------- | ---------- |
-| *Opis* | Testiranje dodavanja nove usluge u aplikaciju. |
-| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Unijeti naziv grupe. <br> 5. Kliknuti "Save"  |
-| *Očekivani rezultat* | Aplikacija sprema novu grupu uslugu. |
-| *Stvarni rezultat* | Aplikacija sprema novu grupu uslugu. |
-| *Status* | Prošao |
+| **Opis** | Testiranje dodavanja nove usluge u aplikaciju. |
+| **Popis testnih koraka** | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Unijeti naziv grupe. <br> 5. Kliknuti "Save"  |
+| **Očekivani rezultat** | Aplikacija sprema novu grupu uslugu. |
+| **Stvarni rezultat** | Aplikacija sprema novu grupu uslugu. |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S06_C02 |
+| **Identifikator** | F03_S06_C02 |
 | ------- | ---------- |
-| *Opis* | Testiranje dodavanja nove usluge u aplikaciju bez unosa naziva. |
-| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Kliknuti "Save".  |
-| *Očekivani rezultat* | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
-| *Stvarni rezultat* | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
-| *Status* | Prošao |
+| **Opis** | Testiranje dodavanja nove usluge u aplikaciju bez unosa naziva. |
+| **Popis testnih koraka** | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Kliknuti "Save".  |
+| **Očekivani rezultat** | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
+| **Stvarni rezultat** | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
+| **Status** | Prošao |
 
 
 **SCENARIJ 7**
 
-| *NASLOV*                  |  F03_S07  |
+| **NASLOV**                  |  F03_S07  |
 |----------------------------|----------------|
-| *SVRHA*                  | Aplikacija treba omogućiti brisanje grupe tretmana. |
-| *PREDUVJETI/PRETPOSTAVKE* | Korisnik mora biti prijavljen u aplikaciju. |
+| **SVRHA**                  | Aplikacija treba omogućiti brisanje grupe tretmana. |
+| **PREDUVJETI** | Korisnik mora biti prijavljen u aplikaciju. |
 
-| *Identifikator* | F03_S06_C01 |
+| **Identifikator** | F03_S07_C01 |
 | ------- | ---------- |
-| *Opis* | Testiranje brisanja usluge u aplikaciju. |
-| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Odabrati želejnu uslugurupe. <br> 5. Kliknuti "Delete"  |
-| *Očekivani rezultat* | Aplikacija briše grupu uslugu. |
-| *Stvarni rezultat* | Aplikacija briše grupu uslugu. |
-| *Status* | Prošao |
+| **Opis** | Testiranje brisanja usluge u aplikaciju. |
+| **Popis testnih koraka** | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Odabrati željenu grupu usluge. <br> 5. Kliknuti "Delete"  |
+| **Očekivani rezultat** | Aplikacija briše grupu uslugu. |
+| **Stvarni rezultat** | Aplikacija briše grupu uslugu. |
+| **Status** | Prošao |
 
-| *Identifikator* | F03_S06_C02 |
+| **Identifikator** | F03_S07_C02 |
 | ------- | ---------- |
-| *Opis* | Testiranje brisanja usluge bez odabira grupe. |
-| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br>  4. Kliknuti "Delete".  |
-| *Očekivani rezultat* | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
-| *Stvarni rezultat* | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
-| *Status* | Prošao |
-
+| **Opis** | Testiranje brisanja usluge bez odabira grupe. |
+| **Popis testnih koraka** | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br>  4. Kliknuti "Delete".  |
+| **Očekivani rezultat** | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
+| **Stvarni rezultat** | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
+| **Status** | Prošao |
 
 ***
 
-* ### F05 - Rezervacija termina tretmana
+* ### F04 - Rezervacija termina tretmana
 **SCENARIJ 1**
 
-| **NASLOV**                  | F05_S01  |
+| **NASLOV**                  | F04_S01  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima i administratorima ispravan pregled postojećih rezervacija u sustavu.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora. |
 
-| **Identifikator** | F05_S01_C01 |
+| **Identifikator** | F04_S01_C01 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih rezervacija u sustavu |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -714,7 +713,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee). |
 | **Status** | Prošao |
 
-| **Identifikator** | F05_S01_C02 |
+| **Identifikator** | F04_S01_C02 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih rezervacija u sustavu po datumu uzlazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -723,7 +722,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka uzlazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee) po datumu uzlazno. |
 | **Status** | Prošao |
 
-| **Identifikator** | F05_S01_C03 |
+| **Identifikator** | F04_S01_C03 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih rezervacija u sustavu po datumu silazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -732,7 +731,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija otvara modul te se prikazuje tablično popis svih rezervacija i njihovih podataka silazno (ID, Date, Start time, End time, Remark, Status, Total Treatment Amount, Gift card discount, Reward discount, Total price, Paid, ID Client, ID Day, ID Employee) po datumu uzlazno. |
 | **Status** | Prošao |
 
-| **Identifikator** | F05_S01_C03 |
+| **Identifikator** | F04_S01_C04 |
 | ------- | ---------- |
 | **Opis** | Filtriranje postojećih rezervacija po statusu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -741,7 +740,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Mogućnost nije implementirana, ne postoji padajući izbornik. |
 | **Status** | Pao|
 
-| **Identifikator** | F05_S01_C04 |
+| **Identifikator** | F04_S01_C05 |
 | ------- | ---------- |
 | **Opis** | Pretraživanje postojećih rezervacija po ključnoj riječi|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -752,12 +751,12 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 2**
 
-| **NASLOV**                  | F05_S02  |
+| **NASLOV**                  | F04_S02  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima i administratorima unos novih rezervacija u sustavu.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
 
-| **Identifikator** | F05_S02_C01 |
+| **Identifikator** | F04_S02_C01 |
 | ------- | ---------- |
 | **Opis** | Uspješno dodavanje nove rezervacije |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -766,7 +765,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji se treba ručno upisati predviđeno vrijeme završetka rezervacije, potrebno je vrijeme upisati u točno određenom formatu u tekstualnom polju (HH:mm:ss), ne računa se ukupan broj tretmana pod Total Treatment Amount, već početna cijena i nema obavijesti o uspješno spremljenoj rezervaciji koja se šalje na adresu klijentove e-pošte. Za iskorištavanje iznosa na darovnoj kartici se prikaže poruka: "Gift Card has successfully redeemed!", a za trošenje bodova vjernosti se pojavljuje Message Box: "Gift Card is successfully used!"|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S02_C02 |
+| **Identifikator** | F04_S02_C02 |
 | ------- | ---------- |
 | **Opis** | Dodavanje nove rezervacije upisivanjem neispravnih promo kodova|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -775,7 +774,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija otvara Message Box s porukom: "Gift card has already been redeemed." |
 | **Status** | Prošao|
 
-| **Identifikator** | F05_S02_C03 |
+| **Identifikator** | F04_S02_C03 |
 | ------- | ---------- |
 | **Opis** | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -784,7 +783,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija se sruši. |
 | **Status** | Pao|
 
-| **Identifikator** | F05_S02_C04 |
+| **Identifikator** | F04_S02_C04 |
 | ------- | ---------- |
 | **Opis** | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -793,7 +792,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija uspješno sprema rezervaciju i umanjuje ukupni iznos. |
 | **Status** | Prošao|
 
-| **Identifikator** | F05_S02_C05 |
+| **Identifikator** | F04_S02_C05 |
 | ------- | ---------- |
 | **Opis** | Dodavanje nove rezervacije upisivanjem neispravnog formata vremena|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -804,12 +803,12 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 3**
 
-| **NASLOV**                  | F05_S03  |
+| **NASLOV**                  | F04_S03  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima i administratorima uređivanje postojećih rezervacija u sustavu.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
 
-| **Identifikator** | F05_S03_C01 |
+| **Identifikator** | F04_S03_C01 |
 | ------- | ---------- |
 | **Opis** | Uspješno uređivanje postojeće rezervacije |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -818,7 +817,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S03_C02 |
+| **Identifikator** | F04_S03_C02 |
 | ------- | ---------- |
 | **Opis** | Uređivanje postojeće rezervacije bez odabira ijedne |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -827,7 +826,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S03_C03 |
+| **Identifikator** | F04_S03_C03 |
 | ------- | ---------- |
 | **Opis** | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -836,7 +835,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S03_C04 |
+| **Identifikator** | F04_S03_C04 |
 | ------- | ---------- |
 | **Opis** | Uređivanje termina i datuma rezervacije unosom novih kodova |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -845,7 +844,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji nije implementirano uređivanje postojećih rezervacija.|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S03_C05 |
+| **Identifikator** | F04_S03_C05 |
 | ------- | ---------- |
 | **Opis** | Unos željenog zaposlenika u rezervaciju |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -856,12 +855,12 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 4**
 
-| **NASLOV**                  | F05_S04  |
+| **NASLOV**                  | F04_S04  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima i administratorima brisanje postojećih rezervacija u sustavu.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi administratora ili zaposlenika. |
 
-| **Identifikator** | F05_S04_C01 |
+| **Identifikator** | F04_S04_C01 |
 | ------- | ---------- |
 | **Opis** | Uspješno brisanje postojeće rezervacije |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -870,7 +869,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |U aplikaciji nije implementirano brisanje postojećih rezervacija.|
 | **Status** | Pao|
 
-| **Identifikator** | F05_S04_C02 |
+| **Identifikator** | F04_S04_C02 |
 | ------- | ---------- |
 | **Opis** | Odustajanje od brisanja postojeće rezervacije |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -881,7 +880,41 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 
 ***
+* ### F05 - Ostavljanje recenzija
 
+**SCENARIJ 1**
+
+| **NASLOV**                  |  F05_S01  |
+|----------------------------|----------------|
+| **SVRHA**                  | Testiranje funkcionalnosti dohvata recenzija unesenih putrem Google Forms-a i njihova pohrana u aplikaciju. |
+| **PREDUVJETI** | Klijent je ispunio Google Forms s ocjenom i komentarom. Korisnik je prijavljne u aplikaciju.  |
+
+| **Identifikator** | F05_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Testirati ažuriraju li se grafovi nakon sinkoniracije e-mailova, tj. nakon dohvaćanja recenzija preko e-maila.. |
+| **Popis testnih koraka** | 1. Otvoriti karticu "Reviews" <br> 2. Kliknuti gumb "Sync Review from Email"  |
+| **Očekivani rezultat** | Aplikacija ažurira grafove prema novim podacima. |
+| **Stvarni rezultat** |  Aplikacija ažurira grafove prema novim podacima. |
+| **Status** |Prošao |
+
+
+
+**SCENARIJ 2**
+
+| **NASLOV**                  |  F05_S02  |
+|----------------------------|----------------|
+| **SVRHA**                  | Testirati funkcionalnost prikaza recenzija samo prijavljenog korisnika. |
+| **PREDUVJETI** | Korisnik mora biti prijavljen u aplikaciju te postoje već recenzije za tog korisnika. |
+
+| **Identifikator** | F05_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Provjeriti da zaposlenik vidi samo recenzije koje se odnose na njega. |
+| **Popis testnih koraka** | 1. Odabrati karticu "Reviews" <br> 2. Kliknuti na gumb "Show My Reviews" |
+| **Očekivani rezultat** | Prikazuju se recenzije prijavljenog korisnika. |
+| **Stvarni rezultat** | Prikazuju se recenzije prijavljeng korisnika. |
+| **Status** | Prošao |
+
+***
 
 * ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
 **SCENARIJ 1**
@@ -1124,15 +1157,15 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 ***
 
-* ### F11 - Sustav darovnih kartica
+* ### F08 - Sustav darovnih kartica
 **SCENARIJ 1**
 
-| **NASLOV**                  | F11_S01  |
+| **NASLOV**                  | F08_S01  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima ispravan prikaz darovnih kartica.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
 
-| **Identifikator** | F11_S01_C01 |
+| **Identifikator** | F08_S01_C01 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1141,7 +1174,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija otvara modul te se prikazuje tablično popis svih darovnih kartica i njihovih podataka (ID, Value, Status, To Spend, Activation Date, Expiration Date, Redemption Date, Description, Promo Code). |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C02 |
+| **Identifikator** | F08_S01_C02 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom promo kodu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1150,7 +1183,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže darovnu karticu traženu prema upisanom promo kodu. |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C03 |
+| **Identifikator** | F08_S01_C03 |
 | ------- | ---------- |
 | **Opis** | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom nepostojećem promo kodu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1159,7 +1192,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje praznu tablicu. |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C04 |
+| **Identifikator** | F08_S01_C04 |
 | ------- | ---------- |
 | **Opis** | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom datumu uzlazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1168,7 +1201,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane uzlazno po datumu. |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C05 |
+| **Identifikator** | F08_S01_C05 |
 | ------- | ---------- |
 | **Opis** | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom datumu silazno|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1177,7 +1210,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane silazno po datumu. |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C06 |
+| **Identifikator** | F08_S01_C06 |
 | ------- | ---------- |
 | **Opis** | Detaljni prikaz odabrane darovne kartice i njezino generiranje u PDF formatu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1186,7 +1219,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikaže izgled darovne kartice u predviđenom PDF formatu te se ubrzo otvori i u nekom od programa koji podržavaju pregled PDF format dokumenata sa svim informacijama.  |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S01_C07 |
+| **Identifikator** | F08_S01_C07 |
 | ------- | ---------- |
 | **Opis** | Pokušaj detaljnog prikaza darovne kartice, no bez ijedne odabrane|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1197,12 +1230,12 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 2**
 
-| **NASLOV**                  | F11_S02  |
+| **NASLOV**                  | F08_S02  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima dodavanje novih darovnih kartica.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
 
-| **Identifikator** | F11_S02_C01 |
+| **Identifikator** | F08_S02_C01 |
 | ------- | ---------- |
 | **Opis** | Uspješno dodavanje nove darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1211,16 +1244,16 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija sprema darovnu karticu s automatski postavljenim statusom na "Active", čime se ona aktivira i može potrošiti, a svi podatci su također vidljivi u tabličnom sustavu. Prikaz u tablici je automatski osvježen. |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S02_C02 |
+| **Identifikator** | F08_S02_C02 |
 | ------- | ---------- |
 | **Opis** | Dodavanje nove darovne kartice u sustavu s nepravilnim datumima|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, no datum isteka stavi da je ranije od datuma aktivacije te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Save". |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik unosi vrijednost darovne kartice. <br> 3. Korisnik klikne na gumb "Generate Promo Code" <br> 4. Korisnik odabere datum aktivacije darovne kartice i datum njezina isteka, no datum isteka odabere da je ranije od datuma aktivacije te po želji upiše dodatan opis darovne kartice. <br> 5. Korisnik klikne na gumb "Save". |
 | **Očekivani rezultat** | Aplikacija prikazuje Message Box s porukom: "Error date: Expiration date must be after Activation date."|
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom: "Error date: Expiration date must be after Activation date." |
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S02_C03 |
+| **Identifikator** | F08_S02_C03 |
 | ------- | ---------- |
 | **Opis** | Dodavanje darovne kartice s nepravilnim unosom njezinog iznosa|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1229,7 +1262,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom: "Input Error: Value input must be a number greater than 0."|
 | **Status** | Prošao |
 
-| **Identifikator** | F11_S02_C04 |
+| **Identifikator** | F08_S02_C04 |
 | ------- | ---------- |
 | **Opis** | Dodavanje darovne kartice bez generiranog promo koda|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1238,7 +1271,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija sprema darovnu karticu.|
 | **Status** | Pao|
 
-| **Identifikator** | F11_S02_C05 |
+| **Identifikator** | F08_S02_C05 |
 | ------- | ---------- |
 | **Opis** | Odustajanje od kreiranja nove darovne kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1249,21 +1282,21 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 **SCENARIJ 3**
 
-| **NASLOV**                  | F11_S03  |
+| **NASLOV**                  | F08_S03  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima uređivanje postojećih darovnih kartica.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
 
-| **Identifikator** | F11_S03_C01 |
+| **Identifikator** | F08_S03_C01 |
 | ------- | ---------- |
 | **Opis** | Uređivanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit". <br> 3. Korisnik promijeni status kartice u "Redeemed" i Redemption Date na tadašnji, te Value umanji za iznos koji korisnik želi iskoristiti s kartice (u situaciji kada korisnik želi iskoristiti darovnu karticu). <br> 4. Korisnik klikne na gumb "Save".|
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit". <br> 3. Korisnik promijeni status kartice u "Redeemed" i Redemption Date na tadašnji, te Value umanji za iznos koji korisnik želi iskoristiti s kartice (u situaciji kada korisnik želi iskoristiti darovnu karticu). <br> 4. Korisnik klikne na gumb "Save".  |
 | **Očekivani rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i automatski mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen. |
 | **Stvarni rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i ne mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen.  |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S03_C02 |
+| **Identifikator** | F08_S03_C02 |
 | ------- | ---------- |
 | **Opis** | Uređivanje darovne kartice, no nijedna nije odabrana|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1272,7 +1305,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Please select a gift card to edit its details."  |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S03_C03 |
+| **Identifikator** | F08_S03_C03 |
 | ------- | ---------- |
 | **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji već ima aktiviranu darovnu karticu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1281,7 +1314,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Chosen client already has a gift card assigned."  |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S03_C04|
+| **Identifikator** | F08_S03_C04|
 | ------- | ---------- |
 | **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji nema aktiviranu darovnu karticu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1290,7 +1323,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Gift card has successfully assigned!" |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S03_C05|
+| **Identifikator** | F08_S03_C05|
 | ------- | ---------- |
 | **Opis** | Uređivanje podataka darovne kartice, neusklađenost datuma|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1299,7 +1332,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S03_C06|
+| **Identifikator** | F08_S03_C06|
 | ------- | ---------- |
 | **Opis** | Uređivanje podataka darovne kartice, neusklađenost ukupne vrijednosti i preostalog iznosa kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1308,7 +1341,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S03_C07|
+| **Identifikator** | F08_S03_C07|
 | ------- | ---------- |
 | **Opis** | Uređivanje promo koda darovne kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1317,7 +1350,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S03_C08|
+| **Identifikator** | F08_S03_C08|
 | ------- | ---------- |
 | **Opis** | Odustajanje od uređivanja darovne kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1326,14 +1359,15 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.|
 | **Status** | Prošao|
 
+
 **SCENARIJ 4**
 
-| **NASLOV**                  | F11_S04  |
+| **NASLOV**                  | F08_S04  |
 |----------------------------|----------------|
 | **SVRHA** | Omogućiti zaposlenicima brisanje postojećih darovnih kartica.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
 
-| **Identifikator** | F11_S04_C01 |
+| **Identifikator** | F08_S04_C01 |
 | ------- | ---------- |
 | **Opis** | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1342,7 +1376,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** |Aplikacija briše podatke o odabranoj darovnoj kartici. Prikaz u tablici je automatski osvježen.  |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S04_C02 |
+| **Identifikator** | F08_S04_C02 |
 | ------- | ---------- |
 | **Opis** | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1350,6 +1384,67 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku i prikazuju se postojeće darovne kartice. |
 | **Stvarni rezultat** |Aplikacija zatvara bočnu traku i prikazuju se postojeće darovne kartice.   |
 | **Status** | Prošao|
+
+***
+* ### F09 - Slanje promotivnih mailova
+
+**SCENARIJ 1**
+
+| **NASLOV**                  |  F09_S01  |
+|----------------------------|----------------|
+| **SVRHA**                  | Provjeriti ispravno generiranje teksta e-mail na temelju unesenih podataka. |
+| **PREDUVJETI** | Korisnik je prijavljen u aplikaciju.  |
+
+| **Identifikator** | F09_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Provjeriti prikazuje li se preview e-maila s ispravnim podacima, popunjena sva polja. |
+| **Popis testnih koraka** |  1. Odabrati karticu "Promotion" <br> 2. Popuniti sva polja sa ispravnim podacima <br> 3. Kliknuti gumb "Generate Email" |
+| **Očekivani rezultat** | Aplikacija prikazuje preview emaila sa ispravnim podacima. |
+| **Stvarni rezultat** | Aplikacija prikazuje preview emaila sa ispravnim podacima. |
+| **Status** | Prošao |
+
+| **Identifikator** | F09_S01_C02 |
+| ------- | ---------- |
+| **Opis** | Provjeriti ponašanje aplikaije kada se klikne "Generate Email" bez unosa. |
+| **Popis testnih koraka** |  1. Odabrati karticu "Promotion"  <br> 2. Kliknuti gumb "Generate Email"  |
+| **Očekivani rezultat** | Aplikacija otvara Message Box sa porukom "Please fill in all fileds!" |
+| **Stvarni rezultat** | Aplikacija otvara Message Box sa porukom "Please fill in all fileds!"  |
+| **Status** | Prošao |
+
+
+**SCENARIJ 2**
+
+| **NASLOV**                  |  F09_S02  |
+|----------------------------|----------------|
+| **SVRHA**                  | Provjeriti ispravno slanje e-mail na temelju unesenih podataka. |
+| **PREDUVJETI** | Korisnik je prijavljen u aplikaciju.  |
+
+
+| **Identifikator** | F09_S02_C01 |
+| ------- | ---------- |
+| **Opis** | Provjeriti funkcionalnost alanja maila sa svim popunjenim poljima. |
+| **Popis testnih koraka** |  1. Odabrati karticu "Promotion" <br> 2. Popuniti sva polja sa ispravnim podacima <br> 3. Kliknuti gumb "Send Email" <br> U Message Boxu odabrati opciju "Yes" |
+| **Očekivani rezultat** | Aplikacija otvara Message Box s porukom "Emails sent successfully". |
+| **Stvarni rezultat** | Aplikacija otvara Message Box s porukom "Emails sent successfully". |
+| **Status** | Prošao |
+
+| **Identifikator** | F09_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Provjeriti funkcionalnost osudtajanja od sla. |
+| **Popis testnih koraka** |  1. Odabrati karticu "Promotion" <br> 2. Popuniti sva polja sa ispravnim podacima <br> 3. Kliknuti gumb "Send Email" <br> U Message Boxu odabrati opciju "No" |
+| **Očekivani rezultat** | Aplikacija ne šalje emailove. |
+| **Stvarni rezultat** | Aplikacija ne šalje emailove. |
+| **Status** | Prošao |
+
+
+| **Identifikator** | F09_S02_C02 |
+| ------- | ---------- |
+| **Opis** | Provjeriti ponašanje aplikaije kada se klikne "Send Email" bez unosa. |
+| **Popis testnih koraka** |  1. Odabrati karticu "Promotion"  <br> 2. Kliknuti gumb "Send Emails"  |
+| **Očekivani rezultat** | Aplikacija otvara Message Box sa porukom "Please fill in all fileds!" |
+| **Stvarni rezultat** | Aplikacija se ruši.  |
+| **Status** | Pao|
+
 
 ***
 
