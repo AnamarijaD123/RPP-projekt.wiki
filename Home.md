@@ -979,7 +979,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **SVRHA** | Omogućiti zaposlenicima uređivanje postojećih darovnih kartica.|
 | **PREDUVJETI**| Korisnik je prijavljen u ulozi zaposlenika ili administratora. |
 
-| **Identifikator** | F11_S02_C01 |
+| **Identifikator** | F11_S03_C01 |
 | ------- | ---------- |
 | **Opis** | Uređivanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -988,7 +988,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija sprema nove podatke o darovnoj kartici i ne mijenja "Amount to Spend" na iznos koji je preostao na kartici. Prikaz u tablici je automatski osvježen.  |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S02_C02 |
+| **Identifikator** | F11_S03_C02 |
 | ------- | ---------- |
 | **Opis** | Uređivanje darovne kartice, no nijedna nije odabrana|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -997,7 +997,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Please select a gift card to edit its details."  |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S02_C03 |
+| **Identifikator** | F11_S03_C03 |
 | ------- | ---------- |
 | **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji već ima aktiviranu darovnu karticu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1006,7 +1006,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Chosen client already has a gift card assigned."  |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S02_C04|
+| **Identifikator** | F11_S03_C04|
 | ------- | ---------- |
 | **Opis** | Dodjeljivanje novokreirane darovne kartice klijentu koji nema aktiviranu darovnu karticu|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1015,7 +1015,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija prikazuje Message Box s porukom "Gift card has successfully assigned!" |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S02_C05|
+| **Identifikator** | F11_S03_C05|
 | ------- | ---------- |
 | **Opis** | Uređivanje podataka darovne kartice, neusklađenost datuma|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1024,7 +1024,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S02_C06|
+| **Identifikator** | F11_S03_C06|
 | ------- | ---------- |
 | **Opis** | Uređivanje podataka darovne kartice, neusklađenost ukupne vrijednosti i preostalog iznosa kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1033,7 +1033,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Pao|
 
-| **Identifikator** | F11_S02_C07|
+| **Identifikator** | F11_S03_C07|
 | ------- | ---------- |
 | **Opis** | Uređivanje promo koda darovne kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
@@ -1042,7 +1042,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija spremi promjene i automatski osvježi prikaz u tablici. |
 | **Status** | Prošao|
 
-| **Identifikator** | F11_S02_C08|
+| **Identifikator** | F11_S03_C08|
 | ------- | ---------- |
 | **Opis** | Odustajanje od uređivanja darovne kartice|
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
