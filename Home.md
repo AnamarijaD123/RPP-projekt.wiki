@@ -448,6 +448,15 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija otvara Message Box s porukom: "All fields must be filled". |
 | **Stvarni rezultat** |  Aplikacija spremi podatke za određenog zaposlenika i osvježi prikaz u tablici. |
 | **Status** | Pao|
+
+| **Identifikator** | F02_S03_C03 |
+| ------- | ---------- |
+| **Opis** | Odustajanje od izmjene podataka korisnika |
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora i nalazi se na početnom ekranu nakon prijave |
+| **Popis testnih koraka** | 1. Administrator otvara modul pod nazivom "Employees". <br> 2. Administrator odabire jednog zaposlenika iz tabličnog prikaza i klikne na gumb "Show". <br> 3. Administrator klikne na gumb "Edit". <br> 4. Administrator izmijeni podatke u predviđenim poljima (npr. PIN/OIB, korisničko ime, ime, prezime, broj telefona, ulogu, radno mjesto), ali klikne na gumb "Cancel"|
+| **Očekivani rezultat** | Aplikacija zatvara bočnu traku i ne sprema promjene. |
+| **Stvarni rezultat** | Aplikacija zatvara bočnu traku i ne sprema promjene. |
+| **Status** | Prošao|
 ***
 
 * ### F03- Administracija usluga
