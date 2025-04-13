@@ -902,6 +902,24 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija u tabličnom prikazu prikaže sve darovne kartice sortirane silazno po datumu. |
 | **Status** | Prošao |
 
+| **Identifikator** | F11_S01_C06 |
+| ------- | ---------- |
+| **Opis** | Detaljni prikaz odabrane darovne kartice i njezino generiranje u PDF formatu|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu od kartica iz tablice. <br> 3. Korisnik klikne na gumb "Show". <br> 4. Korisnik klikne na gumb "Save to PDF". |
+| **Očekivani rezultat** | Aplikacija prikaže izgled darovne kartice u predviđenom PDF formatu te se ubrzo otvori i u nekom od programa koji podržavaju pregled PDF format dokumenata sa svim informacijama. |
+| **Stvarni rezultat** | Aplikacija prikaže izgled darovne kartice u predviđenom PDF formatu te se ubrzo otvori i u nekom od programa koji podržavaju pregled PDF format dokumenata sa svim informacijama.  |
+| **Status** | Prošao |
+
+| **Identifikator** | F11_S01_C07 |
+| ------- | ---------- |
+| **Opis** | Pokušaj detaljnog prikaza darovne kartice, no bez ijedne odabrane|
+| **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards".  <br> 2. Korisnik klikne na gumb "Show".  |
+| **Očekivani rezultat** | Aplikacija otvori Message Box sa tekstom "Please select a gift card to view its details." |
+| **Stvarni rezultat** | Aplikacija otvori Message Box sa tekstom "Please select a gift card to view its details."  |
+| **Status** | Prošao |
+
 ***
 ## 1.2. Izvještaj o provedenom testiranju
 ### Uvod
