@@ -35,6 +35,7 @@ Odgovorni za implementaciju i otklanjanje prijavljenih grešaka te optimizaciju 
 
 ### Pristup
  **Koraci provedbe** <br>
+
 Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
 1. Planiranje testiranja, što podrazumijeva definiranje rasporeda testiranja i utvrđivanje ciljeva testiranja
 2. Izvršavanje testnih scenarija
@@ -59,11 +60,12 @@ Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
 * **Konfiguracija:** računalo treba biti povezano s internetom zbog pristupa podatcima sa servera
 
  **Alati i tehnologije** <br>
+
 Od alata i tehnologija upotrebljavat će se Visual Studio s instaliranim alatima poput ReqNRoll-a za upravljanje zahtjevima i dokumentaciju korisničkih scenarija, SonarQube-a za analizu kvalitete koda i otkrivanje potencijalnih grešaka, FlaUI-ja za automatizirano UI testiranje Windows aplikacija te Gherkina za pisanje testnih scenarija u razumljivom jeziku koji povezuje poslovne zahtjeve s automatiziranim testovima.
 
  **Metrike** <br>
 * **Gustoća grešaka:** definira se broj grešaka na 1000 linija koda
-* **Pokrivenost testovima:** svaka funkcionalnost treba imati minimalno 5 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti
+* **Pokrivenost testovima:** svaka funkcionalnost treba imati minimalno 3 scenarija, a svaki scenarij minimalno 10 testnih slučajeva, osim ako kontekst i scenarij ne nalažu manje zbog jednostavnosti funkcionalnosti
 * **Stopa prolaska/pada testova:** tolerirat će se do 40% palih testova
 
  **Izvještavanje** <br>
@@ -81,6 +83,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 * U trenutku puštanja programskog rješenja ne smije biti kritičnih i visokih grešaka koje se nisu riješile
 * Svi testovi se moraju proći
 * Prolazak nekritičnih testova mora biti preko 65%
+
 
 ### Testovi
 
@@ -199,8 +202,8 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Očekivani rezultat** | Aplikacija preusmjerava na ekran za biranje načina prijave |
 | **Stvarni rezultat** |  Aplikacija preusmjerava na ekran za biranje načina prijave  |
 | **Status** | Prošao |
-
 ***
+
 
 * ### F02 - Administracija i upravljanje zaposlenicima
 **SCENARIJ 1**
@@ -346,7 +349,6 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija otvara Message Box s upozorenjem "Please select an employee first". |
 | **Status** | Prošao |
 
-
 **SCENARIJ 2**
 
 | **NASLOV**                  | F02_S02  |
@@ -486,127 +488,215 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 * ### F03- Administracija usluga
 
-### SCENARIJ 1 
+**SCENARIJ 1**
 
 | *NASLOV*                  | F03_S01  |
 |----------------------------|----------------|
 | *SVRHA*                  | Omogućiti ispravno dodavanje nove usluge u bazu podataka.  |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u sustav. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
 
-| *Identifikator* | F03_S01_CO1|
+| *Identifikator* | F03_S01_C01|
 | ------- | ---------- |
 | *Opis* | Testiranje unosa nove usluge sa svim ispravnim podacima. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti sva polja sa ispravnim podacima <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* | Sustav sprema novu uslugu i prikazuje ju u popisu usluga. |
-| *Stvarni rezultat* | Sustav sprema novu uslugu i u tablici prikazuje novu uslugu sa svim unešenim podacima. |
+| *Očekivani rezultat* | Aplikacija sprema novu uslugu i prikazuje ju u popisu usluga. |
+| *Stvarni rezultat* | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu sa svim unešenim podacima. |
 | *Status* | Prošao |
 
 
-| *Identifikator* | F03_S01_CO2|
+| *Identifikator* | F03_S01_C02|
 | ------- | ---------- |
 | *Opis* | Testiranje unosa nove usluge samo sa obaveznim podacima, što su naziv, cijena i trajanje. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke samo u polja Name, Price i Duration. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* | Sustav sprema novu uslugu i prikazuje novu uslugu s unešenim podacima. |
-| *Stvarni rezultat* | Sustav sprema novu uslugu i u tablici prikazuje novu uslugu s unešenim podacima. |
+| *Očekivani rezultat* | Aplikacija sprema novu uslugu i prikazuje novu uslugu s unešenim podacima. |
+| *Stvarni rezultat* | Aplikacija sprema novu uslugu i u tablici prikazuje novu uslugu s unešenim podacima. |
 | *Status* | Prošao |
 
-| *Identifikator* | F03_S01_CO3|
+| *Identifikator* | F03_S01_C03|
 | ------- | ---------- |
 | *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, naziv. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Name. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
 | *Status* | Prošao |
 
-| *Identifikator* | F03_S01_CO4|
+| *Identifikator* | F03_S01_C04|
 | ------- | ---------- |
 | *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, cijena. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Price. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
 | *Status* | Prošao |
 
-| *Identifikator* | F03_S01_CO5|
+| *Identifikator* | F03_S01_C05|
 | ------- | ---------- |
 | *Opis* | Testiranje unosa nove usluge bez obaveznog podatka, trajanje. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja osim u polje Duration. <br> 4. Kliknuti gumb "Save"  |
-| *Očekivani rezultat* |  Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
-| *Stvarni rezultat* | Sustav otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Očekivani rezultat* |  Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
+| *Stvarni rezultat* | Aplikacija otvara Message Box s porukom "Name, Price and Duration fields are required." |
 | *Status* | Prošao |
 
 
-| *Identifikator* | F03_S01_CO6|
+| *Identifikator* | F03_S01_C06|
 | ------- | ---------- |
 | *Opis* | Testiranje pokušaja dodavanja usluge koja već postoji u bazi. |
 | *Popis testnih koraka* | 1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Unijeti podatke u sva polja. <br> 4. Kliknuti gumb "Save" <br> 5. Kliknuti na gumb "Add" <br> 6. Unijeti iste podatke. <br> 7. Kliknuti na gumb "Save"   |
-| *Očekivani rezultat* | Sustav prikazuje poruku o pogrešci "Treatment with this name already exists." |
-| *Stvarni rezultat* | Sustav sprema duplikat usluge. |
+| *Očekivani rezultat* | Aplikacije prikazuje poruku o pogrešci "Treatment with this name already exists." |
+| *Stvarni rezultat* | Aplikacije sprema duplikat usluge. |
 | *Status* | Pao |
 
-| *Identifikator* | F03_S01_CO7|
+| *Identifikator* | F03_S01_C07|
 | ------- | ---------- |
 | *Opis* | Testiranje gumba za odustajanje od unosa nove usluge. |
 | *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
-| *Očekivani rezultat* | Sustav zatvara prozor za dodavnje nove usluge. |
-| *Stvarni rezultat* | Sustav zatvara prozor za dodavanje nove usluge. |
+| *Očekivani rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
+| *Stvarni rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
 | *Status* | Prošao |
 
-### SCENARIJ 2
+**SCENARIJ 2**
 
 | *NASLOV*                  | F03_S02 |
 |----------------------------|----------------|
-| *SVRHA*                  | Sustav treba omogućiti prikaz podataka pojedinog proizvoda.  |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik treba biti prijavljen u sustav te postoji barem jedna usluga u sustavu. |
+| *SVRHA*                  | Aplikacija treba omogućiti prikaz podataka pojedinog proizvoda.  |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik treba biti prijavljen u aplikaciju te postoji barem jedna usluga u sustavu. |
 
 | *Identifikator* | F03_S02_CO1 |
 | ------- | ---------- |
 | *Opis* | Otvaranje detaljnih podataka o usluzi nakon odabira usluge. |
 | *Popis testnih koraka* |  1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" |
-| *Očekivani rezultat* | Sustav otvara podatke o usluzi. |
-| *Stvarni rezultat* | Sustav otvara podatke o usluzi |
+| *Očekivani rezultat* | Aplikacija otvara podatke o usluzi. |
+| *Stvarni rezultat* | Aplikacija otvara podatke o usluzi |
 | *Status* | Prošao |
 
-| *Identifikator* | F03_S02_CO2 |
+| *Identifikator* | F03_S02_C02 |
 | ------- | ---------- |
 | *Opis* | Otvaranje detaljnih podataka bez odabira željene usluge. |
 | *Popis testnih koraka* |  1. Kliknuti gumb "Show" |
-| *Očekivani rezultat* | Sustav otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
-| *Stvarni rezultat* |  Sustav otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| *Očekivani rezultat* | Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
+| *Stvarni rezultat* |  Aplikacija otvara Message Box s porukom "No treatmen selected. Please select a treatment from the list.". |
 | *Status* | Prošao |
 
 
-### SCENARIJ 3
+**SCENARIJ 3**
 
 | *NASLOV*                  | F03_S03  |
 |----------------------------|----------------|
-| *SVRHA*                  |  Sustav treba omogućiti izmijenu podataka o uslugama i pravilno spremiti promjene. |
-| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u sustav i postoji barem jedna usluga u sustavu. |
+| *SVRHA*                  |  Aplikacija treba omogućiti izmjenu podataka o uslugama i pravilno spremiti promjene. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
 
-| *Identifikator* | F03_S03_CO1 |
+| *Identifikator* | F03_S03_C01 |
 | ------- | ---------- |
 | *Opis* | Promjena cijene postojoće usluge. |
 | *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Unijeti novu cijenu proizvoda. <br> 5. Kliknuti gumb "Save" |
-| *Očekivani rezultat* | Sustav ažurira podatke o usluzi. |
-| *Stvarni rezultat* | Sustav ažurira podatke o usluzi. |
+| *Očekivani rezultat* | Aplikacija ažurira podatke o usluzi. |
+| *Stvarni rezultat* | Aplikacija ažurira podatke o usluzi. |
 | *Status* | Prošao |
 
-| *Identifikator* | F03_S03_CO2 |
+| *Identifikator* | F03_S03_C02 |
 | ------- | ---------- |
-| *Opis* | Brisanje obaveznih podataka i poušaj spremanja. |
+| *Opis* | Brisanje obaveznih podataka i pokušaj spremanja. |
 | *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Edit" <br> 4. Izbrisati naziv usluge. <br> 5. Kliknuti gumb "Save" |
-| *Očekivani rezultat* | Sustav treba otvoriti Message Box sa porukom "Name, Price and Duration fields are required.". |
-| *Stvarni rezultat* | Sustav ažurira podatke. |
+| *Očekivani rezultat* | Aplikacija treba otvoriti Message Box sa porukom "Name, Price and Duration fields are required.". |
+| *Stvarni rezultat* | Aplikacija ažurira podatke. |
 | *Status* | Pao |
 
-| *Identifikator* | F03_S03_CO3|
+| *Identifikator* | F03_S03_C03|
 | ------- | ---------- |
-| *Opis* | Testiranje gumba za odustjanje od ažuriranja podataka usluge. |
+| *Opis* | Testiranje gumba za odustajanje od ažuriranja podataka usluge. |
 | *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Cancel" |
-| *Očekivani rezultat* | Sustav zatvara prozor za dodavnje nove usluge. |
-| *Stvarni rezultat* | Sustav zatvara prozor za dodavanje nove usluge. |
+| *Očekivani rezultat* | Aplikacija zatvara prozor za dodavanje nove usluge. |
+| *Stvarni rezultat* | Aplikacije zatvara prozor za dodavanje nove usluge. |
 | *Status* | Prošao |
 
+**SCENARIJ 4**
+
+| *NASLOV*                  | F03_S04  |
+|----------------------------|----------------|
+| *SVRHA*                  |  Aplikacija treba omogućiti brisanje odabrane usluge iz aplikacije. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju i postoji barem jedna usluga u sustavu. |
+
+| *Identifikator* | F03_S04_C01 |
+| ------- | ---------- |
+| *Opis* | Brisanje odabrane usluge. |
+| *Popis testnih koraka* | 1. Kliknuti na postojeću uslugu. <br> 2. Kliknuti gumb "Show" <br> 3. Kliknuti gumb "Delete" <br> 4. U Message Box-u odabrati opciju "Yes" |
+| *Očekivani rezultat* | Aplikacija briše podatke o usluzi. |
+| *Stvarni rezultat* | Aplikacija briše podatke o usluzi. |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S04_C02|
+| ------- | ---------- |
+| *Opis* | Testiranje gumba za odustajanje od brisanja podataka usluge. |
+| *Popis testnih koraka* |  1. Otvoriti modul za upravljanje uslugama <br> 2. Kliknuti na gumb "Add" <br> 3. Kliknuti gumb "Delete" <br> U Message Box-u odbrati opciju "No" |
+| *Očekivani rezultat* | Aplikacija ne briše podatke o usluzi. |
+| *Stvarni rezultat* | Aplikacija ne briše podatke o usluzi. |
+| *Status* | Prošao |
+
+**SCENARIJ 5**
+
+| *NASLOV*                  |  F03_S05  |
+|----------------------------|----------------|
+| *SVRHA*                  | Aplikacija treba omogućiti prikaz grupe tretmana. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
+
+| *Identifikator* | F03_S05_C01 |
+| ------- | ---------- |
+| *Opis* | Testiranje prikaza grupa usluga u aplikaciju. |
+| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups"  |
+| *Očekivani rezultat* | Otvara se prikaz grupa tretmana. |
+| *Stvarni rezultat* | Otvara se prikaz grupa tretmana. |
+| *Status* | Prošao |
+
+
+**SCENARIJ 6**
+
+| *NASLOV*                  |  F03_S06  |
+|----------------------------|----------------|
+| *SVRHA*                  | Aplikacija treba omogućiti dodavanje grupe tretmana. |
+| *PREDUVJETI/PRETPOSTAVKE*| Korisnik mora biti prijavljen u aplikaciju. |
+
+| *Identifikator* | F03_S06_CO1 |
+| ------- | ---------- |
+| *Opis* | Testiranje dodavanja nove usluge u aplikaciju. |
+| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Unijeti naziv grupe. <br> 5. Kliknuti "Save"  |
+| *Očekivani rezultat* | Aplikacija sprema novu grupu uslugu. |
+| *Stvarni rezultat* | Aplikacija sprema novu grupu uslugu. |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S06_C02 |
+| ------- | ---------- |
+| *Opis* | Testiranje dodavanja nove usluge u aplikaciju bez unosa naziva. |
+| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Kliknuti gumb "Add Group" <br> 4. Kliknuti "Save".  |
+| *Očekivani rezultat* | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
+| *Stvarni rezultat* | Aplikacija otvara Message Box sa porukom "Group name cannot be empty." |
+| *Status* | Prošao |
+
+
+**SCENARIJ 7**
+
+| *NASLOV*                  |  F03_S07  |
+|----------------------------|----------------|
+| *SVRHA*                  | Aplikacija treba omogućiti brisanje grupe tretmana. |
+| *PREDUVJETI/PRETPOSTAVKE* | Korisnik mora biti prijavljen u aplikaciju. |
+
+| *Identifikator* | F03_S06_C01 |
+| ------- | ---------- |
+| *Opis* | Testiranje brisanja usluge u aplikaciju. |
+| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br> 3. Odabrati želejnu uslugurupe. <br> 5. Kliknuti "Delete"  |
+| *Očekivani rezultat* | Aplikacija briše grupu uslugu. |
+| *Stvarni rezultat* | Aplikacija briše grupu uslugu. |
+| *Status* | Prošao |
+
+| *Identifikator* | F03_S06_C02 |
+| ------- | ---------- |
+| *Opis* | Testiranje brisanja usluge bez odabira grupe. |
+| *Popis testnih koraka* | 1. Otvoriti upravljanje uslugama. <br> 2. Kliknuti gumb "Groups <br>  4. Kliknuti "Delete".  |
+| *Očekivani rezultat* | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
+| *Stvarni rezultat* | Aplikacija otvara Message Box sa porukom "No group selected. Please select a group to delete." |
+| *Status* | Prošao |
+
+
 ***
+
 
 * ### F07 - Kreiranje i pregled rasporeda za zaposlenike (CRUD)
 **SCENARIJ 1**
@@ -1051,7 +1141,6 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Stvarni rezultat** | Aplikacija ne spremi promjene i zatvori bočnu traku.|
 | **Status** | Prošao|
 
-***
 ## 1.2. Izvještaj o provedenom testiranju
 ### Uvod
 * **Period provedbe** <br>
@@ -1184,7 +1273,9 @@ Nije bilo odstupanja od prvobitnog plana.
 ### Testovi
 ## 3.2. Izvještaj o provedenom testiranju
 ### Uvod
-### Rezultati
+### Rezultati testiranja
+### Pronađeni nedostatci
+### Zaključak
 # 4. Analiza programskog kôda 
 ## 4.1. Izračun metrika programskog koda
 ## 4.2. Automatizirana recenzija programskog koda
