@@ -1942,10 +1942,12 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | ----- | ---- | ----- | ------ |
 | NFZ05_C01 | Aplikacija će imati implementiran priručnik s uputama za korištenje pritiskom na tipku F1.  | Anamarija Dominiković | Pao|
 
-
-
-
 ### Pronađeni nedostatci
+
+| **ID** | **ID testnog slučaja** | **Opis** | **Koraci za reprodukciju** | **Ozbiljnost** | **Prioritet** |
+|--- | --- | --- | --- | --- | --- |
+| #1 | NFZ05_C01| Aplikacija bi trebala sadržavati implementirani priručnik s uputama za korištenje aplikacije pritiskom na tipku F1. | 1. Prijaviti se u aplikaciju u administratorskoj ulozi ili ulozi regularnog korisnika. <br> 2. Pritisnuti tipku F1. <br> 3. Aplikacija bi trebala imati implementiran priručnik koji se otvara u PDF formatu u zadanom pregledniku. | Srednja | Srednji |
+
 ### Zaključak
 # 4. Analiza programskog kôda 
 ## 4.1. Izračun metrika programskog koda
