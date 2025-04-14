@@ -1498,6 +1498,7 @@ Nije bilo odstupanja od prvobitnog plana.
 | ----- | ---- | ----- | ------ |
 | S02_C01 | Odjava korisnika | Nika Laštro | Prošao |
 
+
 * ### F02 - Administracija i upravljanje zaposlenicima
 
 ***
@@ -1528,21 +1529,36 @@ Nije bilo odstupanja od prvobitnog plana.
 
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
-| S01_C01 | Prikaz svih postojećih zaposlenika u sustavu prijavljenim administratorima | Anamarija Dominiković | Prošao |
-| S01_C02 | Prikaz svih postojećih zaposlenika u sustavu samo prijavljenim administratorima | Anamarija Dominiković | Pao|
-| S01_C03 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu uzlazno | Anamarija Dominiković | Prošao |
-| S01_C04 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po imenu silazno| Anamarija Dominiković | Prošao |
-| S01_C05 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu silazno| Anamarija Dominiković | Prošao |
-| S01_C06 | Prikaz svih postojećih zaposlenika u sustavu sortiranih po prezimenu uzlazno| Anamarija Dominiković | Prošao |
-| S01_C07 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom imenu | Anamarija Dominiković | Prošao |
-| S01_C08 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem imenu | Anamarija Dominiković | Prošao |
-| S01_C09 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom prezimenu | Anamarija Dominiković | Prošao |
-| S01_C10 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanom nepostojećem prezimenu | Anamarija Dominiković | Prošao |
-| S01_C11 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po upisanoj ključnoj riječi | Anamarija Dominiković | Prošao |
-| S01_C12 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj radnoj poziciji | Anamarija Dominiković | Prošao |
-| S01_C13 | Prikaz svih postojećih zaposlenika u sustavu filtriranih po odabranoj ulozi u sustavu | Anamarija Dominiković | Prošao |
-| S01_C14 | Detaljni prikaz odabranog zaposlenika | Anamarija Dominiković | Prošao |
-| S01_C15 | Detaljni prikaz zaposlenika | Anamarija Dominiković | Prošao |
+| S02_C01 | Uspješno dodavanje novog zaposlenika | Anamarija Dominiković | Prošao |
+| S02_C02 | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: uloge u sustavu i radnog mjesta | Anamarija Dominiković | Prošao |
+| S02_C03 | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: imena i prezimena | Anamarija Dominiković | Prošao |
+| S02_C04 | Pokušaj dodavanja novog zaposlenika s nedostajanjem obveznih podataka: soli i lozinke| Anamarija Dominiković | Prošao |
+| S02_C05 | Pokušaj dodavanja novog zaposlenika s neispravnim unosom PIN-a/OIB-a| Anamarija Dominiković | Prošao |
+| S02_C06 | Pokušaj dodavanja novog zaposlenika s neispravnim formatom e-pošte| Anamarija Dominiković | Prošao |
+| S02_C07 | Pokušaj dodavanja novog zaposlenika s već postojećim korisničkim imenom | Anamarija Dominiković | Prošao |
+| S02_C08 | Pokušaj dodavanja novog zaposlenika i odustajanje | Anamarija Dominiković | Prošao |
+
+**F02_S03**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S03_C01 | Uspješna izmjena podataka korisnika | Anamarija Dominiković | Prošao |
+| S03_C02 | Pokušaj izmjene podataka korisnika uz brisanje podataka iz nekog obveznog polja | Anamarija Dominiković | Pao |
+| S03_C03 | Odustajanje od izmjene podataka korisnika | Anamarija Dominiković | Prošao |
+
+**F02_S04**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S04_C01 | Uspješno brisanje podataka korisnika | Anamarija Dominiković | Prošao |
+| S04_C02 | Odustajanje od brisanja podataka korisnika| Anamarija Dominiković | Prošao|
+
+
+
+
+
 
 
 
