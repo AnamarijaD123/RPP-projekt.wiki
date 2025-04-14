@@ -1580,7 +1580,7 @@ Nije bilo odstupanja od prvobitnog plana.
 | S02_C01 | Uspješno dodavanje nove rezervacije | Anamarija Dominiković | Pao |
 | S02_C02 | Dodavanje nove rezervacije upisivanjem neispravnih promo kodova | Anamarija Dominiković | Prošao |
 | S02_C03 | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca| Anamarija Dominiković | Pao|
-| S02_C04 | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman  | Prošao|
+| S02_C04 | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman | Prošao |
 | S02_C05 | Dodavanje nove rezervacije upisivanjem neispravnog formata vremena | Anamarija Dominiković | Pao|
 
 **F04_S03**
@@ -1591,7 +1591,7 @@ Nije bilo odstupanja od prvobitnog plana.
 | S03_C01 | Uspješno uređivanje postojeće rezervacije | Anamarija Dominiković | Pao|
 | S03_C02 | Uređivanje postojeće rezervacije bez odabira ijedne | Anamarija Dominiković | Pao|
 | S03_C03 | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan| Anamarija Dominiković | Pao|
-| S03_C04 | Uređivanje termina i datuma rezervacije unosom novih promotivnih kodova  | Pao|
+| S03_C04 | Uređivanje termina i datuma rezervacije unosom novih promotivnih kodova | Pao|
 | S03_C05 | Unos željenog zaposlenika u rezervaciju | Anamarija Dominiković | Pao|
 
 **F04_S04**
