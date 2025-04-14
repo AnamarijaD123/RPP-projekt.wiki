@@ -1840,7 +1840,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 | **Identifikator** | NFZ-02_C02 |
 | ------- | ---------- |
-| **Opis** | Aplikacija će biti responzivna na maksimalno proširenim dimenzijama ekrana. |
+| **Opis** | Aplikacija će biti responzivna na minimalno proširenim dimenzijama ekrana. |
 | **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
 | **Testni koraci** | 1. Obaviti pregled, unos, spremanje nove rezervacije. <br> 2. Obaviti pregled statističkih podataka. <br> 3. Pregledati sve dostupne funkcionalnosti u svim modulima. <br> 4. Obaviti korake 1-3, ali ručno smanjiti dimenzije i vanjske okvire aplikacije.  |
 | **Očekivani rezultat** | Svi zadatci i sve funkcionalnosti bi trebale biti jasno vidljive, elementi se ne bi smjeli preklapati i bočni panel bi trebao biti fiksne veličine na svim dimenzijama. |
@@ -1898,6 +1898,53 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 ## 3.2. Izvještaj o provedenom testiranju
 ### Uvod
 ### Rezultati testiranja
+
+* ### NFZ01 - Izgled sučelja
+
+***
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| NFZ01_C01 | Aplikacija će biti s korisnicima u interakciji preko grafičkog sučelja. | Anamarija Dominiković | Prošao |
+| NFZ01_C02 | Aplikacija će biti jasna i razumljiva svim korisnicima bez prethodne obuke zahvaljujući jasnim ikonama i bojama te grafičkim prikazima za navigaciju. | Anamarija Dominiković | Prošao |
+
+* ### NFZ02 - Responzivnost sučelja
+
+***
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| NFZ02_C01 | Aplikacija će biti responzivna na maksimalno proširenim dimenzijama ekrana.  | Anamarija Dominiković | Prošao |
+| NFZ02_C02 | Aplikacija će biti responzivna na minimalno proširenim dimenzijama ekrana. | Anamarija Dominiković | Prošao |
+
+* ### NFZ03 - Jednostavnost softvera za korištenje
+
+***
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| NFZ03_C01 | Aplikacija će sadržavati minimalan broj koraka od trenutka prijave do završetka funkcionalnosti.  | Anamarija Dominiković | Prošao |
+
+* ### NFZ04 - Jednostavnost softvera za nove korisnike
+
+***
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| NFZ04_C01 | Aplikacija će svojom intuitivnošću korisnicima u administratorskoj ulozi biti poznata unutar 15 minuta njezina korištenja.  | Anamarija Dominiković | Prošao |
+| NFZ04_C02 | Aplikacija će svojom intuitivnošću korisnicima u ulozi regularnog korisnika biti poznata unutar 10 minuta njezina korištenja.| Anamarija Dominiković | Prošao |
+
+* ### NFZ05 - Dostupnost korisničkog priručnika
+
+***
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| NFZ05_C01 | Aplikacija će imati implementiran priručnik s uputama za korištenje pritiskom na tipku F1.  | Anamarija Dominiković | Pao|
+
+
+
+
 ### Pronađeni nedostatci
 ### Zaključak
 # 4. Analiza programskog kôda 
