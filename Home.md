@@ -50,7 +50,7 @@ Korake provedbe definirane za testiranje GlamOffice programskog rješenja čine:
 
  **Raspored testiranja** <br>
 * **Datum početka testiranja:** 4. travnja 2025. godine
-* **Datum završetka testiranja:** 15. travnja 2025. godine
+* **Datum završetka testiranja:** 11. travnja 2025. godine
 * **Kontrolne točke:** redoviti sastanci na tjednoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
 * **Rokovi:** predviđen završetak testiranja jest do 10. travnja 2025. godine, no tolerira se odstupanje od maksimalno 5 dana u izradi izvještaja i završetku projekta
 
@@ -1751,7 +1751,74 @@ Nije bilo odstupanja od prvobitnog plana.
 ## 3.1. Plan testiranja
 ### Uvod
 ### Pristup
+
+**Koraci provedbe** <br>
+
+Korake provedbe definirane za testiranje nefunkcionalnih zahtjeva GlamOffice programskog rješenja čine:
+1. Planiranje testiranja, što podrazumijeva definiranje rasporeda nefunkcionalnog testiranja i utvrđivanje ciljeva testiranja
+2. Izvršavanje testnih scenarija nefunkcionalnih zahtjeva
+3. Bilježenje rezultata
+4. Analiza rezultata
+5. Izrada izvještaja
+
+ **Raspored testiranja** <br>
+* **Datum početka testiranja:** 11. travnja 2025. godine
+* **Datum završetka testiranja:** 13. travnja 2025. godine
+* **Kontrolne točke:** redoviti sastanci na dnevnoj razini, provjeravanje napisane dokumentacije i dogovori oko pisanja budućih dijelova dokumentacije
+* **Rokovi:** predviđen završetak testiranja jest 13. travnja 2025. godine, no tolerira se odstupanje od maksimalno dva dana u izradi izvještaja i završetku projekta
+
+ **Testno okruženje** <br>
+* **Hardver:** laptop
+* **Softver:** sustav Windows 11
+* **Konfiguracija:** računalo treba biti povezano s internetom zbog pristupa podatcima sa servera
+
+ **Alati i tehnologije** <br>
+
+Od alata i tehnologija upotrebljavat će se 
+
+ **Metrike** <br>
+* **Gustoća grešaka:** broj palih testova
+* **Pokrivenost testovima:** svaki definirani nefunkcionalni zahtjev mora imati minimalno jedan testni slučaj
+* **Stopa prolaska/pada testova:** tolerirat će se do 40% palih testova
+
+ **Izvještavanje** <br>
+* **Način izvještavanja:** redoviti izvještaji na dnevnoj bazi koji se dodaju na Wiki stranicu u GitHub repozitoriju, instantno obavještavanje o identificiranim greškama i eventualnim promjenama u testiranju
+
+ **Testni tim** <br>
+* Anamarija Dominiković
+* Nika Laštro
+* Katarina Uremović
+
+Sve članice tima su u ulogama developera, testnih inženjera i testnih analitičara.
+
+ **Kriteriji uspjeha** <br>
+* Bugovi niskog prioriteta mogu biti poznati, ali ne smiju utjecati na osnovne funkcionalnosti
+* U trenutku puštanja programskog rješenja ne smije biti kritičnih i visokih grešaka koje se nisu riješile
+* Svi testovi se moraju proći
+* Prolazak nekritičnih testova mora biti preko 65%
+
+
 ### Testovi
+ 
+***
+* ### F01 - Prijava korisnika
+**SCENARIJ 1**
+
+| **NASLOV**                  | F01_S01  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti prijavu korisnika pomoću skeniranja QR koda ili unosom korisničkog imena i lozinke, uz kontrolu pristupa prema ulozi korisnika. |
+| **PREDUVJETI**| Korisnik ima valjani račun u sustavu i funkcionalnu kameru. |
+
+| **Identifikator** | F01_S01_C01 |
+| ------- | ---------- |
+| **Opis** | Neispravni korisnički podaci |
+| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
+| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik upisuje "user"(nepostojeći korisnik) u polje za upis korisničkog imena <br> 3. Korisnik unosi lozinku "123" u polje za unos lozinke <br> 4. Korisnik klikne gumb "Log In"|
+| **Očekivani rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" tj. poruku da su podaci neispravni. |
+| **Stvarni rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" što je u skladu s očekivanim rezultatom |
+| **Status** | Prošao |
+
+
 ## 3.2. Izvještaj o provedenom testiranju
 ### Uvod
 ### Rezultati testiranja
