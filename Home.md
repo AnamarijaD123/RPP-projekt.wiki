@@ -1880,11 +1880,11 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | **Testni koraci** | 1. Otvoriti bočnu traku. <br> 2. Odabrati jedan od modula. <br> 3. Unijeti sve potrebne informacije za npr. novu rezervaciju. <br> 4. Kliknuti na gub "Save". <br> 5. Isprobati slanje promotivnih e-mailova. 6. Isprobati prikaz statističkih podataka.  |
 | **Očekivani rezultat** | Korisnik u ulozi regularnog korisnika treba proći sve funkcionalnosti unutar 10 minuta bez uputa. |
 
-* ### NFZ-04 - Jednostavnost softvera za nove korisnike
+* ### NFZ-05 - Dostupnost korisničkog priručnika
 
-| **NASLOV**                  | NFZ-05- Dostupnost dokumentacije i korisničkog priručnika|
+| **NASLOV**                  | NFZ-05- Dostupnost korisničkog priručnika|
 |----------------------------|----------------|
-| **SVRHA** | Omogućiti što jednostavniju upotrebu softvera za nove korisnike uz pomoć dokumentacije i priručnika pritiskom na tipku F1. |
+| **SVRHA** | Omogućiti što jednostavniju upotrebu softvera za nove korisnike uz pomoć korisničkog priručnika pritiskom na tipku F1. |
 | **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. Korisnik je prijavljen u ulozi administratora ili regularnog zaposlenika. |
 
 | **Identifikator** | NFZ-05_C01 |
