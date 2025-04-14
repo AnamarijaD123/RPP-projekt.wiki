@@ -846,9 +846,9 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 | **Identifikator** | F04_S03_C05 |
 | ------- | ---------- |
-| **Opis** | Unos željenog zaposlenika u rezervaciju |
+| **Opis** | Uređivanje termina i datuma rezervacije uz promjenu zaposlenika |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
-| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik odabere tretman koji želi i njegovo vrijeme. <br> 3. Korisnik odabere dostupne zaposlenike. <br> 4. Korisnik klikne na gumb "Save". |
+| **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Reservations". <br> 2. Korisnik klikne na gumb "Edit". <br> 3. Korisnik unese željeni datum, vrijeme početka i tretmane. <br> 4. Korisnik odabere jednog od dostupnih zaposlenika iz padajućeg izbornika. <br> 5. Korisnik klikne na gumb "Save". |
 | **Očekivani rezultat** | Aplikacija treba u padajućem izborniku prikazati samo zaposlenike koji su dostupni i željenom vremenu i za željeni tretman. |
 | **Stvarni rezultat** |Aplikacija u padajućem izborniku nudi sve zaposlenike bez obzira na vrijeme i tretmane.|
 | **Status** | Pao|
@@ -1589,7 +1589,7 @@ Nije bilo odstupanja od prvobitnog plana.
 | S03_C02 | Uređivanje postojeće rezervacije bez odabira ijedne | Anamarija Dominiković | Pao |
 | S03_C03 | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan| Anamarija Dominiković | Pao |
 | S03_C04 | Uređivanje termina i datuma rezervacije unosom novih promotivnih kodova |Anamarija Dominiković | Pao |
-| S03_C05 | Unos željenog zaposlenika u rezervaciju | Anamarija Dominiković | Pao |
+| S03_C05 | Uređivanje termina i datuma rezervacije uz promjenu zaposlenika | Anamarija Dominiković | Pao |
 
 **F04_S04**
 
@@ -1714,6 +1714,7 @@ Nije bilo odstupanja od prvobitnog plana.
 | S01_C02 | Prikaz statistike tretmana je uspješan | Nika Laštro | Prošao |
 
 
+
 ### Pronađeni nedostatci
 
 | **ID** | **ID testnog slučaja** | **Opis** | **Koraci za reprodukciju** | **Ozbiljnost** | **Prioritet** |
@@ -1744,7 +1745,6 @@ Nije bilo odstupanja od prvobitnog plana.
 | #24 | F08_S03_C06 |  Kod uređivanja postojeće darovne kartice u slučaju upisa količine za potrošiti čiji je iznos veći od ukupnog iznosa na kartici treba se spriječiti upis i upozoriti korisnika| 1. Prijaviti se u sustav <br> 2. U izborniku odabrati modul "Gift Cards" <br> 3. Odabrati traženu darovnu karticu. <br> 4. Kliknuti na gumb "Edit". <br> 5. Promijeniti Amount to Spend u neki broj koji je veći od Value iznosa darovne kartice. <br> 6. Kliknuti na gumb "Save". <br> 7. Aplikacija bi trebala prikazati Message Box s porukom: "Amount to Spend can't be greater than Gift Card Value" i spriječiti spremanje nastalih promjena. | Visoka| Visoki| 
 
 ### Zaključak
-
 
 # 2. Testiranje prihvatljivosti 
 # 3. Nefunkcionalno testiranje
