@@ -2323,9 +2323,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
 | NFZ-01_C01 | Aplikacija će biti s korisnicima u interakciji preko grafičkog sučelja. | Anamarija Dominiković | Prošao |
-|Radnje se obavljaju preko grafičkog sučelja. |
 | NFZ-01_C02 | Aplikacija će biti jasna i razumljiva svim korisnicima bez prethodne obuke zahvaljujući jasnim ikonama i bojama te grafičkim prikazima za navigaciju. | Anamarija Dominiković | Prošao |
-|Sve ikone korištene u aplikaciji su intuitivne te se koriste u specifičnim kontekstima, tako da se lako prepozna buduću radnju. |
 
 * ### NFZ-02 - Responzivnost sučelja
 
@@ -2334,9 +2332,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
 | NFZ-02_C01 | Aplikacija će biti responzivna na maksimalno proširenim dimenzijama ekrana.  | Anamarija Dominiković | Prošao |
-|Aplikacija i položaji elemenata maksimalno ispunjuju ekran, nisu fiksne veličine, osim jasno naznačenog bočnog izbornika. |
-| NFZ-02_C02 | Aplikacija će biti responzivna na minimalno proširenim dimenzijama ekrana. | Anamarija Dominiković | Pao |
-|Smanjenjem ekrana dolazi do preklapanja gumbova. |
+| NFZ-02_C02 | Aplikacija će biti responzivna na minimalno proširenim dimenzijama ekrana. | Anamarija Dominiković | Prošao |
 
 * ### NFZ-03 - Jednostavnost softvera za korištenje
 
@@ -2345,7 +2341,6 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
 | NFZ-03_C01 | Aplikacija će sadržavati minimalan broj koraka od trenutka prijave do završetka funkcionalnosti.  | Anamarija Dominiković | Prošao |
-|Brojanjem koraka potvrdio se nefunkcionalni zahtjev. |
 
 * ### NFZ-04 - Jednostavnost softvera za nove korisnike
 
@@ -2354,9 +2349,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
 | NFZ-04_C01 | Aplikacija će svojom intuitivnošću korisnicima u administratorskoj ulozi biti poznata unutar 15 minuta njezina korištenja.  | Anamarija Dominiković | Prošao |
-|Mjerenjem kretanja novog korisnika po aplikaciji u ulozi administratora došlo se do ovog zaključka. |
 | NFZ-04_C02 | Aplikacija će svojom intuitivnošću korisnicima u ulozi regularnog korisnika biti poznata unutar 10 minuta njezina korištenja.| Anamarija Dominiković | Prošao |
-|Mjerenjem kretanja novog korisnika po aplikaciji u ulozi regularnog korisnika došlo se do ovog zaključka. |
 
 * ### NFZ05 - Dostupnost korisničkog priručnika
 
@@ -2370,8 +2363,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 | **ID** | **ID testnog slučaja** | **Opis** | **Koraci za reprodukciju** | **Ozbiljnost** | **Prioritet** |
 |--- | --- | --- | --- | --- | --- |
-| #1 | NFZ-02_C02| Aplikacija bi trebala biti responzivna smanjenjem ekrana tako da se gumbovi ne preklapaju. | 1. Prijaviti se u aplikaciju u administratorskoj ulozi ili ulozi regularnog korisnika. <br> 2. Smanjiti veličinu ekrana. | Srednja | Srednji |
-| #2 | NFZ-05_C01| Aplikacija bi trebala sadržavati implementirani priručnik s uputama za korištenje aplikacije pritiskom na tipku F1. | 1. Prijaviti se u aplikaciju u administratorskoj ulozi ili ulozi regularnog korisnika. <br> 2. Pritisnuti tipku F1. <br> 3. Aplikacija bi trebala imati implementiran priručnik koji se otvara u PDF formatu u zadanom pregledniku. | Srednja | Srednji |
+| #1 | NFZ-05_C01| Aplikacija bi trebala sadržavati implementirani priručnik s uputama za korištenje aplikacije pritiskom na tipku F1. | 1. Prijaviti se u aplikaciju u administratorskoj ulozi ili ulozi regularnog korisnika. <br> 2. Pritisnuti tipku F1. <br> 3. Aplikacija bi trebala imati implementiran priručnik koji se otvara u PDF formatu u zadanom pregledniku. | Srednja | Srednji |
 
 ### Zaključak
 # 4. Analiza programskog kôda 
