@@ -1577,7 +1577,7 @@ Nije bilo odstupanja od prvobitnog plana.
 
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
-| S02_C01 | Uspješno dodavanje nove rezervacije | Anamarija Dominiković | Pao|
+| S02_C01 | Uspješno dodavanje nove rezervacije | Anamarija Dominiković | Pao |
 | S02_C02 | Dodavanje nove rezervacije upisivanjem neispravnih promo kodova | Anamarija Dominiković | Prošao |
 | S02_C03 | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca| Anamarija Dominiković | Pao|
 | S02_C04 | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman  | Prošao|
