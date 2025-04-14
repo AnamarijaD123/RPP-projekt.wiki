@@ -1378,7 +1378,7 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 
 | **Identifikator** | F08_S04_C02 |
 | ------- | ---------- |
-| **Opis** | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora|
+| **Opis** | Odustajanje od brisanja darovne kartice |
 | **Preduvjeti** | Korisnik se prijavio s ulogom administratora ili zaposlenika i nalazi se na početnom ekranu nakon prijave. |
 | **Popis testnih koraka** | 1. Korisnik otvara modul pod nazivom "Gift Cards". <br> 2. Korisnik odabire jednu darovnu karticu i klikne na gumb "Edit".  <br> 3. Korisnik klikne na gumb "Delete Gift Card". <br> 4. Korisnik na novootvorenom prozoru za potvrdu brisanja klikne "No".|
 | **Očekivani rezultat** | Aplikacija zatvara bočnu traku i prikazuju se postojeće darovne kartice. |
@@ -1498,7 +1498,6 @@ Nije bilo odstupanja od prvobitnog plana.
 | ----- | ---- | ----- | ------ |
 | S02_C01 | Odjava korisnika | Nika Laštro | Prošao |
 
-
 * ### F02 - Administracija i upravljanje zaposlenicima
 
 ***
@@ -1555,8 +1554,6 @@ Nije bilo odstupanja od prvobitnog plana.
 | S04_C01 | Uspješno brisanje podataka korisnika | Anamarija Dominiković | Prošao |
 | S04_C02 | Odustajanje od brisanja podataka korisnika| Anamarija Dominiković | Prošao|
 
-
-
 * ### F04 - Rezervacija termina tretmana
 
 ***
@@ -1569,8 +1566,8 @@ Nije bilo odstupanja od prvobitnog plana.
 | S01_C01 | Prikaz svih postojećih rezervacija u sustavu  | Anamarija Dominiković | Prošao |
 | S01_C02 | Prikaz svih postojećih rezervacija u sustavu sortiranih po datumu uzlazno | Anamarija Dominiković | Prošao |
 | S01_C03 | Prikaz svih postojećih rezervacija u sustavu sortiranih po datumu silazno| Anamarija Dominiković | Prošao |
-| S01_C04 | Filtriranje postojećih rezervacija po statusu| Anamarija Dominiković | Pao|
-| S01_C05 | Pretraživanje postojećih rezervacija po ključnoj riječi| Anamarija Dominiković | Pao|
+| S01_C04 | Filtriranje postojećih rezervacija po statusu| Anamarija Dominiković | Pao |
+| S01_C05 | Pretraživanje postojećih rezervacija po ključnoj riječi| Anamarija Dominiković | Pao |
 
 **F04_S02**
 
@@ -1579,20 +1576,20 @@ Nije bilo odstupanja od prvobitnog plana.
 | ----- | ---- | ----- | ------ |
 | S02_C01 | Uspješno dodavanje nove rezervacije | Anamarija Dominiković | Pao |
 | S02_C02 | Dodavanje nove rezervacije upisivanjem neispravnih promo kodova | Anamarija Dominiković | Prošao |
-| S02_C03 | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca| Anamarija Dominiković | Pao|
-| S02_C04 | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman | Prošao |
-| S02_C05 | Dodavanje nove rezervacije upisivanjem neispravnog formata vremena | Anamarija Dominiković | Pao|
+| S02_C03 | Dodavanje nove rezervacije upisivanjem neispravnog koda za lojalnost kupca| Anamarija Dominiković | Pao |
+| S02_C04 | Dodavanje nove rezervacije upisivanjem ispravnog koda za vrijeme promotivnih akcija na cijeli asortiman | Anamarija Dominiković | Prošao |
+| S02_C05 | Dodavanje nove rezervacije upisivanjem neispravnog formata vremena | Anamarija Dominiković | Pao |
 
 **F04_S03**
 
 
 | Identifikator | Opis | Testirala | Status |
 | ----- | ---- | ----- | ------ |
-| S03_C01 | Uspješno uređivanje postojeće rezervacije | Anamarija Dominiković | Pao|
-| S03_C02 | Uređivanje postojeće rezervacije bez odabira ijedne | Anamarija Dominiković | Pao|
-| S03_C03 | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan| Anamarija Dominiković | Pao|
-| S03_C04 | Uređivanje termina i datuma rezervacije unosom novih promotivnih kodova | Pao|
-| S03_C05 | Unos željenog zaposlenika u rezervaciju | Anamarija Dominiković | Pao|
+| S03_C01 | Uspješno uređivanje postojeće rezervacije | Anamarija Dominiković | Pao |
+| S03_C02 | Uređivanje postojeće rezervacije bez odabira ijedne | Anamarija Dominiković | Pao |
+| S03_C03 | Uređivanje termina i datuma rezervacije u vrijeme kad je zaposlenik nedostupan| Anamarija Dominiković | Pao |
+| S03_C04 | Uređivanje termina i datuma rezervacije unosom novih promotivnih kodova |Anamarija Dominiković | Pao |
+| S03_C05 | Unos željenog zaposlenika u rezervaciju | Anamarija Dominiković | Pao |
 
 **F04_S04**
 
@@ -1703,8 +1700,6 @@ Nije bilo odstupanja od prvobitnog plana.
 | ----- | ---- | ----- | ------ |
 | S04_C01 | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora | Anamarija Dominiković | Prošao |
 | S04_C02 | Odustajanje od brisanja darovne kartice | Anamarija Dominiković | Prošao |
-
-
 
 
 
