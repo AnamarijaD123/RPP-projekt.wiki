@@ -1654,6 +1654,60 @@ Nije bilo odstupanja od prvobitnog plana.
 | S04_C03 | Ispravno prikazivanje datuma rasporeda za trenutni tjedan | Nika Laštro | Pao |
 | S04_C04 | Ispravno prikazivanje datuma rasporeda za sljedeći tjedan | Nika Laštro | Pao |
 
+* ### F08 - Sustav darovnih kartica
+
+***
+
+**F08_S01**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S01_C01 | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima  | Anamarija Dominiković | Prošao |
+| S01_C02 | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom promo kodu | Anamarija Dominiković | Prošao |
+| S01_C03 | Prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima prema upisanom  nepostojećem promo kodu| Anamarija Dominiković | Prošao |
+| S01_C04 | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima sortiranih prema upisanom datumu uzlazno| Anamarija Dominiković | Prošao |
+| S01_C05 | Sortirani prikaz svih postojećih darovnih kartica u sustavu prijavljenim zaposlenicima ili administratorima sortiranih prema upisanom datumu silazno | Anamarija Dominiković | Prošao |
+| S01_C06 | Detaljni prikaz odabrane kartice i njezino generiranje u PDF formatu| Anamarija Dominiković | Prošao |
+| S01_C07 | Pokušaj detaljnog prikaza darovne kartice, no bez ijedne odabrane| Anamarija Dominiković | Prošao |
+
+**F08_S02**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S02_C01 | Uspješno dodavanje nove kartice u sustavu prijavljenih zaposlenika ili administratora | Anamarija Dominiković | Prošao |
+| S02_C02 | Dodavanje nove kartice u sustavu s nepravilnim datumima | Anamarija Dominiković | Prošao |
+| S02_C03 | Dodavanje darovne kartice s nepravilnim unosom njezina iznosa |Anamarija Dominiković | Prošao |
+| S02_C04 | Dodavanje darovne kartice bez generiranog promo koda | Anamarija Dominiković | Pao|
+| S02_C05 | Odustajanje od kreiranja nove darovne kartice | Anamarija Dominiković | Prošao |
+
+**F08_S03**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S03_C01 | Uređivanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora | Anamarija Dominiković | Pao|
+| S03_C02 | Uređivanje darovne kartice, no nijedna nije odabrana | Anamarija Dominiković | Prošao |
+| S03_C03 | Dodjeljivanje novokreirane darovne kartice klijentu koji već ima aktiviranu darovnu karticu |Anamarija Dominiković | Prošao |
+| S03_C04 | Dodjeljivanje novokreirane darovne kartice klijentu koji nema aktiviranu darovnu karticu | Anamarija Dominiković | Prošao|
+| S03_C05 | Uređivanje podataka darovne kartice, neusklađenost datuma | Anamarija Dominiković | Pao|
+| S03_C06 | Uređivanje podataka darovne kartice, neusklađenost ukupne vrijednosti i preostalog iznosa kartice | Anamarija Dominiković | Pao|
+| S03_C07 | Uređivanje promo koda darovne kartice | Anamarija Dominiković | Prošao |
+| S03_C08 | Odustajanje od uređivanja darovne kartice | Anamarija Dominiković | Prošao |
+
+**F08_S04**
+
+
+| Identifikator | Opis | Testirala | Status |
+| ----- | ---- | ----- | ------ |
+| S04_C01 | Brisanje darovne kartice u sustavu prijavljenih zaposlenika ili administratora | Anamarija Dominiković | Prošao |
+| S04_C02 | Odustajanje od brisanja darovne kartice | Anamarija Dominiković | Prošao |
+
+
+
+
+
 * ### F09 - Statistički prikaz potražnje za kozmetičkim tretmanima
 
 **F09_S01**
