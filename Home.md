@@ -1801,22 +1801,98 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 ### Testovi
  
 ***
-* ### F01 - Prijava korisnika
-**SCENARIJ 1**
+* ### NFZ-01 - Izgled sučelja
 
-| **NASLOV**                  | F01_S01  |
+
+| **NASLOV**                  | NFZ-01 - Izgled sučelja  |
 |----------------------------|----------------|
-| **SVRHA** | Omogućiti prijavu korisnika pomoću skeniranja QR koda ili unosom korisničkog imena i lozinke, uz kontrolu pristupa prema ulozi korisnika. |
-| **PREDUVJETI**| Korisnik ima valjani račun u sustavu i funkcionalnu kameru. |
+| **SVRHA** | Omogućiti intuitivno i moderno korisničko sučelje prilagođeno ciljnim korisnicima, utvrditi korisničko iskustvo s obzirom na razumljivost, responzivnost,  preglednost i vidljivost podataka na različitim uređajima i dimenzijama. |
+| **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. |
 
-| **Identifikator** | F01_S01_C01 |
+| **Identifikator** | NFZ-01_C01 |
 | ------- | ---------- |
-| **Opis** | Neispravni korisnički podaci |
-| **Preduvjeti** | Korisnik se nalazi na formi za odabir načina prijave |
-| **Popis testnih koraka** | 1. Korisnik odabire prijavu pomoću korisničkog imena i lozinke <br> 2. Korisnik upisuje "user"(nepostojeći korisnik) u polje za upis korisničkog imena <br> 3. Korisnik unosi lozinku "123" u polje za unos lozinke <br> 4. Korisnik klikne gumb "Log In"|
-| **Očekivani rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" tj. poruku da su podaci neispravni. |
-| **Stvarni rezultat** | Aplikacija ostaje na formi za prijavu i ispisuje poruku "Incorrect data" što je u skladu s očekivanim rezultatom |
-| **Status** | Prošao |
+| **Opis** | Aplikacija će biti s korisnicima u interakciji preko grafičkog sučelja |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Obaviti pregled, unos, spremanje nove rezervacije. <br> 2. Obaviti pregled statističkih podataka. <br> 3. Pregledati sve dostupne funkcionalnosti u svim modulima. |
+| **Očekivani rezultat** | Svi zadatci i sve funkcionalnosti bi trebale biti dostupne i implementirane preko grafičkog sučelja aplikacije. |
+
+| **Identifikator** | NFZ-01_C02 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će biti jasna i razumljiva svim korisnicima bez prethodne obuke zahvaljujući jasnim ikonama i bojama te grafičkim prikazima za navigaciju |
+| **Preduvjeti** | Aplikacija je pokrenuta i otvoren je početni ekran za prijavu korisnika. |
+| **Testni koraci** | 1. Korisnik se prijavljuje očitavanjem QR koda kamerom ili unosom korisničkog imena i lozinke. <br> 2. Korisnik navigira aplikacijom, testira ulazak u sve module nakon pronalaska bočne trake. <br> 3. Korisnik isprobava neke od funkcionalnosti bez dodatnih uputa. |
+| **Očekivani rezultat** | Svi zadatci i sve funkcionalnosti bi trebale biti jasne, razumljive i lako rješive zbog intuitivnosti i jasno upotrijebljenih ikona. |
+
+* ### NFZ-02 - Responzivnost sučelja
+
+
+| **NASLOV**                  | NFZ-02 - Responzivnost sučelja  |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti responzivan dizajn za optimalno prikazivanje na ekranima različitih dimenzija. |
+| **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. Korisnik je prijavljen u ulozi administratora ili regularnog zaposlenika. |
+
+| **Identifikator** | NFZ-02_C01 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će biti responzivna na maksimalno proširenim dimenzijama ekrana. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Obaviti pregled, unos, spremanje nove rezervacije. <br> 2. Obaviti pregled statističkih podataka. <br> 3. Pregledati sve dostupne funkcionalnosti u svim modulima. <br> 4. Obaviti korake 1-3, ali u Full-screen modeu.  |
+| **Očekivani rezultat** | Svi zadatci i sve funkcionalnosti bi trebale biti jasno vidljive, elementi se ne bi smjeli preklapati i bočni panel bi trebao biti fiksne veličine na svim dimenzijama. |
+
+| **Identifikator** | NFZ-02_C02 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će biti responzivna na maksimalno proširenim dimenzijama ekrana. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Obaviti pregled, unos, spremanje nove rezervacije. <br> 2. Obaviti pregled statističkih podataka. <br> 3. Pregledati sve dostupne funkcionalnosti u svim modulima. <br> 4. Obaviti korake 1-3, ali ručno smanjiti dimenzije i vanjske okvire aplikacije.  |
+| **Očekivani rezultat** | Svi zadatci i sve funkcionalnosti bi trebale biti jasno vidljive, elementi se ne bi smjeli preklapati i bočni panel bi trebao biti fiksne veličine na svim dimenzijama. |
+
+* ### NFZ-03 - Jednostavnost softvera za korištenje 
+
+| **NASLOV**                  | NFZ-03 - Jednostavnost softvera za korištenje |
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti upotrebu softvera s minimalnim brojem koraka potrebnih za izvršenje osnovnih funkcionalnosti |
+| **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. Korisnik je prijavljen u ulozi administratora ili regularnog zaposlenika. |
+
+| **Identifikator** | NFZ-03_C01 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će sadržavati minimalan broj koraka od trenutka prijave do završetka funkcionalnosti. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Otvoriti bočnu traku. <br> 2. Odabrati jedan od modula. <br> 3. Unijeti sve potrebne informacije za npr. novu rezervaciju tretmana, grupu tretmana ili zaposlenika i korisnika. <br> 4. Kliknuti na gub "Save".  |
+| **Očekivani rezultat** | Od trenutka prijave do klika na gumb "Save" treba se odviti maksimalno 5 klikova po ekranu aplikacije. |
+
+* ### NFZ-04 - Jednostavnost softvera za nove korisnike
+
+| **NASLOV**                  | NFZ-04- Jednostavnost softvera za nove korisnike|
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti što jednostavniju upotrebu softvera za nove korisnike, tako da svaki novi korisnik može svladati aplikaciju unutar 15 minuta. |
+| **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. Korisnik je prijavljen u ulozi administratora ili regularnog zaposlenika. |
+
+| **Identifikator** | NFZ-04_C01 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će svojom intuitivnošću korisnicima u administratorskoj ulozi biti poznata unutar 15 minuta njezina korištenja. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Otvoriti bočnu traku. <br> 2. Odabrati jedan od modula. <br> 3. Unijeti sve potrebne informacije za npr. novu rezervaciju tretmana, grupu tretmana ili zaposlenika i korisnika. <br> 4. Kliknuti na gub "Save". <br> 5. Isprobati jednu administratorsku funkcionalnost, npr. unos novog zaposlenika. <br> 6. Isprobati slanje promotivnih e-mailova. 7. Isprobati prikaz statističkih podataka.  |
+| **Očekivani rezultat** | Korisnik u administratorskoj ulozi treba proći sve funkcionalnosti unutar 15 minuta bez uputa. |
+
+| **Identifikator** | NFZ-04_C02 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će svojom intuitivnošću korisnicima u ulozi regularnog korisnika biti poznata unutar 10 minuta njezina korištenja. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Otvoriti bočnu traku. <br> 2. Odabrati jedan od modula. <br> 3. Unijeti sve potrebne informacije za npr. novu rezervaciju. <br> 4. Kliknuti na gub "Save". <br> 5. Isprobati slanje promotivnih e-mailova. 6. Isprobati prikaz statističkih podataka.  |
+| **Očekivani rezultat** | Korisnik u ulozi regularnog korisnika treba proći sve funkcionalnosti unutar 10 minuta bez uputa. |
+
+* ### NFZ-04 - Jednostavnost softvera za nove korisnike
+
+| **NASLOV**                  | NFZ-05- Dostupnost dokumentacije i korisničkog priručnika|
+|----------------------------|----------------|
+| **SVRHA** | Omogućiti što jednostavniju upotrebu softvera za nove korisnike uz pomoć dokumentacije i priručnika pritiskom na tipku F1. |
+| **PREDUVJETI**| Sustav ispunjava sve preduvjete za izvođenje softvera koji je instaliran na računalo. Korisnik je prijavljen u ulozi administratora ili regularnog zaposlenika. |
+
+| **Identifikator** | NFZ-05_C01 |
+| ------- | ---------- |
+| **Opis** | Aplikacija će imati implementiran priručnik pritiskom na tipku F1. |
+| **Preduvjeti** | Aplikacija je pokrenuta i korisnik je prijavljen u ulozi administratora ili zaposlenika. |
+| **Testni koraci** | 1. Kliknuti na tipku F1. |
+| **Očekivani rezultat** | Aplikacija treba otvoriti PDF dokument u zadanom PDF pregledniku s uputama za korištenje. |
 
 
 ## 3.2. Izvještaj o provedenom testiranju
