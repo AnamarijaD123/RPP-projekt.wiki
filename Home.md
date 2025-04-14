@@ -2162,6 +2162,8 @@ Nije bilo odstupanja od prvobitnog plana.
 
 ### Zaključak
 
+S obzirom na zadane kriterije, naša aplikacija GlamOffice pala je na testiranju. Kriterij vezan uz dozvoljenih 40% palih testova se prošao jer je ukupni postotak palih testova 18.5%, tj. od ukupno 151 testa, njih 28 je palo. Međutim, u palim testovima njih 14 je visokog stupnja prioriteta i rizika, a prema kriteriju bi se takvi trebali riješiti prije puštanja aplikacije, tako da je aplikacija po tom kriteriju pala. Također se nije zadovoljio kriterij prolaska svih testova, stoga se i u tom pogledu aplikacija treba doraditi. Provelo se opsežno i temeljito testiranje te se naposljetku zaključilo da prepoznate greške neće iziskivati previše promjena u aplikaciji.
+
 # 2. Testiranje prihvatljivosti 
 # 3. Nefunkcionalno testiranje
 ## 3.1. Plan testiranja
