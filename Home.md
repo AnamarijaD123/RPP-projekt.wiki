@@ -2399,6 +2399,7 @@ Kod prezentacijskog sloja određene metode unutar User Controla prelaze zadane m
 
 **Zaključak**
 
+U DataAccessLayeru određene klase i metode zahtijevaju refaktoriranje jer imaju veliku povezanost klasa u navedenim metodama zbog višestruke povezanosti raznih entiteta i ovisnosti o Entity Frameworku, što bi se moglo riješiti izdvajanjem mapiranja entiteta i pojednostavljivanjem upita jer se većinom radi o takvim situacijama gdje je povezanost klasa velika. Ostale metrike su relativno zadovoljavajuće i s minimalnim korekcijama.
 
 ## 4.2. Automatizirana recenzija programskog koda
 
