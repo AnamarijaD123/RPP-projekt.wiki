@@ -2370,5 +2370,30 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 ### Zaključak
 # 4. Analiza programskog kôda 
 ## 4.1. Izračun metrika programskog koda
+
+**Indeks održavljivosti**
+Prema priloženim fotografijama vidljivo je da je kod lako održiv jer sve metode imaju jako visok Maintability index, a dosežu čak i 100. Metode s najnižim indeksom su UpdateEmployeeAsync(Employee):Task sa indeksom 57 u Data Access Layeru i RedeemGiftCardAsync(string) : Task<bool> sa indeksom 60 u Data Access Layeru.
+
+**Ciklomatska složenost**
+Nijedan dio koda prema analiziranom ne izlazi iz referentnih vrijednosti, za većinu funkcija je Cyclomatic Complexity 1, 2 ili 3, dok metoda GetEmployeesByKeyPhraseAsync(string):Task<Employee> ima najviši iznos ciklomatske složenosti, to jest 7. Međutim, nijedna funkcija ne prelazi razinu kompleksnosti 10 za jednostavan i lako razumljiv kod. 
+
+**Dubina nasljeđivanja**
+Prema priloženim fotografijama vidljivo je da dubina nasljeđivanja, odnosno Depth Inheritance navedenih funkcionalnosti ne prelazi interval optimalne dubine nasljeđivanja.
+
+**Povezanost klasa**
+Većina metoda je unutar intervala niske razine povezanosti (Class Coupling iznosi od 0 do 5), no u određenim slojevima ima odstupanja koja ukazuju na preporučeno i obvezno popravljanje programskog koda. U BusinessLogicLayeru metode RecoverGiftCardAsync(int, decimal) : Task ima vrijednost povezanosti 8, metoda GenerateGiftCardInPdf(GiftCard):Task ima vrijednost 6, OpenReceiptPdfAsync(GiftCard, byte []) : Task ima vrijednost 10. U Data Access Layeru metode GetEmployeesByUsernameAsync(string):Task<Employee> i GetEmployeesByUsernameAndPasswordAsync(string, string):Task<Employee> imaju vrijednost 7, metode GetAllEmployeesAsync():Task<IEnumerable<EmployeeDTO>>, GetEmployeesByNameAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByLastNameAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByKeyPhraseAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByWorkPositionAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByRoleAsync(string):Task<IEnumerable<EmployeeDTO>> imaju vrijednost 17. Nadalje, metoda UpdateEmployeeAsync(Employee):Task ima vrijednost 9, metode GetGiftCardsByPromoCodeAsync(string) : Task<IEnumerable<GiftCard>> UpdateGiftCardAsync(GiftCard):Task imaju vrijednost 11, metode RedeemGiftCardAsync(string):Task<bool> ima vrijednost 12, metode GetAllGiftCardsAsync():Task<IEnumerable<GiftCard>> i GetOneGiftCardByPromoCodeAsync(string):Task<GiftCard> ima 8
+DeleteGiftCardAsync(int):Task ima 9
+
+
+GetByIdAsync(int):Task<Reservation> ima 13
+UpdateReservationAsync(Reservation):Task
+GetAllReservationsAsync():Task<IEnumerable<Reservation>> ove 2imaju 8
+GetLastResevationAsync():Task<Reservation> ima 10
+
+
+
+Broj linija izvornog koda i broj linija izvršnog koda
+
+Zaključak
 ## 4.2. Automatizirana recenzija programskog koda
 
