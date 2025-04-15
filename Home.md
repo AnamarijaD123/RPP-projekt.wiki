@@ -2403,3 +2403,9 @@ U DataAccessLayeru određene klase i metode zahtijevaju refaktoriranje jer imaju
 
 ## 4.2. Automatizirana recenzija programskog koda
 
+Slike zaslona za funkcionalnosti F02, F04, F08
+
+***
+
+Rezultati za Data Access Layer
+
