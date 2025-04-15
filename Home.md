@@ -2372,21 +2372,33 @@ Sve članice tima su u ulogama developera, testnih inženjera i testnih analiti�
 ## 4.1. Izračun metrika programskog koda
 
 **Indeks održavljivosti**
+
 Prema priloženim fotografijama vidljivo je da je kod lako održiv jer sve metode imaju jako visok Maintability index, a dosežu čak i 100. Metode s najnižim indeksom su UpdateEmployeeAsync(Employee):Task sa indeksom 57 u Data Access Layeru i RedeemGiftCardAsync(string) : Task<bool> sa indeksom 60 u Data Access Layeru.
 
 **Ciklomatska složenost**
+
 Nijedan dio koda prema analiziranom ne izlazi iz referentnih vrijednosti, za većinu funkcija je Cyclomatic Complexity 1, 2 ili 3, dok metoda GetEmployeesByKeyPhraseAsync(string):Task<Employee> ima najviši iznos ciklomatske složenosti, to jest 7. Međutim, nijedna funkcija ne prelazi razinu kompleksnosti 10 za jednostavan i lako razumljiv kod. 
 
 **Dubina nasljeđivanja**
+
 Prema priloženim fotografijama vidljivo je da dubina nasljeđivanja, odnosno Depth Inheritance navedenih funkcionalnosti ne prelazi interval optimalne dubine nasljeđivanja.
 
 **Povezanost klasa**
+
 Većina metoda je unutar intervala niske razine povezanosti (Class Coupling iznosi od 0 do 5), no u određenim slojevima ima odstupanja koja ukazuju na preporučeno i obvezno popravljanje programskog koda. U BusinessLogicLayeru metode `RecoverGiftCardAsync(int, decimal) : Task` ima vrijednost povezanosti 8, metoda `GenerateGiftCardInPdf(GiftCard):Task` ima vrijednost 6, `OpenReceiptPdfAsync(GiftCard, byte []) : Task` ima vrijednost 10. U Data Access Layeru metode `GetEmployeesByUsernameAsync(string):Task<Employee>` i `GetEmployeesByUsernameAndPasswordAsync(string, string):Task<Employee>` imaju vrijednost 7, metode `GetAllEmployeesAsync():Task<IEnumerable<EmployeeDTO>>`, `GetEmployeesByNameAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByLastNameAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByKeyPhraseAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByWorkPositionAsync(string):Task<IEnumerable<EmployeeDTO>>, GetEmployeesByRoleAsync(string):Task<IEnumerable<EmployeeDTO>>` imaju vrijednost 17. Nadalje, metoda `UpdateEmployeeAsync(Employee):Task` ima vrijednost 9, metode `GetGiftCardsByPromoCodeAsync(string) : Task<IEnumerable<GiftCard>> UpdateGiftCardAsync(GiftCard):Task` imaju vrijednost 11, metode `RedeemGiftCardAsync(string):Task<bool>` ima vrijednost 12, metode `GetAllGiftCardsAsync():Task<IEnumerable<GiftCard>> i GetOneGiftCardByPromoCodeAsync(string):Task<GiftCard>` ima 8, metoda D`eleteGiftCardAsync(int):Task `ima vrijednost 9, metoda `GetByIdAsync(int):Task<Reservation>` vrijednost 13, metode `UpdateReservationAsync(Reservation):Task` i `GetAllReservationsAsync():Task<IEnumerable<Reservation>>` imaju vrijednost 8, dok metoda `GetLastResevationAsync():Task<Reservation>` ima vrijednost Class Coupling 10. S obzirom na postavljene intervale i preporuke, sve metode čije su vrijednosti povezanosti klasa iznad 10 bi se definitivno trebale smanjiti i popraviti, dok se za metode čije su vrijednosti od 5 do 10 popravljanje preporučuje.
 
 
 
-Broj linija izvornog koda i broj linija izvršnog koda
+**Broj linija izvornog koda i broj linija izvršnog koda**
 
-Zaključak
+Broj linija izvornog koda kod većine metoda ne prelazi gornju granicu prihvatljivosti od 25 linija; većina ih se kreće u granicama od 5 do 15 linija, s ponekim odstupanjem do 25 linija koda. Jedina metoda koja u izvornom kodu prelazi broj linija s 29 jest metoda u DataAccessLayeru `GetEmployeesByKeyPhraseAsync(string):Task<IEnumerable<EmployeeDTO>>`. 
+
+Kod prezentacijskog sloja određene metode unutar User Controla prelaze zadane metrike i intervale, no to su metode u kojima se odvija dodavanje, uređivanje, pretraživanje, filtriranje i sortiranje, te je za njih potrebno provesti dodatne evaluacije prije nego se promjene spreme u bazu podataka (npr. format unosa, dopušteni prazni unosi i sl.). To su metode: `btnAddNewGiftCard_Click(object, RoutedEventArgs) : void` s 55 linija,  `btnAddNewEmployee_Click(object, RoutedEventArgs) : void` - 88 linija, `btnSaveChanges_Click(object, RoutedEventArgs) : void` 40 linija (uređivanje detalja zaposlenika), `btnsaveChanges_Click(object, RoutedEventArgs) : void` - 39 linija (uređivanje detalja darovne kartice), `SearchEmployeesAsync() : Task` - 63 linije, `LoadRolesAndPositions() : void` - 29 linija, `GeneratePDFWithQRCode() : string` - 47 linija.
+
+
+
+**Zaključak**
+
+
 ## 4.2. Automatizirana recenzija programskog koda
 
