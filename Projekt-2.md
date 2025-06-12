@@ -138,6 +138,77 @@ Funkcija je imala vrijednost 14, a sada je smanjena na 8.
 
 ***
 
+## 1.2 F02, F04, F08
+### 1.2.1 Ispravak pogrešaka
+
+
+* **F02_S01_C02 – Prikaz kartice zaposlenika samo prijavljenim administratorima** <br>
+U funkcionalnosti je, prema scenariju za testiranje, zamišljeno da se modul "Employees" otvara samo prijavljenim administratorima. Test je u prvotnoj provjeri pao, no u ispravku grešaka se u konstruktor `ucSideBarMenu.xaml.cs` datoteke dodala provjera LoggedEmployee-a, gdje se u slučaju da uloga prijavljenog nije 1 (Administrator) vidljivost gumba Employees skriva.
+
+SLIKA FO2_S01_C02
+
+
+* **F02_S03_C02 – Brisanje podataka iz obveznog polja pri uređivanju zaposlenika** <br>
+U funkcionalnosti je prema scenariju za testiranje zamišljeno da se nakon otvaranja modula pod nazivom "Employees" u slučaju uređivanja obveznih podataka ne dozvoli spremanje praznih unosa, no taj test je pao. U ispravljenoj verziji prije poziva servisa u metodi `btnSaveChanges_Click` kod `ucEditEmployeeDetails.xaml.cs` datoteke ubacila se validacija svih polja, tako da se u slučaju praznog unosa i pokušaja spremanja pojavi Message Box s obavijesti: "All fields must be filled".
+
+SLIKA F02_S03_C02
+
+* **F08_S02_C04 – Brisanje podataka iz obveznog polja pri uređivanju zaposlenika** <br>
+Prilikom testiranja dodavanja nove darovne kartice, u testu je predviđeno da se ne smije dozvoliti spremanje kartice bez generiranog promo koda, što sustav inicijalno dozvoljava. Promjene u kodu sastojale su se od dodavanja nove validacije unutar `btnAddNewGiftCard_Click` metode koja bi provjeravala je li `txtPromoCode.Text` prazan ili samo sadržava razmake.
+
+SLIKA F08_S02_C04
+
+* **F08_S03_C01 – Uređivanje iznosa na darovnoj kartici** <br>
+U testu je zamišljeno da, u slučaju iskorištavanja određene darovne kartice, status bude promijenjen s `Active `na `Redeemed `te u polju `Value` uvijek piše početni iznos kartice, a u polju `Amount To Spend` da se unosi iznos koliki klijent želi trenutno potrošiti te da se, sukladno tome, automatski oduzima i postavlja dostupan iznos nakon spremanja. To se i popravilo u metodi `btnsaveChanges_Click` kod `ucEditGiftCardsSideBar.xaml.cs` datoteke tako da se su se prvo parsirale `Value `i `Amount to Spend` vrijednosti; `txtValue.Text` predstavlja originalnu postavljenu vrijednost poklon kartice te se parsira i sprema u `originalValue` te se ne ažurira nigdje dalje u kodu kako bi uvijek ostala ista. `txtAmountToSpend.Text` predstavlja iznos koji klijent može i želi potrošiti te se parsira u `spendAmount`, koji se kasnije koristi za validaciju i ažuriranje `ToSpend`. Ostavljena je validacija da se ne smije unijeti u `Amount To Spend` veći iznos nego što je sama vrijednost kartice. Nakon što se status kartice iz `Active `prenese u `Redeemed`, svaki put kad se klikne `Save Changes` i status je `Redeemed`, iz prethodnog `ToSpend` iznosa se oduzima novi iznos - `spendNow`, čime se `ToSpend` ažurira i postaje sve manji, što simulira potrošnju iznosa s kartice.` txtAmountToSpend.Text` se ispisuje kao `spendNow`, što znači da korisnik vidi unos koji je odabrao za trenutnu potrošnju, ali se on oduzima za buduće potrošnje.
+
+SLIKE F08_S03_C01 1 I 2. DIO
+
+* **F08_S03_C05 – Usklađenost datuma kod darovnih kartica** <br>
+Kod uređivanja stavki darovne kartice potrebno je namjestiti da se `Redemption Date` (datum iskorištavanja kartice) postavi u periodu od `Activation datea` do `Expiration datea`, a prvotno su se dozvoljavali bilo koji datumi. U trenutnoj projektnoj fazi omogućilo se da se u `ucEditGiftCardsSideBar.xaml.cs` datoteci metode `btnsaveChanges_Click` lokalnim varijablama `activationDate, expirationDate i redemptionDate` provjeri dozvoljeni interval te izbaci greška ako je `redemptionDate` svojom vrijednošću izvan tog intervala.
+
+
+SLIKA F08_S03_C05
+
+* **F08_S03_C06 – Usklađenost iznosa kod darovnih kartica** <br>
+U istoj metodi i .xaml.cs datoteci kao u prethodnom testnom primjeru trebalo se onemogućiti unošenje iznosa za potrošnju koji je veći od ukupne kartične vrijendnosti, što se jednostavno implementiralo dodatnom validacijom gdje se uspoređuje `spendAmount` i `originalValue`:
+
+SLIKA F08_S03_C06
+
+* **NFZ_05_C01 – Otvaranje priručnika za pomoć u korištenju aplikacije pritiskom na tipku F1** <br>
+Jedan od rijetkih nefunkcionalnih zahtjeva koji je pao bio je da se pritiskom na tipku F1 otvori priručnik za pomoć u uporabi aplikacije, što se popravilo dodavanjem novog WPF prozora (HelpWindow.xaml) u kojem su se u Gridu minimalnim dizajnom dodale općenite upute za korištenje aplikacije:
+
+SLIKA NFZ_05_C01_1dio
+
+Zatim se u `MainWindow` dodao i `KeyDown` handler te metoda `MainWindow_PreviewKeyDown` kako bi svi elementi mogli reagirati na F1, a `ShowDialog` blokira aplikaciju dok se help prozor ne zatvori.
+
+SLIKA NFZ_05_C01_2dio
+
+***
+
+### 1.2.2 Unaprjeđenje programskog koda
+
+***
+
+* **Metode u GiftCardRepository** <br>
+Ciljane metode `GiftCardRepositoryja` koje su se ispravljale su imale povezanost klasa veću od 10 (`GetGiftCardsByPromoCodeAsync(), UpdateGiftCardAsync(), RedeemGiftCardAsync()`), stoga je cilj bio smanjiti tu povezanost ispod 10. Višestruko korištenje koda za postavljanje polja između dvaju objekata sada ide preko metode `CopyFields` koja služi za mapiranje podataka iz jednog objekta `GiftCard` u drugi (npr. `GiftCardDb`), čime se izbjegava duplicirani kod za pojedinačno kopiranje svakog svojstva ručno; servisni sloj sada nema potrebe znati kako se polja prenose, ni kako izgleda `GiftCard `entitet, te se time ostvarila enkapsulacija. Korištenje `items `umjesto `context.GiftCards` dodatno je smanjilo ovisnost o konkretnom `Entity Framework` kontekstu.
+
+SLIKE U 4 DIJELA + ono ispravljeno
+
+Time se povezanost klasa s prvotnih vrijednosti 11 i 12 smanjila na 10, 3 i 5:
+
+ispravljeno
+
+***
+
+* **Metode u EmployeesRepository** <br>
+Metode `EmployeesRepositoryja` koje su imale povezanost klasa 17 (`GetAllEmployeesAsync(), GetEmployeesByNameAsync(), GetEmployeesByLastNameAsync(), GetEmployeesByKeyPhraseAsync(), GetEmployeesByWorkPOsitionAsync() i GetEmployeesByRoleAsync()`) bile su primarne za smanjivanje povezanosti. Uveo se centralizirani upitni izraz GetBaseEmployeeQuery(), tako da se izbacilo ponavljanje join i select logike u svakoj metodi. Time se omogućilo da sve metode koje vrše pretragu zaposlenika koriste isti temeljni upit i dodaju Where() uvjet, čime se izbjegla duplikacija koda i smanjenje povezanosti jer logika upita nije raspršena. 
+
+slike employeesrepository
+
+Time su se početne vrijednosti povezanosti klasa sa 17 spustile na 9:
+
+slike ispravljeno
+
 # 2. Jedinično testiranje
 # 3. Integracijsko testiranje
 # 4. Uspostavljanje CI/CD cjevovoda
