@@ -66,12 +66,13 @@ Refaktoriranjem su te funkcionalnosti izdvojene u dvije pomoćne metode: <br>
 `HandleLoginResult` preuzima dobiveni rezultat prijave i prema tome otvara glavnu aplikaciju ili prikazuje poruku o netočnim podacima. <br>
 
 
-![image](https://github.com/user-attachments/assets/e69c099e-7621-41f4-81bd-55695ca585a8) <br>
+![image](https://github.com/user-attachments/assets/72b37596-e6e6-4940-9086-4ad2c7e34270) <br>
 Zahvaljujući ovom razdvajanju, glavna metoda LogIn postala je kraća i jasnija, a svaka pomoćna metoda odgovorna je za jednu logičku cjelinu. <br>
 **Povezanost klasa** <br>
 
 
-![image](https://github.com/user-attachments/assets/0ecff82c-a4ce-4592-a6d1-4d9f2881f4f7) <br>
+![image](https://github.com/user-attachments/assets/a614d5b1-bd61-46fc-a16e-69586b94c43f)
+<br>
 
 
 Vrijednost povezanosti funkcije je bila 11, a sada je smanjena na 6. <br>
@@ -138,6 +139,7 @@ Funkcija je imala vrijednost 14, a sada je smanjena na 8.
 
 ***
 
+
 ## 1.2 F02, F04, F08
 ### 1.2.1 Ispravak pogrešaka
 
@@ -145,43 +147,43 @@ Funkcija je imala vrijednost 14, a sada je smanjena na 8.
 * **F02_S01_C02 – Prikaz kartice zaposlenika samo prijavljenim administratorima** <br>
 U funkcionalnosti je, prema scenariju za testiranje, zamišljeno da se modul "Employees" otvara samo prijavljenim administratorima. Test je u prvotnoj provjeri pao, no u ispravku grešaka se u konstruktor `ucSideBarMenu.xaml.cs` datoteke dodala provjera LoggedEmployee-a, gdje se u slučaju da uloga prijavljenog nije 1 (Administrator) vidljivost gumba Employees skriva.
 
-SLIKA FO2_S01_C02
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F02_S01_C02.png)
 
 
 * **F02_S03_C02 – Brisanje podataka iz obveznog polja pri uređivanju zaposlenika** <br>
 U funkcionalnosti je prema scenariju za testiranje zamišljeno da se nakon otvaranja modula pod nazivom "Employees" u slučaju uređivanja obveznih podataka ne dozvoli spremanje praznih unosa, no taj test je pao. U ispravljenoj verziji prije poziva servisa u metodi `btnSaveChanges_Click` kod `ucEditEmployeeDetails.xaml.cs` datoteke ubacila se validacija svih polja, tako da se u slučaju praznog unosa i pokušaja spremanja pojavi Message Box s obavijesti: "All fields must be filled".
 
-SLIKA F02_S03_C02
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F02_S03_C02.png)
 
 * **F08_S02_C04 – Brisanje podataka iz obveznog polja pri uređivanju zaposlenika** <br>
 Prilikom testiranja dodavanja nove darovne kartice, u testu je predviđeno da se ne smije dozvoliti spremanje kartice bez generiranog promo koda, što sustav inicijalno dozvoljava. Promjene u kodu sastojale su se od dodavanja nove validacije unutar `btnAddNewGiftCard_Click` metode koja bi provjeravala je li `txtPromoCode.Text` prazan ili samo sadržava razmake.
 
-SLIKA F08_S02_C04
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F08_S02_C04.png)
 
 * **F08_S03_C01 – Uređivanje iznosa na darovnoj kartici** <br>
 U testu je zamišljeno da, u slučaju iskorištavanja određene darovne kartice, status bude promijenjen s `Active `na `Redeemed `te u polju `Value` uvijek piše početni iznos kartice, a u polju `Amount To Spend` da se unosi iznos koliki klijent želi trenutno potrošiti te da se, sukladno tome, automatski oduzima i postavlja dostupan iznos nakon spremanja. To se i popravilo u metodi `btnsaveChanges_Click` kod `ucEditGiftCardsSideBar.xaml.cs` datoteke tako da se su se prvo parsirale `Value `i `Amount to Spend` vrijednosti; `txtValue.Text` predstavlja originalnu postavljenu vrijednost poklon kartice te se parsira i sprema u `originalValue` te se ne ažurira nigdje dalje u kodu kako bi uvijek ostala ista. `txtAmountToSpend.Text` predstavlja iznos koji klijent može i želi potrošiti te se parsira u `spendAmount`, koji se kasnije koristi za validaciju i ažuriranje `ToSpend`. Ostavljena je validacija da se ne smije unijeti u `Amount To Spend` veći iznos nego što je sama vrijednost kartice. Nakon što se status kartice iz `Active `prenese u `Redeemed`, svaki put kad se klikne `Save Changes` i status je `Redeemed`, iz prethodnog `ToSpend` iznosa se oduzima novi iznos - `spendNow`, čime se `ToSpend` ažurira i postaje sve manji, što simulira potrošnju iznosa s kartice.` txtAmountToSpend.Text` se ispisuje kao `spendNow`, što znači da korisnik vidi unos koji je odabrao za trenutnu potrošnju, ali se on oduzima za buduće potrošnje.
 
-SLIKE F08_S03_C01 1 I 2. DIO
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F08_S03_C01_1dio.png)
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F0_S03_C01_2dio.png)
 
 * **F08_S03_C05 – Usklađenost datuma kod darovnih kartica** <br>
 Kod uređivanja stavki darovne kartice potrebno je namjestiti da se `Redemption Date` (datum iskorištavanja kartice) postavi u periodu od `Activation datea` do `Expiration datea`, a prvotno su se dozvoljavali bilo koji datumi. U trenutnoj projektnoj fazi omogućilo se da se u `ucEditGiftCardsSideBar.xaml.cs` datoteci metode `btnsaveChanges_Click` lokalnim varijablama `activationDate, expirationDate i redemptionDate` provjeri dozvoljeni interval te izbaci greška ako je `redemptionDate` svojom vrijednošću izvan tog intervala.
 
-
-SLIKA F08_S03_C05
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F08_S03_C05.png)
 
 * **F08_S03_C06 – Usklađenost iznosa kod darovnih kartica** <br>
 U istoj metodi i .xaml.cs datoteci kao u prethodnom testnom primjeru trebalo se onemogućiti unošenje iznosa za potrošnju koji je veći od ukupne kartične vrijendnosti, što se jednostavno implementiralo dodatnom validacijom gdje se uspoređuje `spendAmount` i `originalValue`:
 
-SLIKA F08_S03_C06
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/F08_S03_C06.png)
 
 * **NFZ_05_C01 – Otvaranje priručnika za pomoć u korištenju aplikacije pritiskom na tipku F1** <br>
 Jedan od rijetkih nefunkcionalnih zahtjeva koji je pao bio je da se pritiskom na tipku F1 otvori priručnik za pomoć u uporabi aplikacije, što se popravilo dodavanjem novog WPF prozora (HelpWindow.xaml) u kojem su se u Gridu minimalnim dizajnom dodale općenite upute za korištenje aplikacije:
 
-SLIKA NFZ_05_C01_1dio
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/NFZ_05_C01_1dio.png)
 
 Zatim se u `MainWindow` dodao i `KeyDown` handler te metoda `MainWindow_PreviewKeyDown` kako bi svi elementi mogli reagirati na F1, a `ShowDialog` blokira aplikaciju dok se help prozor ne zatvori.
 
-SLIKA NFZ_05_C01_2dio
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/NFZ_05_C01_2dio.png)
 
 ***
 
@@ -192,24 +194,171 @@ SLIKA NFZ_05_C01_2dio
 * **Metode u GiftCardRepository** <br>
 Ciljane metode `GiftCardRepositoryja` koje su se ispravljale su imale povezanost klasa veću od 10 (`GetGiftCardsByPromoCodeAsync(), UpdateGiftCardAsync(), RedeemGiftCardAsync()`), stoga je cilj bio smanjiti tu povezanost ispod 10. Višestruko korištenje koda za postavljanje polja između dvaju objekata sada ide preko metode `CopyFields` koja služi za mapiranje podataka iz jednog objekta `GiftCard` u drugi (npr. `GiftCardDb`), čime se izbjegava duplicirani kod za pojedinačno kopiranje svakog svojstva ručno; servisni sloj sada nema potrebe znati kako se polja prenose, ni kako izgleda `GiftCard `entitet, te se time ostvarila enkapsulacija. Korištenje `items `umjesto `context.GiftCards` dodatno je smanjilo ovisnost o konkretnom `Entity Framework` kontekstu.
 
-SLIKE U 4 DIJELA + ono ispravljeno
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcardrepo_povezanost_klasa1_dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcardrepo_2dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcardrepo_3_dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcardrepo_4dio.png)
 
 Time se povezanost klasa s prvotnih vrijednosti 11 i 12 smanjila na 10, 3 i 5:
 
-ispravljeno
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/povezanost_klasa_giftcard_ispravljeno.png)
 
 ***
 
 * **Metode u EmployeesRepository** <br>
 Metode `EmployeesRepositoryja` koje su imale povezanost klasa 17 (`GetAllEmployeesAsync(), GetEmployeesByNameAsync(), GetEmployeesByLastNameAsync(), GetEmployeesByKeyPhraseAsync(), GetEmployeesByWorkPOsitionAsync() i GetEmployeesByRoleAsync()`) bile su primarne za smanjivanje povezanosti. Uveo se centralizirani upitni izraz GetBaseEmployeeQuery(), tako da se izbacilo ponavljanje join i select logike u svakoj metodi. Time se omogućilo da sve metode koje vrše pretragu zaposlenika koriste isti temeljni upit i dodaju Where() uvjet, čime se izbjegla duplikacija koda i smanjenje povezanosti jer logika upita nije raspršena. 
 
-slike employeesrepository
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeesrepository_1_dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeesrepository_2dio.png)
 
 Time su se početne vrijednosti povezanosti klasa sa 17 spustile na 9:
 
-slike ispravljeno
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/povezanost_klasa_EMPLYEESREPO_ispravljeno.png)
+
+***
+
+
+## 1.3 F03, F05, F09
+### 1.3.1 Ispravak pogrešaka
+
+* **F03_S01_C06 - Spremaju se duplikati usluga, tj. tretmana.** <br>
+
+Prilikom inicijalnog testiranja F03_S01_C06, test je pao jer aplikacija nije imala ugrađenu provjeru za postojanje usluge s istim nazivom u bazi podataka. To je omogućavalo višestruko dodavanje usluga s identičnim nazivom, čime se nepotrebno zatrpavala baza podataka duplikatima. Takvo ponašanje nije bilo u skladu s očekivanim funkcionalnim zahtjevima i predstavljalo je potencijalni problem za održavanje i integritet podataka.
+
+Kako bi se spriječilo dodavanje duplikata, unutar klase `TreatmentRepository` dodana je nova metoda `TreatmentExistsAsync(string name)` koja asinkrono provjerava postoji li već usluga s proslijeđenim nazivom u bazi podataka. Implementacija metode izgleda ovako:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TreatmentExitsAsync.png?raw=true)
+Ova metoda koristi AnyAsync kako bi efikasno provjerila postoji li barem jedan zapis koji zadovoljava uvjet.
+
+
+Unutar servisnog sloja, točnije klase `TreatmentService`, implementacija metode `AddTreatmentAsync()` proširena je tako da poziva gore navedenu metodu iz repozitorija i u slučaju postojanja duplikata baca vlastitu domensku iznimku `DuplicateTreatmentException`. Dio koda koji provodi ovu logiku prikazan je u nastavku:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/AddTreatmentAsync().png?raw=true)
+
+Na ovaj način osigurano je da se usluge s istim nazivom ne mogu višestruko dodavati, čime se sprječava duplikacija podataka i potencijalni problemi u radu aplikacije.
+
+S obzirom na to da se iznimka može dogoditi prilikom unosa usluge, u sloju korisničkog sučelja (UserControl) koji je odgovoran za upravljanje uslugama dodana je obrada te iznimke unutar `try-catch` bloka. Osim provjere praznih polja pomoću vlastite iznimke `EmptyFieldsForTreatmentsException`, sada se dodatno hvata i iznimka `DuplicateTreatmentException`, čime se korisniku prikazuje jasna poruka u slučaju pokušaja unosa već postojeće usluge. Kod izgleda ovako:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/DuplicateTreatment_2.png?raw=true)
+
+Na ovaj način aplikacija je dodatno robusnija i sigurnija jer sada korisniku pravovremeno javlja grešku pri pokušaju unosa već postojeće usluge. Također se osigurava dosljednost i čistoća podataka u bazi.
+
+* **F03_S03_C02 - Kod ažuriranja, ukoliko se pokušaju obrisati obavezni podaci (naziv, cijena i trajanje) moguće je spremiti uslugu na taj način.** <br>
+
+Kod funkcionalnosti ažuriranja usluge, uočen je propust koji je omogućavao spremanje izmjena čak i u slučaju kada su obavezni podaci poput naziva, cijene i trajanja obrisani ili ostavljeni prazni. Takvo ponašanje nije u skladu s pravilima unosa podataka jer omogućuje spremanje nepotpunih i potencijalno nevažećih zapisa u bazu podataka, čime se narušava integritet sustava i korisničko iskustvo.
+
+Kako bi se spriječila pojava takvih nelogičnih unosa, uvedena je dodatna validacija unutar metode `SaveChangesAsync()`, koja se koristi prilikom spremanja izmjena usluge. Na početku metode implementirana je provjera koja osigurava da ključna polja – naziv, cijena i trajanje – ne budu prazna. U slučaju da jedno ili više tih polja nije popunjeno, baca se prilagođena iznimka `EmptyFieldsForTreatmentsException`, čime se korisniku jasno daje do znanja da je unos neispravan.
+
+Relevantni dio metode izgleda ovako:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/SaveChanges.png?raw=true)
+
+Kao i u prethodnim slučajevima, `try-catch` blok omogućava hvatanje iznimki i prikaz korisnički razumljive poruke u slučaju pogrešnog unosa.
+Ova nadogradnja značajno povećava pouzdanost aplikacije jer onemogućava unos ili spremanje nepotpunih i nedovoljno definiranih usluga, osiguravajući time točnost i dosljednost podataka unutar sustava.
+
+* **F09_S02_C02 - Kod pokušaja slanja maila bez unesenih podataka, aplikacija se ruši.** <br>
+
+Kod slučaja F09_S02_C02, koji omogućuje slanje promotivnog e-maila korisnicima, uočen je kritičan problem – u slučaju kada korisnik pokuša poslati e-mail bez prethodno unesenih podataka, aplikacija se ruši. Uzrok problema bio je nedostatak validacije ulaznih podataka, što je omogućavalo izvršavanje logike slanja poruke i s null ili praznim vrijednostima, što je u konačnici rezultiralo neočekivanim prekidom rada aplikacije.
+
+Kako bi se taj problem otklonio i osiguralo pravilno ponašanje korisničkog sučelja, dodana je eksplicitna provjera unosa svih obaveznih polja prije samog slanja poruke. U implementaciji je uveden if uvjet koji provjerava jesu li popunjena sva potrebna polja – naziv promocije, iznos, opis i datum završetka promocije. Ukoliko je neko od tih polja prazno, korisniku se prikazuje informativna poruka putem MessageBox-a, a proces slanja se prekida:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/ProvjeraPopunjenihPoljaKodPromotivnihMailova.png?raw=true)
+
+Na taj način osigurano je da korisnik ne može inicirati proces slanja dok ne ispuni sva obavezna polja. Ova promjena učinkovito sprječava pad aplikacije i povećava stabilnost sustava te osigurava bolju korisničku podršku kroz jasne povratne informacije o pogreškama pri unosu.
+
+Navedena provjera dio je šireg pristupa validaciji podataka u korisničkom sučelju, kojim se želi unaprijed otkriti i spriječiti nelogični ili nepotpuni unosi prije nego što dođe do poziva servisnih metoda ili komunikacije s vanjskim servisima poput SMTP klijenta za e-mail.
+
+Ova nadogradnja predstavlja važan korak prema osiguravanju robusnosti aplikacije, sprečavanju nepredviđenih padova i unaprjeđenju korisničkog iskustva.
+
+### 1.3.2 Unaprjeđenje programskog koda
+
+* **Metode unutar `TreatmentRepository`** <br>
+
+U sklopu refaktoringa sloja pristupa podacima, metoda `GetAllTreatmentsWithDetailsAsync()` koja se prethodno nalazila unutar klase `TreatmentRepository` preimenovana je u `GetAllTreatmentsAsync()` te pojednostavljena tako da sada koristi generičku metodu `GetAllAsync()` naslijeđenu iz klase `Repository<T>`. Ova metoda dohvaća sve entitete `Treatment` iz baze podataka bez dodatnih veza i vraća ih kao rezultat:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/GetAllTreatmentsAsync.png?raw=true)
+
+Time je postignut ključni cilj refaktoringa – smanjena povezanost klasa. Dok je prethodna implementacija ovisila o više povezanih entiteta (grupe tretmana, radne pozicije), nova verzija metode sada ovisi isključivo o entitetu `Treatment`, čime je ukupna povezanost smanjena sa 18 na 3. Kako bi se zadržala funkcionalnost prikaza dodatnih informacija (nazivi grupa i pozicija), odgovornost za dohvat i mapiranje tih podataka prebačena je u servisni sloj, točnije u klasu `TreatmentService`. Unutar `TreatmentService` uvedene su metode koje koriste repozitorij za dohvat osnovnih podataka, a zatim samostalno dohvaćaju dodatne informacije i mapiraju ih u DTO modele:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/GetAllTreatmentsAsync_Service.png?raw=true)
+
+i `MapToDTOAsync()` koja se koristi kako bi dohvatio grupe tretmana i radne pozicije vezane uz tretmane i pripremio `TreatmentDTO` za prikaz u grafičkom sučelju:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/MapToDTOAsync.png?raw=true)
+
+Metode koje su ranije bile definirane unutar `TreatmentRepository` – `GetTreatmentsByGroupAsync()` i `GetTreatmentsByWorkPositionAsync()` – sada su premještene u servisni sloj, gdje se zadržava dosljedna obrada i mapiranje DTO objekata:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TreatmentsByGroupAndWorkPosition.png?raw=true)
+
+Ovaj pristup znatno poboljšava održivost, testabilnost i čitljivost koda, te omogućava jednostavno proširivanje logike bez direktnog zadiranja u sloj za pristup podacima, na slici ispod mogu se vidjeti novi rezultati analize koda.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TreatmentRepository_ClassCoupling.png?raw=true)
+
+* **Metoda `FetchReviewsFromEmailAsync()`** <br>
+
+Metoda `FetchReviewsFromEmailAsync()` odgovorna je za dohvat korisničkih recenzija koje su poslane putem e-maila. Kako bi se poboljšala čitljivost, održivost i testabilnost koda, provedena je podjela metode u više specijaliziranih pomoćnih metoda. Time je značajno smanjena povezanost (class coupling) i omogućeno lakše upravljanje pojedinačnim funkcionalnostima.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/FetchReviewsFromEmailAsync.png?raw=true)
+
+Refaktoring metode `FetchReviewsFromEmailAsync()` doveo je do veće čitljivosti, modularnosti i lakše održivosti koda. Podjelom na više pomoćnih metoda smanjena je povezanost između klasa i jasno su razdvojene tehničke i poslovne odgovornosti. Svaka metoda sada ima jasnu svrhu, što olakšava testiranje i buduće nadogradnje. Time je osiguran pouzdan i strukturiran dohvat korisničkih recenzija iz e-maila.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/FetchReviewsFromEmailAsync_2.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/FetchReviewsFromEmailAsync_3.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/FetchReviewsFromEmailAsync_4.png?raw=true)
+
+Na slici ispod prikazani su konačni rezultati analize nakon refaktoriranja:
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/FetchReviewsFromEmailAsync_ClassCoupling.png?raw=true)
+
+* **Metode unutar `ReviewRepository`** <br>
+
+U prethodnoj verziji koda, poslovna logika za analizu recenzija bila je raspodijeljena kroz više specifičnih metoda unutar repozitorija, poput: `GetReviewDistributionAsync()`, `GetAverageRatingByEmployeeAsync()`, `GetReviewTrendOverTimeAsync()`, `GetReviewsByEmployeeIdAsync()`, `GetAverageRatingByTreatmentAsync()`.
+
+Svaka od tih metoda imala je visoku razinu povezanosti jer su direktno upravljale podacima i sadržavale u sebi filtriranje, grupiranje i obradu podataka, što je otežavalo njihovo testiranje, održavanje i ponovno korištenje. Umjesto niza specifičnih i međusobno ovisnih metoda unutar repozitorija, uveden je jedinstveni pristup dohvaćanju podataka kroz dvije jednostavne metode:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/GetAllRatings_GetAllReviews.png?raw=true)
+
+`GetAllRatingsAsync()` – dohvaća sve ocjene iz recenzija, 
+`GetReviewsAsync()` – dohvaća sve recenzije iz baze
+
+Sve ostale operacije (filtriranje, prosjeci, grupiranja, trendovi) prebačene su u servisni sloj, čime je repozitorij postao minimalan, specijaliziran i generički.
+
+Refaktoriranjem sustava za rad s recenzijama postignuta je manja povezanost koda i jasnija podjela odgovornosti između repozitorija i servisnog sloja. Sve kompleksne operacije poput filtriranja, grupiranja i izračuna sada se obavljaju u servisu, dok repozitorij služi isključivo za dohvat sirovih podataka. Time je sustav postao jednostavniji za održavanje, fleksibilniji i lakše proširiv.
+
+Na slici ispod prikazani su konačni rezultati analize repozitorija:
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/ReviewRepository_ClassCoupling.png?raw=true)
 
 # 2. Jedinično testiranje
+## 2.1 F01. F06, F07
+Tijekom procesa jediničnog testiranja provedeni su testovi nad ključnim komponentama poslovne logike, fokusirajući se prvenstveno na klase `EmployeeService`, `ScheduleService` i `TreatmentService`. Za potrebe testiranja korišten je okvir xUnit u kombinaciji s bibliotekom FakeItEasy za izradu lažnih ovisnosti, čime je omogućeno izolirano testiranje pojedinih metoda. U `EmployeeService` klasi testirane su metode za prijavu korisnika putem korisničkog imena i lozinke te QR koda (`LogInWithCredentialsAsync` i `LogInWithQRCodeAsync`), uz dodatne testove za konverziju entiteta u DTO (`ConvertEmployeeToDTO`) i dekodiranje QR koda (`DecodeQRCode`). Provjereni su scenariji s valjanim i nevaljanim korisničkim podacima kako bi se osigurala robusnost u autentifikaciji. <br>
+
+
+U klasi ScheduleService testirane su metode za dohvat rasporeda po danima (`GetSchedulesForDayAsync`), uključujući provjere valjanosti vremena i praznih rezultata, kao i metode za ažuriranje, dodavanje i brisanje dnevnih rasporeda (`UpdateDailyScheduleAsync`, `AddDailyScheduleAsync`, `DeleteDailyScheduleAsync`). Također je testirana metoda za dohvat tjednih rasporeda (`GetOrCreateDaysForWeekAsync`) u oba slučaja – kada raspored već postoji i kada se mora generirati novi. Dodatne validacije obuhvatile su scenarije s neispravnim podacima i očekivanim iznimkama.<br>
+
+
+
+Za `TreatmentService` provedeno je testiranje metode `GetTreatmentStatisticsByGroupAsync`, koja generira statistike tretmana po grupama. Testirani su slučajevi s više podataka, praznim skupovima i null vrijednostima, čime je potvrđena ispravna agregacija i sortiranje rezultata. Time je osigurano da metoda pravilno mapira nazive grupa i tretmana te precizno računa broj izvršenja. <br>
+
+
+**Jedinični testovi:** <br>
+
+
+![image](https://github.com/user-attachments/assets/99217fe3-846a-4981-b639-a2aeb9cd2731) <br>
+
+
+Svi testovi izvedeni su s ciljem postizanja visoke pokrivenosti koda, pri čemu je korišten alat Fine Code Coverage radi vizualizacije i potvrde pokrivenosti. 
+Iako je pokrivenost koda u `ScheduleService` klasi 100%, u ostalim servisima (`EmployeeService` i `TreatmentService`) ona je niža jer metode koje nisu testirane ne pripadaju mojoj funkcionalnosti. Fokus testiranja bio je isključivo na poslovnoj logici povezanoj s mojim dijelom sustava, što uključuje autentifikaciju zaposlenika, upravljanje dnevnim rasporedima i prikaz statistika tretmana, a sve metode koje su vezane za taj dio su 100% pokrivene testom. <br>
+
+
+![image](https://github.com/user-attachments/assets/11b03140-e6be-40e6-8b15-8dafb241d856) <br>
+![image](https://github.com/user-attachments/assets/d2349998-53cf-4ee9-bbb8-94b1584231e5) <br>
+
 # 3. Integracijsko testiranje
 # 4. Uspostavljanje CI/CD cjevovoda
 # 5. Razvoj vođen testiranjem (TDD)
