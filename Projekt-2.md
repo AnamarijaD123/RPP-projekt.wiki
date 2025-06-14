@@ -349,7 +349,7 @@ Za `TreatmentService` provedeno je testiranje metode `GetTreatmentStatisticsByGr
 **Jedinični testovi:** <br>
 
 
-![image](https://github.com/user-attachments/assets/99217fe3-846a-4981-b639-a2aeb9cd2731) <br>
+![image](https://github.com/user-attachments/assets/afa8eb7d-fd3e-485d-96ef-431a64da58b6) <br>
 
 
 Svi testovi izvedeni su s ciljem postizanja visoke pokrivenosti koda, pri čemu je korišten alat Fine Code Coverage radi vizualizacije i potvrde pokrivenosti. 
