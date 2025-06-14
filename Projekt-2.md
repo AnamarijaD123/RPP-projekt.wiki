@@ -359,6 +359,13 @@ Iako je pokrivenost koda u `ScheduleService` klasi 100%, u ostalim servisima (`E
 ![image](https://github.com/user-attachments/assets/11b03140-e6be-40e6-8b15-8dafb241d856) <br>
 ![image](https://github.com/user-attachments/assets/d2349998-53cf-4ee9-bbb8-94b1584231e5) <br>
 
+## 2.1 F02, F04, F08
+
+Jedinično testiranje provelo se nad klasama poslovne logike s primarnim fokusom na `EmployeeService `i `GiftCardService`. Koristio se okvir xUnit u kombinaciji s bibliotekom FakeItEasy za izradu lažnih ovisnosti, čime se omogućilo izolirano testiranje pojedinih metoda. Zbog izolacijske svrhe, a i lakšeg testiranja, određene metode su se po potrebi refaktorirale kako bi odgovarale testovima. U klasi `EmployeeService `testirale su se metode `AddNewEmployeeAsync(), DeleteEmployeeAsync(), GetAllEmployeesAsync(), GetEmployeesByKeyPhraseAsync(), GetEmployeesByLastNameAsync(), GetEmployeesByNameAsync(), GetEmployeesByRoleAsync(), GetEmployeesByWorkPositionAsync(), GetRolesAsync(), GetWorkPositionsAsync(), IsUsernameTakenAsync(), UpdateEmployeeAsync().` Kod svih metoda testirali su se rubni scenariji, što je bio primarni cilj, a naknadno su se dodali scenariji koji očekuju bacanje iznimki u slučaju neuspjelih unosai uređivanja zaposlenika. Kod metode AddNewEmployeeAsync() osam testova fokusiralo se na očekivanje raznih iznimki prilikom validacije polja unosa podataka o zaposlenicima - prazan email, prazno ime, prezime, prazna lozinka, broj telefona, PIN, sol, lozinka i korisničko ime, stoga su se očekivale iznimke poput `InvalidInputException, ArgumentNullException, InvalidEmployeeDataException, InvalidEmailException, InvalidPhoneNumberException, InvalidPINException`. Iste iznimke upotrijebile su se kod testiranja metode `UpdateEmployeeAsync`, uz obvezan uspješan scenarij uređivanja podataka. Ostale metode poput `GetEmployeesByKeyPhraseAsync(), GetEmployeesByLastNameAsync(), GetEmployeesBynameAsync(), GetEmployeesByRoleAsync(), GetEmployeesByWorkPositionAsync(), IsUsernameTakenAsync()` sadržavale su rubne slučajeve gdje se testiralo uspješno dohvaćanje zaposlenika po zadanim atributima te neuspješni scenarij kada zaposlenici nisu sadržavali element pretraživanja.
+Klasa ukupno sadržava 37 testova koji uspješno prolaze po svim zadanim kriterijima, ukupno traju od 1,9 do 3,8 sekundi i analizom uz pomoć Fine Code Coveragea utvrdilo se da je pokrivenost koda testovima 100%. 
+
+slike employeesservice unit tests 1 i 2 dio, fcc employeeservice, employeeservice username taken exc i sve iznimke = 5 slika!
+
 # 3. Integracijsko testiranje
 # 4. Uspostavljanje CI/CD cjevovoda
 # 5. Razvoj vođen testiranjem (TDD)
