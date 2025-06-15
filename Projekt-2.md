@@ -557,4 +557,19 @@ U `refaktor` fazi dodatno sam pojednostavila kod izdvajajući logiku mapiranja u
 Primjenom TDD pristupa osigurala sam da se funkcionalnost razvija s jasnim fokusom na zahtjeve, da je pokrivena testovima od početka te da je implementacija lako održiva i pregledna.
 
 # 6. Recenzija programskog koda
+
+## 6.2. Recenzija kodova (Anamarija Dominiković)
+
+Metode koje su se implementirale TDD pristupom na zasebnoj feature grani su pushane na GitHub repozitorij i kreiran je pull request u kojem se opisalo koje promjene u kodu su se izvele kako bi ostale članice tima dobile uvid u postojeće promjene i time lakše vizualizirale promjene. Za ocjenjivače su se povukle obje kolegice koje su kod naposlijetku recenzirale i mergeale s master granom.
+
+pull_request_Anamarija_Zahtjev
+
+Isti postupak ponovile su i kolegice, tako da sam i ja bila recezent njihova koda. Kod kolegice Katarine, nakon prolaska koda CI/CD cjevovodima koji su se prethodno implementirali, klikom na tab Files Changed za sve promjene se utvrdilo da su validne, razlike su vidljive, ali sve je bilo prihvatljivo, stoga se samo napisao pozitivan komentar i prihvatio merge.
+
+pull_request_katarina_sve
+
+Isti postupak se dogodio i kod kolegice Nike, koja je implementirala veću količinu novog koda, stoga je trebalo riješiti postavljene konflikte, napisati komentar i mergeati granu s masterom.
+
+pull_request_nika_sve
+
 # 7. Upotreba umjetne inteligencije
