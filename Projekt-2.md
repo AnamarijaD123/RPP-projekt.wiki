@@ -476,14 +476,14 @@ Automatizirani proces osigurava pouzdanu, ponovljivu izgradnju aplikacije neovis
 
 ## 5.2. Implementacija jednostavne funkcionalnosti TDD pristupom (Anamarija Dominiković)
 
-U sklopu zadatka implementirale su se dvije nove funkcionalnosti koristeći TDD, a to su validacija PIN-a unutar EmployeeService klase i provjera postojanja promo koda u GiftCardService klasi.
+U sklopu zadatka implementirale su se dvije nove funkcionalnosti koristeći TDD, a to su validacija PIN-a unutar `EmployeeService `klase i provjera postojanja promo koda u `GiftCardService` klasi.
 
-### 5.2.1. Razvoj metode IsValidPIN - EmployeeService
+### 5.2.1. Razvoj metode `IsValidPIN `- `EmployeeService`
 Crvena faza: Najprije je napisan test `IsValidPIN_ValidPIN_ReturnsTrue`, koji je očekivano pao jer metoda `IsValidPIN `još nije bila implementirana.
 
 TDD_1-DIO
 
-Zelena faza: Sljedeće je implementirana minimalna verzija metode IsValidPIN koja u početku uspoređuje vrijednost s hardkodiranim stringom.
+Zelena faza: Sljedeće je implementirana minimalna verzija metode `IsValidPIN `koja u početku uspoređuje vrijednost s hardkodiranim stringom.
 
 TDD_2_DIO
 
@@ -495,9 +495,28 @@ Refaktoriranje: Metoda je proširena tako da validira sve OIB-e koji imaju točn
 
 TDD_4_DIO
 
-Refaktoriranje: Osim postojeće metode, dodana je još jedna metoda koja provjerava drugi rubni slučaj kad PIN nema točno 11 znamenki:
+Refaktoriranje: Osim postojeće metode, dodana je još jedna metoda `IsValidPIN_InvalidLength_ReturnsFalse` koja provjerava drugi rubni slučaj kad PIN nema točno 11 znamenki:
 
 TDD_5_DIO
+
+### 5.2.2. Razvoj metode `IsPromoCodeTaken`- `GiftCardService`
+
+Crvena faza: Prvo se napisao test `IsPromoCodeTakenAsync_PromoCodeExists_ReturnsTrue `koji koristi `FakeItEasy `za simulaciju repozitorija te pada zbog nepostojanja implementirane metode:
+
+TDD_6_DIO
+
+Zelena faza: Implementirala se metoda `IsPromoCodeTaken `koja koristi repozitorij za pronalaženje kartice prema promo kodu i vraća true kada postoji:
+
+TDD_7_DIO
+
+Test je sada prošao:
+
+TDD_8_DIO
+
+Refaktoriranje: Metoda je poboljšana tako da baca iznimku ako je promo kod prazan ili null:
+
+TDD_9_DIO
+
 
 ## 5.3. Implementacija jednostavne funkcionalnosti uz TDD razvoj (Katarina Uremović)
 
