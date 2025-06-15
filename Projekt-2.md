@@ -573,3 +573,14 @@ Isti postupak se dogodio i kod kolegice Nike, koja je implementirala veću koli�
 pull_request_nika_sve
 
 # 7. Upotreba umjetne inteligencije
+
+## 7.2. Korištenje `GitHub Copilota u GiftCardServiceu` (Anamarija Dominiković)
+Samostalnom procjenom utvrđeno je da u servisu za darovne kartice postoji još prostora za napredak i implementaciju novih metoda, stoga se GitHub Copilota zamolilo da mi implementira metodu koja će u već spomenutom servisu provjeravati je li darovna kartica istekla s obzirom na njezin datum:
+
+copilot_1_dio
+
+GitHUb Copilot dao je dosta preciznu metodu `IsGiftCardExpired `upotrebljujući isti stil pisanja kao ja, stoga se metoda samo zalijepila u servis.
+
+Sljedeći korak podrazumijevao je zadavanje izrade jediničnih testova, zbog čega se upit Copilotu morao malo precizirati, uz naglašavanje korištenja Arrange-Act-Assert uzorka pisanja testa, kao i način nazivanja testnih metoda koji podrazumijeva oblik: nazivtestiranemetode_štotestradi_očekivaniishod. GitHub Copilot je iznenađujuće brzo, precizno i jednostavno izgenerirao čak tri jednostavne testne metode za slučaj kada je darovna kartica istekla (`IsGiftCardExpired_ExpirationDateInPast_ReturnsTrue`), kada je još aktivna (`IsGiftCardExpired_ExpirationDateInFuture_ReturnsFalse`) i kada datuma uopće nema (`IsGiftCardExpired_ExpirationDateNull_ReturnsFalse`). Testne metode su samo zalijepljene u kreiranu testnu klasu i testirane, te su sve tri uspješno prošle, čime se mogla potvrditi uspješnost izvođenja zadatka.
+
+copilot_sve_slike
