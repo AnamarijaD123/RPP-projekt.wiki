@@ -452,6 +452,10 @@ Nakon pripreme okruženja, cjevovod nastavlja s izgradnjom pojedinačnih slojeva
 
 ![image](https://github.com/user-attachments/assets/e3954e6b-4ee3-4292-9712-19aff41c5070)
 
+## 4.1 Provjera ranjivosti NuGet paketa (Anamarija Dominiković)
+
+Izrađeni cjevovod `CI - Vulnerable Packages Check` se automatski pokreće pri svakom `pushu`, `pull requestu` na master granu ili ručnim pokretanjem preko `GitHubActions `sučelja. Tijekom njegova izvršavanja se izvorni kod iz repozitorija preuzima, postavlja se .NET SDK (verzija 7.0) kako bi se omogućilo korištenje alata `dotnet `te se pomoću naredbe `nuget restore` obnavljaju svi NuGet paketi za rješenje. Pokretanjem naredbe `dotnet list package --vulnerable` analiziraju se svi korišteni NuGet paketi i ispisuje se postoji li neka poznata sigurnosna ranjivost. Cjevovod neće zaustaviti build ako se ranjivosti pronađu, nego ih samo prikazuje u logu, čime se timu i članovima ukazuje na potencijalne sigurnosne probleme u korištenim paketima.
+
 # 5. Razvoj vođen testiranjem (TDD)
 # 6. Recenzija programskog koda
 # 7. Upotreba umjetne inteligencije
