@@ -474,6 +474,31 @@ Automatizirani proces osigurava pouzdanu, ponovljivu izgradnju aplikacije neovis
 
 # 5. Razvoj vođen testiranjem (TDD)
 
+## 5.2. Implementacija jednostavne funkcionalnosti TDD pristupom (Anamarija Dominiković)
+
+U sklopu zadatka implementirale su se dvije nove funkcionalnosti koristeći TDD, a to su validacija PIN-a unutar EmployeeService klase i provjera postojanja promo koda u GiftCardService klasi.
+
+### 5.2.1. Razvoj metode IsValidPIN - EmployeeService
+Crvena faza: Najprije je napisan test `IsValidPIN_ValidPIN_ReturnsTrue`, koji je očekivano pao jer metoda `IsValidPIN `još nije bila implementirana.
+
+TDD_1-DIO
+
+Zelena faza: Sljedeće je implementirana minimalna verzija metode IsValidPIN koja u početku uspoređuje vrijednost s hardkodiranim stringom.
+
+TDD_2_DIO
+
+Test je nakon implementacije metode prošao zbog usporedbe hardkodiranog zapisa:
+
+TDD_3_DIO
+
+Refaktoriranje: Metoda je proširena tako da validira sve OIB-e koji imaju točno 11 znamenki i isključivo sadrže brojke:
+
+TDD_4_DIO
+
+Refaktoriranje: Osim postojeće metode, dodana je još jedna metoda koja provjerava drugi rubni slučaj kad PIN nema točno 11 znamenki:
+
+TDD_5_DIO
+
 ## 5.3. Implementacija jednostavne funkcionalnosti uz TDD razvoj (Katarina Uremović)
 
 U sklopu ovog zadatka implementirala sam dvije nove metode unutar poslovne logike aplikacije koristeći pristup TDD razvoja. Funkcionalnosti koje su implementirane uključuju metodu `GetTreatmentsBelowAveragePriceAsync` u servisu za rad s tretmanima i `GetBelowAverageEmployeeRatingsAsync` u servisu za recenzije. Za obje metode korišten je `red-green-refactor` ciklus razvoja.
