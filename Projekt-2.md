@@ -1,7 +1,7 @@
 U okviru Projekta 2 studenti, raspodijeljeni u iste timove, provode i dokumentiraju korake navedene u ovoj dokumentaciji. Sav programski kod, testovi i drugi razvojni artefakti koji nastanu bit će postavljeni u GitHub repozitorij projekta, isti kao i za Projekt 1. Analize i pojašnjenja provedenih koraka bit će objavljeni na Wiki stranici repozitorija na trenutnoj stranici - Projekt 2. U svakom poglavlju će biti potpoglavlje svake članice tima vezano uz njezine funkcionalnosti.
 
 # 1. Ispravak pogrešaka i unaprjeđenje programskog koda
-## 1.1 F01, F06, F07
+## 1.1 F01, F06, F07 (Nika Laštro)
 ### 1.1.1 Ispravak pogrešaka
 
 ***
@@ -140,7 +140,7 @@ Funkcija je imala vrijednost 14, a sada je smanjena na 8.
 ***
 
 
-## 1.2 F02, F04, F08
+## 1.2 F02, F04, F08 (Anamarija Dominiković)
 ### 1.2.1 Ispravak pogrešaka
 
 
@@ -335,7 +335,7 @@ Na slici ispod prikazani su konačni rezultati analize repozitorija:
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/ReviewRepository_ClassCoupling.png?raw=true)
 
 # 2. Jedinično testiranje
-## 2.1 F01. F06, F07
+## 2.1 F01. F06, F07 (Nika Laštro)
 Tijekom procesa jediničnog testiranja provedeni su testovi nad ključnim komponentama poslovne logike, fokusirajući se prvenstveno na klase `EmployeeService`, `ScheduleService` i `TreatmentService`. Za potrebe testiranja korišten je okvir xUnit u kombinaciji s bibliotekom FakeItEasy za izradu lažnih ovisnosti, čime je omogućeno izolirano testiranje pojedinih metoda. U `EmployeeService` klasi testirane su metode za prijavu korisnika putem korisničkog imena i lozinke te QR koda (`LogInWithCredentialsAsync` i `LogInWithQRCodeAsync`), uz dodatne testove za konverziju entiteta u DTO (`ConvertEmployeeToDTO`) i dekodiranje QR koda (`DecodeQRCode`). Provjereni su scenariji s valjanim i nevaljanim korisničkim podacima kako bi se osigurala robusnost u autentifikaciji. <br>
 
 
@@ -361,20 +361,20 @@ Iako je pokrivenost koda u `ScheduleService` klasi 100%, u ostalim servisima (`E
 ![image](https://github.com/user-attachments/assets/11b03140-e6be-40e6-8b15-8dafb241d856) <br>
 ![image](https://github.com/user-attachments/assets/d2349998-53cf-4ee9-bbb8-94b1584231e5) <br>
 
-## 2.2 F02, F04, F08
+## 2.2 F02, F04, F08 (Anamarija Dominiković)
 
 Jedinično testiranje provelo se nad klasama poslovne logike s primarnim fokusom na `EmployeeService `i `GiftCardService`. Koristio se okvir xUnit u kombinaciji s bibliotekom FakeItEasy za izradu lažnih ovisnosti, čime se pomoću lažnih repozitorija omogućilo izolirano testiranje pojedinih metoda. Zbog izolacijske svrhe, a i lakšeg testiranja, određene metode su se po potrebi refaktorirale kako bi odgovarale testovima. U klasi `EmployeeService `testirale su se metode `AddNewEmployeeAsync(), DeleteEmployeeAsync(), GetAllEmployeesAsync(), GetEmployeesByKeyPhraseAsync(), GetEmployeesByLastNameAsync(), GetEmployeesByNameAsync(), GetEmployeesByRoleAsync(), GetEmployeesByWorkPositionAsync(), GetRolesAsync(), GetWorkPositionsAsync(), IsUsernameTakenAsync(), UpdateEmployeeAsync().` Kod svih metoda testirali su se rubni scenariji, što je bio primarni cilj, a naknadno su se dodali scenariji koji očekuju bacanje iznimki u slučaju neuspjelih unosai uređivanja zaposlenika. Kod metode AddNewEmployeeAsync() osam testova fokusiralo se na očekivanje raznih iznimki prilikom validacije polja unosa podataka o zaposlenicima - prazan email, prazno ime, prezime, prazna lozinka, broj telefona, PIN, sol, lozinka i korisničko ime, stoga su se očekivale iznimke poput `InvalidInputException, ArgumentNullException, InvalidEmployeeDataException, InvalidEmailException, InvalidPhoneNumberException, InvalidPINException`. Iste iznimke upotrijebile su se kod testiranja metode `UpdateEmployeeAsync`, uz obvezan uspješan scenarij uređivanja podataka. Ostale metode poput `GetEmployeesByKeyPhraseAsync(), GetEmployeesByLastNameAsync(), GetEmployeesBynameAsync(), GetEmployeesByRoleAsync(), GetEmployeesByWorkPositionAsync(), IsUsernameTakenAsync()` sadržavale su rubne slučajeve gdje se testiralo uspješno dohvaćanje zaposlenika po zadanim atributima te neuspješni scenarij kada zaposlenici nisu sadržavali element pretraživanja.
 Klasa ukupno sadržava 37 testova koji uspješno prolaze po svim zadanim kriterijima, ukupno traju od 1,9 do 3,8 sekundi i analizom uz pomoć Fine Code Coveragea utvrdilo se da je pokrivenost koda testovima 100%, zajedno s kolegičinim udjelom u preostalim metodama.
 
-![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeeservice_unitTests_1_dio.png)
-![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeeservice_unitTests_2dio.png)
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employees_service_unit_tests_1_dio.png)
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employees_service_unit_tests_2_dio.png)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/fcc_employeeservice.png)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeeservice_usernamaetakenexc.png)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employeeservice_sve_iznimke.png)
 
 U klasi `GiftCardService `testirale su se metode `AddNewGiftCardAsync(), DeleteGiftCardAsync(), GenerateGiftCardInPdf(), GenerateGiftCardInStringFormat(), GetAllGiftCardsAsync(), GetGiftCardsByPromoCodeAsync(), OpenReceiptPdfAsync(), RecoverGiftCardAsync(), RedeemGiftCardAsync(), UpdateGiftCardAsync()`, za čije se potrebe kod opet morao refaktorirati zbog korištenja FakeItEasy biblioteke za upotrebu lažnih resursa prilikom testiranja. Svi testovi su rubni slučajevi koji obuhvaćaju uspješne i neuspješne scenarije metoda, 18 testova izvodi se u varijabilnom trajanju oko 1,4 sekunde i analizom uz pomoć alata Fine Code Coverage utvrdilo se da je postotak pokrivenosti koda testovima 92.5%.
 
-![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcardservice_tests.png)
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcard_service_unit_tests.png)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/fcc_giftcardservice.png)
 
 ## 2.3 F03, F05, F09
@@ -401,15 +401,25 @@ PromotionEmailService i TreatmentService imaju 100% pokrivenost koda jediničnim
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/PokrivenostKoda_TreatmentService.png?raw=true)
 
 # 3. Integracijsko testiranje
-## 3.1 F01, F06, F07
+## 3.1 F01, F06, F07 (Nika Laštro)
 Integracijski testovi su izrađeni koristeći **xUnit** okvir, kao i kod jediničnih testova. Testirano je više servisa: `TreatmentService`, `EmployeeService` i `ScheduleService`. <br> Svaki test priprema vlastite podatke, izvršava metodu servisa te provjerava očekivani ishod, a nakon izvršavanja čisti testne podatke. Testovi pokrivaju validne slučajeve, greške, izuzetke i ponašanja sustava u graničnim uvjetima. 
 
 
 ![image](https://github.com/user-attachments/assets/a327ef89-a465-428f-9c53-74a6ea34d1f0)
 
-
-## 3.2 F02, F04, F08
+## 3.2 F02, F04, F08 (Anamarija Dominiković)
 Cilj integracijskog testiranja bio je rad sa stvarnim ovisnostima - stvarnom bazom podataka, koja se čistila od testnih podataka prije i poslije svake interakcije uz pomoć naredbi iz `Database Helper `datoteke u sklopu xUnit testnog okvira. Testirali su se servisi `GiftCardService i EmployeesService`. Kod `EmployeeServicea `izradilo se 37 integracijskih testova koji su testirali primarno rubne slučajeve svih metoda, a onda su se kod unosa novih zaposlenika i uređivanja postojećih dodale validacije unosa da bi se testirale i iznimke koje se u tim slučajevima mogu pojaviti. Testovi traju otprilike 5 sekundi, no vrijeme trajanja je promjenjivo prilikom pokretanja svih testova. `GiftCardService `sadržava 15 integracijskih testova koji također testiraju rubne slučajeve i postavljene iznimke te je trajanje izvođenja testova također promjenjivo - otprilike 7,5 sekundi, što je značajno duže od jediničnih testova koji su se proveli nad istim servisima. U datoteci `DatabaseHelper `metode `DeleteTestGiftCards`() i `DeleteTestEmployees`() pomogle su u brisanju testnih podataka iz baze nakon provođenja integracijskih testova te se time uspješno baza vraćala u početno stanje prije izvođenja testova, i stvarni podatci su ostali netaknuti. Osim razlike u vremenskom izvođenju jedinični i integracijski testovi razlikuju se po tome što se kod jediničnih testova testirala samo logika metoda, izolirana od interakcije sa stvarnom bazom podataka, uz pomoć `FakeItEasy `okvira koji je lažirao stvarne ovisnosti; također se testiralo koristi li servis repozitorij koji mu je dodijeljen, ali nije se testirala stvarna baza ni stvarni podatci. Kod integracijskih testova testirala se upravo integracija slojeva; počevši od servisa, pa repozitoriji, EF Core i stvarna baza podataka te se kreirao stvarni `GlamOfficeDbContext `i pozivale su se stvarne metode koje rade nad pravim entitetima u bazi i prate se njihove promjene u bazi.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/dbHelper.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/dbHelper%20(2).png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employees_service_integration_tests_1_dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/employees_service_integration_tests_2_dio.png)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcard_service_integration_tests.png)
+
 
 
 ## 3.3 F03, F05, F09
@@ -433,6 +443,15 @@ TreatmentService - 10 (trajanje 11,3 sec)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TreatmentServiceTests_Integration.png?raw=true)
 
 # 4. Uspostavljanje CI/CD cjevovoda
+## 4.1 Izgradnja i statička analiza (Nika Laštro)
+U sklopu projekta izrađen je CI/CD cjevovod pod nazivom `Build and Static Analysis`. Cjevovod se automatski pokreće prilikom svake promjene na master grani (`push` ili `pull` request), ali se može pokrenuti i ručno putem `workflow_dispatch` mehanizma. Tijekom izvođenja, najprije se preuzima izvorni kôd, zatim se konfiguriraju alati **MSBuild** i **NuGet**, nakon čega se obavlja obnova svih **NuGet** paketa definiranih u rješenju. <br>
+
+
+Nakon pripreme okruženja, cjevovod nastavlja s izgradnjom pojedinačnih slojeva aplikacije: `BusinessLogicLayer`,` DataAccessLayer`, `EntityLayer`, `PdfFactory` i `PresentationLayer`. Svaki od njih se gradi u Release konfiguraciji i s uključenom statičkom analizom koda (`RunCodeAnalysis=true`). Na taj način omogućeno je pravovremeno uočavanje potencijalnih grešaka u kodu, kao i održavanje konzistentnosti glavne grane. <br>
+
+
+![image](https://github.com/user-attachments/assets/e3954e6b-4ee3-4292-9712-19aff41c5070)
+
 # 5. Razvoj vođen testiranjem (TDD)
 # 6. Recenzija programskog koda
 # 7. Upotreba umjetne inteligencije
