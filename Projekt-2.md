@@ -222,7 +222,7 @@ Time su se početne vrijednosti povezanosti klasa sa 17 spustile na 9:
 ***
 
 
-## 1.3 F03, F05, F09
+## 1.3 F03, F05, F09 (Katarina Uremović)
 ### 1.3.1 Ispravak pogrešaka
 
 * **F03_S01_C06 - Spremaju se duplikati usluga, tj. tretmana.** <br>
@@ -377,7 +377,7 @@ U klasi `GiftCardService `testirale su se metode `AddNewGiftCardAsync(), DeleteG
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/giftcard_service_unit_tests.png)
 ![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/fcc_giftcardservice.png)
 
-## 2.3 F03, F05, F09
+## 2.3 F03, F05, F09 (Katarina Uremović)
 
 Testovi su bili fokusirani na poslovnu logiku aplikacije. Provjeravano je pravilno dohvaćanje podataka, validacija korisničkih unosa, ispravno rukovanje pogrešnim ili nepotpunim unosima, generiranje sadržaja e-mail poruka te korektno ponašanje metoda u raznim situacijama – uključujući i iznimne slučajeve poput pokušaja dodavanja duplikata, nedostajućih vrijednosti ili negativnih brojeva. Također su testirane metode za obradu i parsiranje podataka iz e-mail poruka, kao i izrada poveznica s parametrima. 
 
@@ -422,13 +422,15 @@ Cilj integracijskog testiranja bio je rad sa stvarnim ovisnostima - stvarnom baz
 
 
 
-## 3.3 F03, F05, F09
+## 3.3 F03, F05, F09 (Katarina Uremović)
 
 Tijekom integracijskog testiranja cilj je bio provjeriti međusobnu ispravnost rada različitih komponenti sustava koristeći stvarne ovisnosti, poput testne baze podataka. Testovi su provedeni pomoću xUnit okvira, a operacije su izvršavane nad lokalnom instancom baze, čime je omogućeno realno testiranje spremanja, dohvaćanja i validacije podataka.
 
 Testirane su funkcionalnosti dodavanja i dohvaćanja tretmana, povezivanje s grupama i radnim pozicijama, te validacija unosa. Također je testirana obrada korisničkih recenzija, uključujući unos u bazu, dohvat po kriterijima (korisnik, zaposlenik, tretman) i izračun prosječnih ocjena. Svi upiti i transformacije podataka pokazali su ispravnost i stabilnost.
 
 Funkcionalnost slanja e-mailova za prikupljanje recenzija također je obuhvaćena, ali je zbog ovisnosti o vanjskom Gmail servisu slanje e-maila testirano korištenjem FakeItEasy biblioteke, kojom je simuliran poziv servisa. Time je potvrđena ispravna logika bez stvarne komunikacije s vanjskim sustavima.
+
+Tijekom provedbe integracijskog testiranja korištene su pomoćne klase koje su olakšale pripremu, čišćenje i kontrolu testnog okruženja. Jedna od ključnih pomoćnih klasa bila je DatabaseHelper, koja sadrži metode za čišćenje podataka u testnoj bazi. Ova klasa korištena je u gotovo svim integracijskim testovima, posebno onima koji se odnose na TreatmentService, kako bi se osiguralo da baza podataka bude u poznatom i kontroliranom stanju prije i nakon svakog testa. Time je postignuta izoliranost testova i izbjegnuti su konflikti s prethodnim podacima, što je ključna praksa kod integracijskog testiranja s bazom podataka.
 
 Testovi su uspješno prošli, a sustav je pokazao ispravnu suradnju između slojeva aplikacije. Ukupno je napisano 23 testa, a konkretno za svaku klasu:
 
@@ -452,10 +454,63 @@ Nakon pripreme okruženja, cjevovod nastavlja s izgradnjom pojedinačnih slojeva
 
 ![image](https://github.com/user-attachments/assets/e3954e6b-4ee3-4292-9712-19aff41c5070)
 
-## 4.1 Provjera ranjivosti NuGet paketa (Anamarija Dominiković)
+## 4.2 Provjera ranjivosti NuGet paketa (Anamarija Dominiković)
 
 Izrađeni cjevovod `CI - Vulnerable Packages Check` se automatski pokreće pri svakom `pushu`, `pull requestu` na master granu ili ručnim pokretanjem preko `GitHubActions `sučelja. Tijekom njegova izvršavanja se izvorni kod iz repozitorija preuzima, postavlja se .NET SDK (verzija 7.0) kako bi se omogućilo korištenje alata `dotnet `te se pomoću naredbe `nuget restore` obnavljaju svi NuGet paketi za rješenje. Pokretanjem naredbe `dotnet list package --vulnerable` analiziraju se svi korišteni NuGet paketi i ispisuje se postoji li neka poznata sigurnosna ranjivost. Cjevovod neće zaustaviti build ako se ranjivosti pronađu, nego ih samo prikazuje u logu, čime se timu i članovima ukazuje na potencijalne sigurnosne probleme u korištenim paketima.
 
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/checkpackages.png)
+
+## 4.3 Build and Release aplikacije (Katarina Uremović)
+
+
+Za potrebe automatizacije izgradnje i distribucije aplikacije razvijen je CI/CD cjevovod pomoću GitHub Actions, nazvan "Build and Release". Pokreće se pri svakom pushu ili pull requestu na glavnu granu, kao i ručno. Cjevovod koristi `actions/checkout` za preuzimanje koda, postavlja .NET 8.0 okruženje i obnavlja NuGet pakete. Svi projektni slojevi, osim WPF-a, izgrađuju se naredbom `dotnet build`, dok se WPF aplikacija gradi pomoću MSBuild-a detektiranog kroz `vswhere.exe`.
+
+Nakon uspješne izgradnje, binarni izlaz `PresentationLayer` projekta komprimira se u ZIP arhivu `GlamOffice_WPF_Release.zip` i prenosi na GitHub kao artefakt. Time se omogućuje jednostavno preuzimanje i dijeljenje aplikacije bez potrebe za lokalnim `buildanjem`.
+
+Automatizirani proces osigurava pouzdanu, ponovljivu izgradnju aplikacije neovisno o razvojnim okruženjima članova tima, čime se ostvaruje osnovna razina DevOps prakse i profesionalna priprema za distribuciju softvera. Dodatno, pomoćne klase korištene u testiranju osigurale su stabilnost integracijskih testova i lakše upravljanje testnim podacima.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/BuildAndReleaseWorkflow.png?raw=true)
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/BuildAndReleaseWorkflow_Artifacts.png?raw=true)
+
 # 5. Razvoj vođen testiranjem (TDD)
+
+## 5.3. Implementacija jednostavne funkcionalnosti uz TDD razvoj (Katarina Uremović)
+
+U sklopu ovog zadatka implementirala sam dvije nove metode unutar poslovne logike aplikacije koristeći pristup TDD razvoja. Funkcionalnosti koje su implementirane uključuju metodu `GetTreatmentsBelowAveragePriceAsync` u servisu za rad s tretmanima i `GetBelowAverageEmployeeRatingsAsync` u servisu za recenzije. Za obje metode korišten je `red-green-refactor` ciklus razvoja.
+
+Za metodu `GetTreatmentsBelowAveragePriceAsync` najprije sam napisala jedinični test koji očekuje da metoda vrati samo one tretmane čija je cijena manja od prosječne. Budući da metoda tada još nije postojala, test se nije mogao izvršiti i ispravno je pao u fazi kompajliranja – što je i očekivano u prvoj, `crvenoj fazi`. 
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_1.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_2.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_3.png?raw=true)
+
+U zelenoj fazi sam implementirala osnovnu verziju metode koja dohvaća sve tretmane iz baze, računa njihovu prosječnu cijenu i vraća one koji su jeftiniji od toga prosjeka. Nakon toga test je uspješno prošao jer je metoda ispravno filtrirala tretmane. 
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_ZelenaFaza.png?raw=true)
+
+U `refaktor` fazi pojednostavila sam kod tako što sam zamijenila ručnu izgradnju rezultata korištenjem LINQ izraza i metoda `Select` te ponovno iskoristila postojeću metodu za mapiranje `Treatment` entiteta u `TreatmentDTO`.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_Refaktoriranje.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_TestProlazi.png?raw=true)
+
+Sličan pristup koristila sam i za drugu metodu – `GetBelowAverageEmployeeRatingsAsync`. Prvo sam napisala test koji očekuje da metoda vrati popis zaposlenika čiji je prosjek ocjena manji od ukupnog prosjeka svih zaposlenika. S obzirom da metoda nije postojala, test nije prošao. 
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_PadTesta_TreatmentService.png?raw=true)
+
+Nakon toga sam u zelenoj fazi implementirala metodu koja dohvaća sve recenzije, računa prosječnu ocjenu po zaposleniku, zatim računa ukupni prosjek i filtrira one zaposlenike čije su ocjene ispod toga prosjeka. Test je prošao jer su rezultati bili očekivani. 
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_ZelenaFaza_TreatmentService.png?raw=true)
+
+U `refaktor` fazi dodatno sam pojednostavila kod izdvajajući logiku mapiranja u pomoćne metode i primjenjujući grupiranje i agregaciju putem LINQ-a.
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_RefaktoriranjeFaza_TreatmentService.png?raw=true)
+
+![image](https://github.com/foivz/tikpp25-adominiko22-nlastro22-kuremovic22/blob/master/Documentation/TDD_Katarina_ProlazakTesta_TreatmentService.png?raw=true)
+
+Primjenom TDD pristupa osigurala sam da se funkcionalnost razvija s jasnim fokusom na zahtjeve, da je pokrivena testovima od početka te da je implementacija lako održiva i pregledna.
+
 # 6. Recenzija programskog koda
 # 7. Upotreba umjetne inteligencije
